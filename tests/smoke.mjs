@@ -1,0 +1,64 @@
+// Smoke test: opens every game in both worlds and both languages, taps around,
+// and fails on any page error. Run: node tests/smoke.mjs [gameIdFilter]
+// Needs a local server: python3 -m http.server 8765 (from the repo root).
+import { createRequire } from 'node:module';
+import { homedir } from 'node:os';
+
+const require = createRequire(import.meta.url);
+const pwPath = process.env.PW_CORE || `${homedir()}/projects/docline/node_modules/playwright-core`;
+const { chromium } = require(pwPath);
+const exe = process.env.CHROME || `${homedir()}/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
+const filter = process.argv[2] || '';
+
+const browser = await chromium.launch({ executablePath: exe });
+const page = await browser.newPage({ viewport: { width: 1133, height: 744 }, hasTouch: true });
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+
+async function tapAround(times) {
+  for (let i = 0; i < times; i++) {
+    const els = await page.$$('.stage button, .stage .card, .stage .draggable, .stage canvas, .stage [data-tap]');
+    if (!els.length) { await page.mouse.click(560, 450); continue; }
+    const el = els[Math.floor(Math.random() * els.length)];
+    const box = await el.boundingBox().catch(() => null);
+    if (box) {
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 40, y - 60, { steps: 4 });
+      await page.mouse.up();
+    }
+    await page.waitForTimeout(150);
+  }
+}
+
+let opened = 0;
+for (const langCode of ['fr', 'ja']) {
+  for (const world of ['small', 'big']) {
+    await page.goto(BASE);
+    await page.evaluate(([l, w]) => {
+      localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {} }));
+    }, [langCode, world]);
+    await page.reload();
+    const ids = await page.$$eval('.tile', (ts) => ts.map((t) => t.dataset.id));
+    for (const id of ids) {
+      if (filter && !id.includes(filter)) continue;
+      const before = errors.length;
+      await page.click(`.tile[data-id="${id}"]`);
+      await page.waitForTimeout(400);
+      await tapAround(12);
+      const inGame = await page.$('.game');
+      if (!inGame) errors.push(`${id}: game screen missing (crashed back home?)`);
+      await page.click('.bar .hbtn').catch(() => {});
+      await page.waitForSelector('.tiles');
+      opened++;
+      if (errors.length > before) console.log(`✗ ${langCode} ${id}:`, errors.slice(before).join(' | '));
+    }
+  }
+}
+await browser.close();
+console.log(`${opened} game openings, ${errors.length} errors`);
+process.exit(errors.length ? 1 : 0);

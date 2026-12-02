@@ -1,0 +1,46 @@
+// The 30 games of the 5-year-old world (🦁). Each entry: which mechanic
+// (js/mechanics/<mech>.js) and its options.
+import { farm, wild, sea, bugs, animals, allAnimals } from '../data/words-living.js';
+import { fruits, food, allFood } from '../data/words-food.js';
+import { vehicles, clothes, house, jobs } from '../data/words-things.js';
+import { countries } from '../data/words-world.js';
+import { colors, shapes, basicShapes, numberRange } from '../data/basics.js';
+import { letters, easyLetters } from '../data/pools.js';
+import { phrase } from '../data/phrases.js';
+
+const G = (id, icon, fr, ja, mech, opts = {}, extra = {}) => ({ id: `b-${id}`, icon, name: { fr, ja }, mech, opts, ...extra });
+const MID = [3, 4, 4];
+const sayLetter = (it) => phrase('letter', it.ch);
+
+export const bigGames = [
+  G('wild', '🦁', 'Animaux sauvages', 'どうぶつえん', 'pick', { pool: wild, n: MID, caption: true }),
+  G('colors', '🎨', 'Toutes les couleurs', 'いろいろ な いろ', 'pick', { pool: colors, kind: 'color', n: [3, 4, 5] }),
+  G('shapes', '🔷', 'Formes', 'かたち', 'pick', { pool: shapes, kind: 'shape', n: [3, 4, 5] }),
+  G('count', '🧮', 'Compter jusqu’à 10', '10 まで かぞえよう', 'count', { max: [6, 8, 10] }),
+  G('plus', '➕', 'Additions', 'たしざん', 'arith', { op: '+', max: [5, 7, 10] }),
+  G('minus', '➖', 'Soustractions', 'ひきざん', 'arith', { op: '-', max: [5, 6, 8] }),
+  G('memory', '🃏', 'Mémoire', 'しんけいすいじゃく', 'memory', { pool: allAnimals, pairs: [4, 5, 6] }),
+  G('balloon-numbers', '🎈', 'Ballons nombres', 'すうじ ふうせん', 'pop', { mode: 'number', pool: numberRange(1, 10), goal: [3, 4, 5] }),
+  G('balloon-letters', '🅰️', 'Ballons lettres', 'もじ ふうせん', 'pop', { mode: 'letter', pool: easyLetters, goal: [3, 4, 5] }),
+  G('letters', '🔤', 'Lettres', 'もじ', 'pick', { pool: letters(), kind: 'letter', n: MID, say: sayLetter, prompt: 'popThe' }),
+  G('first-sound', '🗣️', 'Première lettre', 'さいしょ の もじ', 'firstsound', { pool: [...animals, ...allFood, ...vehicles, ...clothes], n: [2, 3, 3] }),
+  G('read', '📖', 'Lire', 'よもう', 'read', { pool: [...farm, ...fruits, ...vehicles.slice(0, 8)], n: [2, 3, 4] }),
+  G('trace-letters', '✍️', 'Écrire les lettres', 'もじ を かこう', 'trace', { pool: letters(), kind: 'letter' }),
+  G('trace-numbers', '✏️', 'Écrire les chiffres', 'すうじ を かこう', 'trace', { pool: numberRange(0, 9), kind: 'number' }),
+  G('clock', '🕒', 'L’heure', 'とけい', 'clock', { half: [false, false, true], n: [2, 3, 3] }),
+  G('flags', '🌍', 'Drapeaux', 'こっき', 'pick', { pool: countries, n: MID, caption: true }),
+  G('pattern', '🔁', 'Suites', 'つぎ は なに？', 'pattern', { pool: [...fruits, ...farm, ...vehicles] }),
+  G('odd', '🙃', 'L’intrus', 'なかま はずれ', 'odd', { groups: [farm, fruits, vehicles, clothes, sea, food, bugs], n: [3, 4, 4] }),
+  G('order', '🔟', 'Compter dans l’ordre', 'じゅんばん', 'order', { mode: 'numbers', max: [6, 8, 10] }),
+  G('sizes', '📏', 'Du petit au grand', 'ちいさい じゅん', 'order', { mode: 'sizes', max: [3, 4, 5] }),
+  G('bigger', '⚖️', 'Le plus grand nombre', 'おおきい かず', 'compare', { mode: 'digits', max: [10, 10, 20] }),
+  G('money', '💶', 'Le magasin', 'おみせ', 'money', { pool: [...fruits, ...food], max: [5, 8, 10] }),
+  G('puzzle', '🧩', 'Grand puzzle', 'パズル', 'puzzle', { pool: allAnimals, pieces: [4, 6, 9] }),
+  G('shadows', '👥', 'Ombres', 'かげ', 'shadow', { pool: [...allAnimals, ...vehicles], n: [3, 4, 4] }),
+  G('sort', '🗂️', 'Trier', 'なかま わけ', 'sort', { mode: 'category', sets: [animals, allFood, vehicles], groups: [2, 3, 3], items: [5, 6, 7] }),
+  G('missing', '🔍', 'Qui est parti ?', 'だれ が いない？', 'missing', { pool: allAnimals, n: [3, 4, 5] }),
+  G('jobs', '🧑‍🚒', 'Métiers', 'しごと', 'pick', { pool: jobs, n: MID, caption: true }),
+  G('house', '🏠', 'La maison', 'いえ の もの', 'pick', { pool: house, n: MID, caption: true }),
+  G('numbers-20', '🔢', 'Nombres jusqu’à 20', '20 まで の かず', 'pick', { pool: numberRange(10, 20), kind: 'number', n: MID, prompt: 'popThe' }),
+  G('color-in', '🖌️', 'Coloriage', 'ぬりえ', 'colorin', { shapes: basicShapes, colors: colors.slice(0, 6) }),
+];
