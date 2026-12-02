@@ -1,0 +1,10 @@
+# Petits Jeux
+
+Offline PWA of learning games for two small children (3 and 5) on an iPad mini, French or Japanese. Plain HTML + ES modules, no build step, no dependencies, no network at play time.
+
+- **A game = a catalog entry** (`js/games/catalog-*.js`): a mechanic name + options. A mechanic (`js/mechanics/<name>.js`) exports `round(ctx)`, draws into `ctx.stage`, resolves when solved; toys never resolve. The ctx API is documented in `js/core/context.js`.
+- **Every word and sentence has every language** (`fr`, `ja`). Sentences live in `js/data/phrases*.js`, never inline in a mechanic. Japanese prompts avoid the particle は (the iOS voice may read it "ha").
+- **Children cannot read**: every instruction is spoken, targets are big, no text-only buttons, no fail states.
+- Mechanic CSS goes next to its code via `useStyle()`; shared look in `css/`.
+- **After any file change run `node scripts/build-precache.mjs`** or iPads keep the old offline copy.
+- Gates: `node tests/smoke.mjs` (needs `python3 -m http.server 8765`) and `node scripts/check-file-sizes.mjs`.

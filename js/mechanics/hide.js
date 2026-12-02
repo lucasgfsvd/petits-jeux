@@ -1,0 +1,77 @@
+// Hide and seek: animals peek out, hide behind bushes; find the one asked for.
+// opts: pool, spots: [bushes per level]
+import { h, sample, shuffle, freshTarget, sleep } from '../core/ui.js';
+import { sfx } from '../core/sfx.js';
+import { useStyle } from '../core/style.js';
+import { word } from '../core/i18n.js';
+import { phrase } from '../data/phrases.js';
+
+useStyle('hide', `
+.hide-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 20px; }
+.hide-spot { position: relative; width: clamp(150px, 22vmin, 200px); height: clamp(230px, 34vmin, 300px); }
+.hide-animal {
+  position: absolute; left: 0; right: 0; bottom: 14%; text-align: center;
+  font-size: clamp(80px, 12vmin, 110px); line-height: 1; transition: transform .45s cubic-bezier(.3,1.5,.6,1);
+  transform: translateY(-62%);
+}
+.hide-spot.hidden .hide-animal { transform: translateY(0); }
+.hide-bush {
+  position: absolute; left: -6%; right: -6%; bottom: 0; height: 56%; z-index: 1;
+  background: radial-gradient(circle at 30% 30%, #81c784, #43a047 60%, #2e7d32);
+  border-radius: 50% 50% 22% 22% / 62% 62% 22% 22%; box-shadow: inset 0 -12px 0 rgba(0,0,0,.15);
+}
+.hide-bush::before, .hide-bush::after {
+  content: ''; position: absolute; top: -18%; width: 46%; height: 60%; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #81c784, #43a047 70%);
+}
+.hide-bush::before { left: 4%; }
+.hide-bush::after { right: 4%; }
+`);
+
+export async function round(ctx) {
+  const pool = ctx.pool();
+  const count = Math.min(ctx.lv(ctx.opts.spots || [2, 3, 4]), pool.length);
+  const target = freshTarget(ctx, pool);
+  const animals = shuffle([target, ...sample(pool, count - 1, [target])]);
+  const row = h('div', { class: 'hide-row' });
+  ctx.stage.append(row);
+
+  const spots = animals.map((a) => {
+    const spot = h('button', { class: 'hide-spot' },
+      h('span', { class: 'hide-animal' }, a.e), h('span', { class: 'hide-bush' }));
+    spot.animal = a;
+    if (a === target) ctx.hintTarget = spot;
+    row.append(spot);
+    return spot;
+  });
+
+  // Show everyone, then they hide.
+  await sleep(1600);
+  if (!ctx.alive) return;
+  sfx.flip();
+  spots.forEach((s) => s.classList.add('hidden'));
+  await sleep(500);
+  ctx.ask(() => phrase('whereIs', word(target)));
+
+  await new Promise((resolve) => {
+    let done = false;
+    for (const spot of spots) {
+      spot.addEventListener('pointerdown', async (e) => {
+        e.preventDefault();
+        if (done || !spot.classList.contains('hidden')) return;
+        spot.classList.remove('hidden');
+        if (spot.animal === target) {
+          done = true;
+          await ctx.right(spot);
+          resolve();
+          return;
+        }
+        ctx.wrong(spot);
+        await ctx.say(phrase('itIs', word(spot.animal)));
+        await sleep(400);
+        spot.classList.add('hidden');
+        if (!done) ctx.repeat();
+      });
+    }
+  });
+}

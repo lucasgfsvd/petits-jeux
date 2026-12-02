@@ -1,0 +1,57 @@
+# Petits Jeux
+
+60 offline learning games for a 3-year-old (🐥) and a 5-year-old (🦁), in
+French or Japanese, behind one icon on the iPad. No App Store, no account,
+no internet once installed.
+
+## Put it on the iPad (once, with wifi)
+
+1. On the iPad, open the app's link in **Safari** (not Chrome).
+2. Tap **Share** (□↑) → **Add to Home Screen** → **Add**.
+3. Open it from the new icon **once while still on wifi**, wait 5 seconds:
+   every game is now stored on the iPad.
+4. **Airplane mode test:** switch on airplane mode, close the app (swipe up),
+   open it again and try a few games from each world.
+
+Do this in the **last few days before the flight**: iOS may delete the offline
+copy of a home-screen app that has not been opened for some weeks.
+
+## Before the flight (5 minutes)
+
+- **Voices:** Settings → Accessibility → Spoken Content → Voices → download a
+  French voice (e.g. *Audrey (Enhanced)*) and a Japanese one (e.g. *Kyoko
+  (Enhanced)*). The games work with the basic voices, but these sound much
+  nicer and are fully offline.
+- **Volume:** turn the volume up and make sure the iPad is not in silent mode
+  (the game sounds follow it; the voice does not).
+- **Keep them in the app — Guided Access:** Settings → Accessibility → Guided
+  Access → On, set a passcode. Open Petits Jeux, triple-click the top button →
+  Start. The kids can no longer leave the app; triple-click + passcode to end.
+- **Headphones for kids** (volume-limited) save the neighbours.
+
+## How the kids use it
+
+- Top left: 🐥 **3** or 🦁 **5** picks their world. Top right: 🇫🇷 / 🇯🇵
+  switches the language of **every** game.
+- Tap a big picture to play. 🏠 goes back, 🔊 repeats the instruction.
+- Every instruction is spoken; nobody needs to read. If they do nothing for
+  a while, the instruction is repeated and the answer glows. After two wrong
+  taps, the answer glows too.
+- 5 right answers = a big ⭐ (counted on the tile), and the game gets a bit harder.
+
+## For the developer
+
+Plain HTML + ES modules, no build step, no dependencies.
+
+```sh
+python3 -m http.server 8765                 # serve locally
+node scripts/build-precache.mjs             # after ANY change (updates the offline list + version)
+node tests/smoke.mjs [gameId]               # opens every game in fr + ja and taps around
+node scripts/check-file-sizes.mjs           # modularity gate
+```
+
+A game is one line in `js/games/catalog-small.js` / `catalog-big.js`: a
+mechanic (`js/mechanics/<name>.js`, which exports `round(ctx)`) plus options.
+Words live in `js/data/`; every word and sentence has `fr` and `ja`. To add a
+language, add it to `LANGS` in `js/core/i18n.js` and give every word and
+phrase that key.

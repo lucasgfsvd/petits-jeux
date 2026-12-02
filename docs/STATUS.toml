@@ -1,0 +1,33 @@
+# What this repo is, where it stands, and what it needs next.
+#
+# Read by My-Dashboard's repo-radar job to build the cross-repo overview page.
+# Nothing parses the code or the README -- this file is the whole contract, so
+# keep it true. `updated` is what makes it trustworthy: the dashboard compares it
+# against the commits landed since, and flags the status as stale rather than
+# quietly showing you a description from 60 commits ago.
+
+schema = 1
+
+# One sentence: what this repo is and who it is for. Not a feature list.
+purpose = "Offline iPad web app (PWA) with 60 French/Japanese learning games for two young children (3 and 5), for flights without wifi."
+
+# idea | prototype | active | maintenance | paused | archived
+stage = "active"
+
+# The date this file was last made true (YYYY-MM-DD).
+updated = 2026-12-02
+
+# The real next moves, most important first (max 8). Concrete enough to start
+# from cold: "wire the CSV exporter to the new schema", not "improve exports".
+next_actions = [
+  "Publish to a free HTTPS host (GitHub Pages or Netlify) and install on the iPad mini via Safari > Add to Home Screen",
+  "Airplane-mode test on the real iPad: every game in both worlds and both languages, voices downloaded",
+  "Listen to the Japanese prompts on the iPad voice and fix any word it misreads",
+]
+
+# Optional: what is actually in the way (max 5). A blocker is something outside
+# the next action, not the action being hard.
+blockers = []
+
+# Optional: where this repo's development log lives, if it has one.
+# dev_log = "docs/development_log.md"

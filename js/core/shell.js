@@ -5,7 +5,6 @@ import { makeContext } from './context.js';
 import { bigWin } from './celebrate.js';
 import { addStar } from './store.js';
 import { phrase } from '../data/phrases.js';
-import { tr } from './i18n.js';
 
 const ROUNDS_PER_STAR = 5;
 
@@ -28,7 +27,6 @@ export async function openGame(game, root, onExit) {
   const screen = h('div', { class: `game ${game.mech}` }, bar, stage);
   root.replaceChildren(screen);
 
-  await ctx.say(tr(game.name));
   let done = 0;
   while (ctx.alive) {
     stage.replaceChildren();
