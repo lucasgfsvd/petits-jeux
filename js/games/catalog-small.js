@@ -10,6 +10,8 @@ const G = (id, icon, fr, ja, mech, opts = {}, extra = {}) => ({ id: `s-${id}`, i
 const EASY = [2, 3, 3];
 
 export const smallGames = [
+  G('studio', '🖼️', 'Atelier', 'アトリエ', 'studio', {}, { toy: true }),
+  G('cars', '🚦', 'Les voitures', 'くるま の まち', 'cars', {}, { toy: true }),
   G('animals', '🐮', 'Animaux', 'どうぶつ', 'pick', { pool: farm, n: EASY, caption: true }),
   G('colors', '🎨', 'Couleurs', 'いろ', 'pick', { pool: colors.slice(0, 6), kind: 'color', n: EASY }),
   G('shapes', '🔺', 'Formes', 'かたち', 'pick', { pool: basicShapes, kind: 'shape', n: EASY }),

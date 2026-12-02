@@ -13,6 +13,8 @@ const MID = [3, 4, 4];
 const sayLetter = (it) => phrase('letter', it.ch);
 
 export const bigGames = [
+  G('studio', '🖼️', 'Atelier', 'アトリエ', 'studio', {}, { toy: true }),
+  G('cars', '🚦', 'Les voitures', 'くるま の まち', 'cars', {}, { toy: true }),
   G('wild', '🦁', 'Animaux sauvages', 'どうぶつえん', 'pick', { pool: wild, n: MID, caption: true }),
   G('colors', '🎨', 'Toutes les couleurs', 'いろいろ な いろ', 'pick', { pool: colors, kind: 'color', n: [3, 4, 5] }),
   G('shapes', '🔷', 'Formes', 'かたち', 'pick', { pool: shapes, kind: 'shape', n: [3, 4, 5] }),

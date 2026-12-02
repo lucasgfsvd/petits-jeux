@@ -37,6 +37,7 @@ copy of a home-screen app that has not been opened for some weeks.
 - Every instruction is spoken; nobody needs to read. If they do nothing for
   a while, the instruction is repeated and the answer glows. After two wrong
   taps, the answer glows too.
+- Both worlds start with two free-play toys: 🖼️ the painting studio (11 colours incl. a rainbow brush, 3 sizes, eraser, 8 shapes, 100+ stickers that say their name, ↩️ undo) and 🚦 the car town (drag vehicles around; a tap honks — siren, bell, train whistle… — and says its name).
 - 5 right answers = a big ⭐ (counted on the tile), and the game gets a bit harder.
 
 ## For the developer

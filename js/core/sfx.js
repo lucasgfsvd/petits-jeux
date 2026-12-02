@@ -1,6 +1,9 @@
 // Sound effects synthesised with WebAudio: no audio files, works offline.
 let ac = null;
 
+/** The shared AudioContext (null until the first tap unlocks it). */
+export const audioContext = () => ac;
+
 export function unlockAudio() {
   try {
     ac ??= new (window.AudioContext || window.webkitAudioContext)();
