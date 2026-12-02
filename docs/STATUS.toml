@@ -20,7 +20,7 @@ updated = 2026-12-02
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
-  "Publish to a free HTTPS host (GitHub Pages or Netlify) and install on the iPad mini via Safari > Add to Home Screen",
+  "Install on the iPad mini from https://lucasgfsvd.github.io/petits-jeux/ (Safari > Share > Add to Home Screen), open once on wifi",
   "Airplane-mode test on the real iPad: every game in both worlds and both languages, voices downloaded",
   "Listen to the Japanese prompts on the iPad voice and fix any word it misreads",
 ]
