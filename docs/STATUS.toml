@@ -15,7 +15,7 @@ purpose = "Offline iPad web app (PWA) with 60 French/Japanese learning games for
 stage = "active"
 
 # The date this file was last made true (YYYY-MM-DD).
-updated = 2026-12-02
+updated = 2026-12-04
 
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".

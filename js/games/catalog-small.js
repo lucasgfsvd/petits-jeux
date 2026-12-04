@@ -4,6 +4,7 @@ import { farm, wild, sea, allAnimals, noisy } from '../data/words-living.js';
 import { fruits, food, allFood } from '../data/words-food.js';
 import { vehicles, clothes, body, music } from '../data/words-things.js';
 import { sky, feelings } from '../data/words-world.js';
+import { seasons } from '../data/calendar.js';
 import { colors, basicColors, basicShapes, numberRange } from '../data/basics.js';
 
 const G = (id, icon, fr, ja, mech, opts = {}, extra = {}) => ({ id: `s-${id}`, icon, name: { fr, ja }, mech, opts, ...extra });
@@ -42,4 +43,6 @@ export const smallGames = [
   G('hide', '🌳', 'Cache-cache', 'かくれんぼ', 'hide', { pool: farm, spots: [2, 3, 4] }),
   G('same', '👯', 'Pareil', 'おなじ', 'same', { pool: [...allAnimals, ...fruits], n: [2, 3, 4] }),
   G('order', '🪜', 'Dans l’ordre', 'じゅんばん', 'order', { mode: 'numbers', max: [3, 4, 5] }),
+  G('day-times', '🌅', 'Matin et soir', 'あさ と よる', 'whenday', { n: [2, 3, 4] }),
+  G('seasons', '🌸', 'Les saisons', 'きせつ', 'pick', { pool: seasons, n: [2, 3, 4], caption: true }),
 ];

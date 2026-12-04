@@ -38,6 +38,7 @@ copy of a home-screen app that has not been opened for some weeks.
   a while, the instruction is repeated and the answer glows. After two wrong
   taps, the answer glows too.
 - Both worlds start with two free-play toys: 🖼️ the painting studio (11 colours incl. a rainbow brush, 3 sizes, eraser, 8 shapes, 100+ stickers that say their name, ↩️ undo) and 🚦 the car town (drag vehicles around; a tap honks — siren, bell, train whistle… — and says its name).
+- **Parents — birthday on the year wheel (🎡 L’année):** hold the small 🎂 for 2 seconds (the wheel gets a pink dashed ring), then tap your child's birth month. From then on "ton anniversaire" / たんじょうび is one of the events to place.
 - 5 right answers = a big ⭐ (counted on the tile), and the game gets a bit harder.
 
 ## For the developer

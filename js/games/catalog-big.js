@@ -7,6 +7,7 @@ import { countries } from '../data/words-world.js';
 import { colors, shapes, basicShapes, numberRange } from '../data/basics.js';
 import { letters, easyLetters } from '../data/pools.js';
 import { phrase } from '../data/phrases.js';
+import { days, months } from '../data/calendar.js';
 
 const G = (id, icon, fr, ja, mech, opts = {}, extra = {}) => ({ id: `b-${id}`, icon, name: { fr, ja }, mech, opts, ...extra });
 const MID = [3, 4, 4];
@@ -45,4 +46,13 @@ export const bigGames = [
   G('house', '🏠', 'La maison', 'いえ の もの', 'pick', { pool: house, n: MID, caption: true }),
   G('numbers-20', '🔢', 'Nombres jusqu’à 20', '20 まで の かず', 'pick', { pool: numberRange(10, 20), kind: 'number', n: MID, prompt: 'popThe' }),
   G('color-in', '🖌️', 'Coloriage', 'ぬりえ', 'colorin', { shapes: basicShapes, colors: colors.slice(0, 6) }),
+  // Calendar and time
+  G('days-order', '📅', 'Les jours', 'ようび', 'inorder', { pool: days, n: [4, 5, 7], prompt: 'daysInOrder' }),
+  G('day-next', '⏭️', 'Le jour d’après', 'つぎ の ようび', 'nextitem', { pool: days, n: [3, 3, 4], before: [false, false, true] }),
+  G('week', '📆', 'Hier et demain', 'きのう と あした', 'week', { n: [3, 3, 4] }),
+  G('months-order', '🗓️', 'Les mois', 'つき', 'inorder', { pool: months, n: [4, 6, 8], prompt: 'monthsInOrder' }),
+  G('month-season', '🍂', 'Mois et saisons', 'つき と きせつ', 'seasonsort', { items: [3, 4, 6] }),
+  G('calendar', '📌', 'Le calendrier', 'カレンダー', 'calendar', {}),
+  G('clock-2', '⏰', 'Les quarts d’heure', 'じかん', 'clock', { half: [true], quarter: [false, true, true], digital: [false, false, true], n: [3, 3, 4] }),
+  G('year', '🎡', 'L’année', 'いちねん', 'yearwheel', {}),
 ];
