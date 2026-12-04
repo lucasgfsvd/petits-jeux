@@ -21,6 +21,7 @@ export function makeContext(game, stage) {
     last: null, // previous target, so it is not repeated
     lastTouch: Date.now(),
     _prompt: null,
+    intro: null, // the game's name being said; the first ask() waits for it
 
     /** Pick a per-level value: ctx.lv([3, 4, 5]). */
     lv: (arr) => arr[Math.min(ctx.level, arr.length - 1)],
@@ -33,7 +34,9 @@ export function makeContext(game, stage) {
     /** Set this round's instruction and say it. fn returns the text. */
     ask(fn) {
       ctx._prompt = fn;
-      return ctx.say(fn());
+      const intro = ctx.intro;
+      ctx.intro = null;
+      return intro ? intro.then(() => ctx.say(fn())) : ctx.say(fn());
     },
 
     repeat() {

@@ -2,6 +2,7 @@
 // (or, at the levels opts.before allows, the previous) day.
 // opts: pool (days), n [per level], before [per level: ask "before" half the time]
 import { h, shuffle, sample, randInt } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { choose } from '../core/choices.js';
 import { useStyle } from '../core/style.js';
 import { label } from '../core/i18n.js';
@@ -24,10 +25,10 @@ export async function round(ctx) {
   const target = pool[(i + (before ? -1 : 1) + pool.length) % pool.length];
   const items = shuffle([target, ...sample(pool, n - 1, [target, given])]);
 
-  ctx.stage.append(h('div', { class: 'show nxt-show' },
+  ctx.stage.append(speakable(h('div', { class: 'show nxt-show' },
     before ? h('span', { class: 'nxt-arrow' }, '❓ ⬅') : null,
     h('span', {}, label(given)),
-    before ? null : h('span', { class: 'nxt-arrow' }, '➡ ❓')));
+    before ? null : h('span', { class: 'nxt-arrow' }, '➡ ❓')), label(given)));
   ctx.ask(() => calPhrase(before ? 'before' : 'after', label(given)));
   await choose(ctx, {
     items,

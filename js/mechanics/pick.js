@@ -22,6 +22,7 @@ export async function round(ctx) {
     items,
     correct: target,
     render: (it) => visual(it, kind),
+    after: (it) => spoken(it),
     onWrong: o.wrongSay === false ? null : (it) => phrase('itIs', spoken(it)),
   });
 }

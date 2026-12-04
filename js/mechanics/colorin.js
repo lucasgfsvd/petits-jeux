@@ -59,10 +59,15 @@ export async function round(ctx) {
     cards.forEach((card) => card.addEventListener('pointerdown', async (e) => {
       e.preventDefault();
       if (done) return;
-      if (!chosen) { flash(targetPot.parentElement, 'bounce'); ctx.wrong(card); return; }
-      if (card !== targetCard || chosen !== color) { ctx.wrong(card); return; }
+      if (!chosen) { flash(targetPot.parentElement, 'bounce'); ctx.wrong(card); ctx.say(word(o.shapes.find((s) => s.id === card.dataset.id))); return; }
+      if (card !== targetCard || chosen !== color) {
+        ctx.wrong(card);
+        ctx.say(word(o.shapes.find((s) => s.id === card.dataset.id)));
+        return;
+      }
       done = true;
       card.querySelector('g').setAttribute('fill', color.hex);
+      await ctx.say(`${word(shape)}, ${colorWord(color)}`);
       await ctx.right(card);
       resolve();
     }));

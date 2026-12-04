@@ -24,19 +24,21 @@ const HUES = ['#ef5350', '#42a5f5', '#ffa726', '#66bb6a', '#ab47bc', '#ec407a', 
 const SIZE_PICS = ['🐘', '🐻', '🍎', '🚗', '⭐', '🐟', '🌳', '🐶', '🎈', '🏠'];
 
 /** Run a tap-in-order sequence over els (already in the right order). */
-function sequence(ctx, els, onStep) {
+function sequence(ctx, els, onStep, onWrong) {
   return new Promise((resolve) => {
     let next = 0;
     ctx.hintTarget = els[0];
     els.forEach((el, i) => el.addEventListener('pointerdown', async (e) => {
       e.preventDefault();
-      if (el.classList.contains('done') || next >= els.length) return;
-      if (i !== next) { ctx.wrong(el); return; }
+      if (next >= els.length) return;
+      if (el.classList.contains('done')) { onStep(i); return; }
+      if (i !== next) { ctx.wrong(el); onWrong?.(i); return; }
       el.classList.add('done');
       next += 1;
       ctx.hintTarget = els[next] || null;
-      onStep(i);
+      const said = onStep(i);
       if (next === els.length) {
+        await said;
         await ctx.right(el);
         resolve();
       }
@@ -67,7 +69,8 @@ async function numbersRound(ctx, max) {
     return b;
   });
   ctx.ask(() => phrase('inOrder'));
-  await sequence(ctx, els, (i) => { sfx.tap(); ctx.say(word(numbers[i + 1])); });
+  const sayN = (i) => ctx.say(word(numbers[i + 1]));
+  await sequence(ctx, els, (i) => { sfx.tap(); return sayN(i); }, sayN);
 }
 
 async function sizesRound(ctx, max) {

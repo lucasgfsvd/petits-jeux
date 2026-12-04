@@ -2,6 +2,7 @@
 // by season. Each round asks in which month an event falls (Christmas…).
 // Parents: hold 🎂 for 2 s, then tap the child's birth month.
 import { h, flash, freshTarget } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { useStyle } from '../core/style.js';
 import { sfx } from '../core/sfx.js';
 import { sparkle } from '../core/celebrate.js';
@@ -73,7 +74,7 @@ export function round(ctx) {
   const ev = freshTarget(ctx, events());
   const state = { setting: false };
   const wheel = h('div', { class: 'yw' });
-  const centre = h('div', { class: 'yw-centre' }, h('span', { class: 'e' }, ev.e), h('span', { class: 'l' }, word(ev)));
+  const centre = speakable(h('div', { class: 'yw-centre' }, h('span', { class: 'e' }, ev.e), h('span', { class: 'l' }, word(ev))), () => calPhrase('inMonth', word(ev)));
   const cake = cakeButton(wheel, state);
 
   return new Promise((resolve) => {

@@ -2,6 +2,7 @@
 // "Trouve le samedi 14 !"; level 2: today ⭐ and a birthday 🎂 a few days
 // later — how many days until the birthday? (answered with number cards)
 import { h, randInt, shuffle } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { choose } from '../core/choices.js';
 import { useStyle } from '../core/style.js';
 import { visual } from '../core/render.js';
@@ -33,7 +34,7 @@ function monthPage(y, m, cls) {
   const first = (new Date(y, m, 1).getDay() + 6) % 7;
   const count = new Date(y, m + 1, 0).getDate();
   const cells = new Map();
-  const grid = h('div', { class: 'cal-grid' }, ...days.map((d) => h('span', { class: 'cal-head' }, d.short[lang()])));
+  const grid = h('div', { class: 'cal-grid' }, ...days.map((d) => speakable(h('span', { class: 'cal-head' }, d.short[lang()]), label(d))));
   for (let i = 0; i < first; i++) grid.append(h('span'));
   for (let d = 1; d <= count; d++) {
     const dow = (first + d - 1) % 7;
@@ -42,7 +43,7 @@ function monthPage(y, m, cls) {
     grid.append(cell);
   }
   const mo = months[m];
-  const page = h('div', { class: `cal-page ${cls}` }, h('div', { class: 'cal-title' }, `${mo.e} ${label(mo)}`), grid);
+  const page = h('div', { class: `cal-page ${cls}` }, speakable(h('div', { class: 'cal-title' }, `${mo.e} ${label(mo)}`), label(mo)), grid);
   return { page, cells, count, dow: (d) => (first + d - 1) % 7 };
 }
 
@@ -92,6 +93,7 @@ export async function round(ctx) {
     return;
   }
 
+  for (const [d, cell] of cal.cells) speakable(cell, dw(d)); // nothing to tap here: they just say their date
   const today = randInt(1, cal.count - 9);
   const gap = randInt(2, 9);
   const t = cal.cells.get(today);

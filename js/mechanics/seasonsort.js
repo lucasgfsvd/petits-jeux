@@ -1,6 +1,7 @@
 // Drag each month into its season's basket (🌸 ☀️ 🍂 ⛄).
 // opts: items [months per level]
 import { h, shuffle, sleep, flash } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { draggable, hits } from '../core/drag.js';
 import { word, label } from '../core/i18n.js';
 import { sfx } from '../core/sfx.js';
@@ -40,7 +41,7 @@ export async function round(ctx) {
 
   const baskets = seasons.map((s, i) => {
     const b = h('div', { class: 'ss-basket' },
-      h('span', { class: 'ss-icon' }, s.e), h('span', { class: 'ss-name' }, label(s)), h('div', { class: 'ss-in' }));
+      h('span', { class: 'ss-icon' }, s.e), speakable(h('span', { class: 'ss-name' }, label(s)), word(s)), h('div', { class: 'ss-in' }));
     b.style.setProperty('--c', s.hex);
     b.dataset.key = String(i);
     return b;
@@ -66,7 +67,7 @@ export async function round(ctx) {
           if (!target) return false;
           if (target.dataset.key !== String(m.season)) { ctx.wrong(el); return false; }
           el.remove();
-          target.querySelector('.ss-in').append(h('span', {}, m.e));
+          target.querySelector('.ss-in').append(speakable(h('span', {}, m.e), word(m)));
           flash(target, 'bounce');
           sfx.drop();
           ctx.say(calPhrase('monthIsIn', word(m), word(seasons[m.season])));

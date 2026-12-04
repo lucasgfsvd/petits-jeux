@@ -1,6 +1,7 @@
 // "When do we eat breakfast?" — tap morning, afternoon, evening or night.
 // opts: n [dayparts shown per level]
 import { h, shuffle, sample, freshTarget } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { choose } from '../core/choices.js';
 import { visual } from '../core/render.js';
 import { lang, word } from '../core/i18n.js';
@@ -13,7 +14,7 @@ export async function round(ctx) {
   const right = dayparts.find((d) => d.id === act.when);
   const items = shuffle([right, ...sample(dayparts, n - 1, [right])]);
 
-  ctx.stage.append(h('div', { class: 'show' }, h('span', { class: 'emo' }, act.e)));
+  ctx.stage.append(speakable(h('div', { class: 'show' }, h('span', { class: 'emo' }, act.e)), () => act[lang()]));
   ctx.ask(() => act[lang()]);
   await choose(ctx, {
     items,

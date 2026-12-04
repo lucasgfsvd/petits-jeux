@@ -5,6 +5,8 @@ import { makeContext } from './context.js';
 import { bigWin } from './celebrate.js';
 import { addStar } from './store.js';
 import { phrase } from '../data/phrases.js';
+import { tr } from './i18n.js';
+import { sayTextOf } from './spoken.js';
 
 const ROUNDS_PER_STAR = 5;
 
@@ -26,6 +28,16 @@ export async function openGame(game, root, onExit) {
     h('button', { class: 'hbtn', 'aria-label': 'repeat', onpointerdown: (e) => { e.preventDefault(); ctx.repeat(); } }, '🔊'));
   const screen = h('div', { class: `game ${game.mech}` }, bar, stage);
   root.replaceChildren(screen);
+
+  // Any label marked with speakable() says itself when touched.
+  screen.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest?.('[data-say]');
+    if (el && screen.contains(el)) ctx.say(sayTextOf(el));
+  });
+
+  // Say the game's name while the first round is drawn; the first
+  // instruction waits for it (at most 2.5 s).
+  ctx.intro = Promise.race([ctx.say(tr(game.name)), sleep(2500)]);
 
   let done = 0;
   while (ctx.alive) {

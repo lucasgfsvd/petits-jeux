@@ -37,7 +37,7 @@ function promptFor(mode, t) {
   return phrase('popAll');
 }
 
-const nameOf = (mode, item) => (mode === 'letter' ? item.ch : label(item));
+const nameOf = (mode, item) => (mode === 'letter' ? phrase('letter', item.ch) : label(item));
 
 export function round(ctx) {
   const o = ctx.opts;
@@ -82,7 +82,7 @@ export function round(ctx) {
       b.addEventListener('pointerdown', async (e) => {
         e.preventDefault();
         if (finished || b.classList.contains('burst')) return;
-        if (!b.isRight) { ctx.wrong(body); return; }
+        if (!b.isRight) { ctx.wrong(body); ctx.say(nameOf(mode, item)); return; }
         sfx.pop();
         sparkle(body, 6);
         anim.pause();
@@ -92,6 +92,7 @@ export function round(ctx) {
         if (popped >= goal) {
           finished = true;
           clearInterval(timer);
+          await ctx.say(nameOf(mode, item));
           await ctx.right(null);
           resolve();
         } else {

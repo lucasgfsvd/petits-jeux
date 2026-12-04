@@ -1,7 +1,9 @@
 // The shop: an item costs N euros; tap 1 € and 2 € coins to pay exactly.
 // opts: pool (things to buy), max: [highest price per level]
 import { h, randInt, sleep, freshTarget, flash } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { phrase } from '../data/phrases.js';
+import { word } from '../core/i18n.js';
 import { sfx } from '../core/sfx.js';
 import { useStyle } from '../core/style.js';
 
@@ -30,8 +32,9 @@ export async function round(ctx) {
   const tray = h('div', { class: 'mo-tray' });
   const total = h('div', { class: 'mo-total' }, '0 €');
   const purse = h('div', { class: 'mo-purse' });
+  speakable(total, () => phrase('euros', sum));
   ctx.stage.append(
-    h('div', { class: 'mo-shop' }, h('span', { class: 'mo-item' }, item.e), h('span', { class: 'mo-tag' }, `${price} €`)),
+    h('div', { class: 'mo-shop' }, speakable(h('span', { class: 'mo-item' }, item.e), word(item)), speakable(h('span', { class: 'mo-tag' }, `${price} €`), phrase('euros', price))),
     h('div', { class: 'mo-shop' }, tray, total),
     purse,
   );
@@ -55,6 +58,7 @@ export async function round(ctx) {
       sum -= v;
       sfx.flip();
       show();
+      ctx.say(phrase('euros', sum));
       return;
     }
     tray.append(coin);

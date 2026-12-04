@@ -1,6 +1,7 @@
 // Drag each picture onto its black silhouette.
 // opts: pool, n: [per level]
 import { h, shuffle, sample, sleep } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { draggable, hits } from '../core/drag.js';
 import { visual } from '../core/render.js';
 import { word } from '../core/i18n.js';
@@ -25,7 +26,7 @@ export async function round(ctx) {
   const n = Math.min(ctx.lv(ctx.opts.n || [2, 3, 3]), pool.length);
   const items = sample(pool, n);
   const slots = items.map((it) => h('div', { class: 'sh-slot' }, visual(it)));
-  const pieces = items.map((it) => h('div', { class: 'sh-piece' }, visual(it)));
+  const pieces = items.map((it) => speakable(h('div', { class: 'sh-piece' }, visual(it)), word(it)));
   ctx.stage.append(
     h('div', { class: 'sh-row' }, ...shuffle(slots)),
     h('div', { class: 'sh-row' }, ...shuffle(pieces)),

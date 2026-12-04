@@ -1,6 +1,7 @@
 // "Qui est parti ?" — look at the pictures, a curtain falls, one has gone.
 // opts: pool, n [per level: how many pictures are shown]
 import { h, sample, shuffle } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { choose } from '../core/choices.js';
 import { visual } from '../core/render.js';
 import { word } from '../core/i18n.js';
@@ -25,7 +26,7 @@ export async function round(ctx) {
   const n = ctx.lv(ctx.opts.n || [3, 4, 5]);
   const shown = sample(pool, n);
   const gone = shown[Math.floor(Math.random() * n)];
-  const cells = shown.map((it) => visual(it));
+  const cells = shown.map((it) => speakable(visual(it), word(it)));
   const row = h('div', { class: 'show missing-row' }, ...cells);
   ctx.stage.append(row);
 

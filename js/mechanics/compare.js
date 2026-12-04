@@ -44,6 +44,7 @@ export async function round(ctx) {
     items,
     correct: (it) => it.n === Math.max(a, b),
     render: (it) => emojiGroup(e, it.n, 'in-card'),
+    onWrong: (it) => phrase('itIs', word(numbers[it.n])),
     after: (it) => word(numbers[it.n]),
     cls: 'compare-groups',
   });

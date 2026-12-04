@@ -60,7 +60,8 @@ export function round(ctx) {
       card.item = item;
       card.addEventListener('pointerdown', async (e) => {
         e.preventDefault();
-        if (busy || card.classList.contains('open')) return;
+        if (card.classList.contains('open')) { ctx.say(word(item)); return; }
+        if (busy) return;
         sfx.flip();
         card.classList.add('open');
         ctx.say(word(item));

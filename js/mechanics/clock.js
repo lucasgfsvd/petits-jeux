@@ -2,6 +2,7 @@
 // opts: half [per level: allow ":30"], quarter [per level: allow ":15"/":45"],
 //       digital [per level: show a digital clock instead of saying the time], n [per level]
 import { h, randInt, shuffle } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { choose } from '../core/choices.js';
 import { useStyle } from '../core/style.js';
 import { findClock, timeText, sameClock } from '../data/phrases-time.js';
@@ -71,7 +72,7 @@ export async function round(ctx) {
   }
   if (digital) {
     const mm = String(target.m).padStart(2, '0');
-    ctx.stage.append(h('div', { class: 'clock-lcd' }, `${target.hr}:${mm}`));
+    ctx.stage.append(speakable(h('div', { class: 'clock-lcd' }, `${target.hr}:${mm}`), timeText(target.hr, target.m)));
     ctx.ask(() => sameClock());
   } else {
     ctx.ask(() => findClock(target.hr, target.m));
@@ -80,6 +81,7 @@ export async function round(ctx) {
     items: shuffle(times),
     correct: target,
     render: (t) => clockSvg(t),
+    onWrong: (t) => timeText(t.hr, t.m),
     after: (t) => timeText(t.hr, t.m),
   });
 }

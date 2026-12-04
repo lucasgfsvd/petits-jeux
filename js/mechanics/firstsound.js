@@ -2,6 +2,7 @@
 // the letter (French) or the kana (Japanese).
 // opts: pool, n [per level]
 import { h, pickOne, shuffle } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { choose } from '../core/choices.js';
 import { visual } from '../core/render.js';
 import { lang, bare, word } from '../core/i18n.js';
@@ -34,7 +35,7 @@ export async function round(ctx) {
   // one distractor per other initial, so no two cards share a first letter
   const others = shuffle(keys.filter((k) => k !== key)).slice(0, n - 1).map((k) => pickOne(byKey.get(k)));
 
-  ctx.stage.append(h('div', { class: 'show' }, h('span', { class: 'glyph' }, key)));
+  ctx.stage.append(speakable(h('div', { class: 'show' }, h('span', { class: 'glyph' }, key)), phrase('letter', key)));
   ctx.ask(() => phrase('startsWith', key));
   await choose(ctx, {
     items: shuffle([target, ...others]),

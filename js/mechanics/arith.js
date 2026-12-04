@@ -1,6 +1,7 @@
 // "2 plus 3 ?" / "5 moins 2 ?" with pictures; answer with a number.
 // opts: op ('+'|'-'), max [per level]
 import { h, randInt, pickOne, sample, shuffle } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { choose } from '../core/choices.js';
 import { visual, emojiGroup } from '../core/render.js';
 import { word } from '../core/i18n.js';
@@ -38,13 +39,14 @@ export async function round(ctx) {
 
   let show;
   if (op === '-') {
-    const g = emojiGroup(e, p.a);
+    const g = speakable(emojiGroup(e, p.a), word(numbers[p.a]));
     [...g.children].slice(p.a - p.b).forEach((s) => s.classList.add('gone'));
     show = h('div', { class: 'show arith-row' }, g,
-      h('span', { class: 'arith-sign' }, `${p.a} − ${p.b}`));
+      speakable(h('span', { class: 'arith-sign' }, `${p.a} − ${p.b}`), () => phrase('minus', word(numbers[p.a]), word(numbers[p.b]))));
   } else {
-    show = h('div', { class: 'show arith-row' }, emojiGroup(e, p.a),
-      h('span', { class: 'arith-sign' }, '+'), emojiGroup(e, p.b));
+    show = h('div', { class: 'show arith-row' }, speakable(emojiGroup(e, p.a), word(numbers[p.a])),
+      speakable(h('span', { class: 'arith-sign' }, '+'), () => phrase('plus', word(numbers[p.a]), word(numbers[p.b]))),
+      speakable(emojiGroup(e, p.b), word(numbers[p.b])));
   }
   ctx.stage.append(show);
 

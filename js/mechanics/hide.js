@@ -58,10 +58,12 @@ export async function round(ctx) {
     for (const spot of spots) {
       spot.addEventListener('pointerdown', async (e) => {
         e.preventDefault();
-        if (done || !spot.classList.contains('hidden')) return;
+        if (done) return;
+        if (!spot.classList.contains('hidden')) { ctx.say(word(spot.animal)); return; }
         spot.classList.remove('hidden');
         if (spot.animal === target) {
           done = true;
+          await ctx.say(word(target));
           await ctx.right(spot);
           resolve();
           return;

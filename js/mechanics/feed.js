@@ -1,6 +1,7 @@
 // A hungry animal asks for one food: drag it into its mouth.
 // opts: animals, foods, n: [foods shown per level]
 import { h, shuffle, sample, pickOne, sleep, flash } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { draggable, hits } from '../core/drag.js';
 import { word } from '../core/i18n.js';
 import { phrase } from '../data/phrases.js';
@@ -28,8 +29,8 @@ export async function round(ctx) {
   ctx.last = food;
   const items = shuffle([food, ...sample(o.foods, n - 1, [food])]);
 
-  const mouth = h('div', { class: 'fd-animal' }, h('span', { class: 'fd-e' }, animal.e));
-  const cards = items.map((f) => h('div', { class: 'fd-food' }, f.e));
+  const mouth = speakable(h('div', { class: 'fd-animal' }, h('span', { class: 'fd-e' }, animal.e)), () => phrase('hungry', word(food)));
+  const cards = items.map((f) => speakable(h('div', { class: 'fd-food' }, f.e), word(f)));
   ctx.stage.append(mouth, h('div', { class: 'fd-foods' }, ...cards));
   ctx.hintTarget = cards[items.indexOf(food)];
   ctx.ask(() => phrase('hungry', word(food)));

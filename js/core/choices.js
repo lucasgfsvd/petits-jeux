@@ -1,16 +1,21 @@
 // A row of big answer cards. Resolves when the child taps the right one.
 import { h } from './ui.js';
+import { spokenOf } from './spoken.js';
+import { phrase } from '../data/phrases.js';
+
+// A wrong card names itself unless the mechanic says otherwise (onWrong: null).
+const nameIt = (it) => { const w = spokenOf(it); return w ? phrase('itIs', w) : null; };
 
 /**
  * @param ctx      game context
  * @param items    the cards, in display order
  * @param correct  the right item (or a predicate item => bool)
  * @param render   item => Node drawn inside the card
- * @param onWrong  optional item => text said after a wrong tap (e.g. "C'est le chien !")
+ * @param onWrong  item => text said after a wrong tap; default names the item ("C'est le chien !"); null = silent
  * @param after    optional item => text said after the right tap
  * @param cls      extra class for the row
  */
-export function choose(ctx, { items, correct, render, onWrong, after, cls = '' }) {
+export function choose(ctx, { items, correct, render, onWrong = nameIt, after, cls = '' }) {
   const isRight = typeof correct === 'function' ? correct : (it) => it === correct;
   return new Promise((resolve) => {
     const row = h('div', { class: `choices n${items.length} ${cls}` });
@@ -28,8 +33,9 @@ export function choose(ctx, { items, correct, render, onWrong, after, cls = '' }
           resolve(it);
         } else {
           ctx.wrong(card);
-          if (onWrong) {
-            await ctx.say(onWrong(it));
+          const text = onWrong ? onWrong(it) : null;
+          if (text) {
+            await ctx.say(text);
             if (!done) ctx.repeat();
           }
         }

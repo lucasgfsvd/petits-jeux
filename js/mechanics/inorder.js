@@ -39,9 +39,11 @@ export function round(ctx) {
     ctx.hintTarget = cards[0];
     cards.forEach((card, i) => card.addEventListener('pointerdown', async (e) => {
       e.preventDefault();
-      if (next >= cards.length || card.classList.contains('done')) return;
+      if (next >= cards.length) return;
+      if (card.classList.contains('done')) { ctx.say(label(seq[i])); return; }
       if (i !== next) {
         ctx.wrong(card);
+        ctx.say(label(seq[i]));
         return;
       }
       card.classList.add('done');

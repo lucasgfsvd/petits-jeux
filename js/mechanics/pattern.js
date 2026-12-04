@@ -1,6 +1,7 @@
 // "Qu'est-ce qui vient après ?" — continue the pattern (AB, AAB, ABB, ABC).
 // opts: pool
 import { h, pickOne, sample, shuffle } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { choose } from '../core/choices.js';
 import { visual } from '../core/render.js';
 import { word } from '../core/i18n.js';
@@ -26,7 +27,7 @@ export async function round(ctx) {
   const answer = seq.pop();
 
   const slot = h('span', { class: 'slot' }, '❓');
-  ctx.stage.append(h('div', { class: 'show pattern-row' }, ...seq.map((it) => visual(it)), slot));
+  ctx.stage.append(h('div', { class: 'show pattern-row' }, ...seq.map((it) => speakable(visual(it), word(it))), slot));
 
   const others = [...new Set(pick.filter((it) => it !== answer))];
   while (others.length < 2) others.push(...sample(pool, 1, [answer, ...others]));
@@ -36,7 +37,7 @@ export async function round(ctx) {
     correct: answer,
     render: (it) => visual(it),
     after: (it) => {
-      slot.replaceWith(visual(it));
+      slot.replaceWith(speakable(visual(it), word(it)));
       return word(it);
     },
   });

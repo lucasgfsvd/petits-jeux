@@ -2,6 +2,7 @@
 // opts: mode ('color'|'category'), pool (colours, for 'color'), sets (arrays, for 'category'),
 //       groups: [baskets per level], items: [things per level]
 import { h, shuffle, sample, pickOne, sleep, flash } from '../core/ui.js';
+import { speakable } from '../core/spoken.js';
 import { draggable, hits } from '../core/drag.js';
 import { word } from '../core/i18n.js';
 import { phrase } from '../data/phrases.js';
@@ -51,12 +52,13 @@ export async function round(ctx) {
     const label = gr.icon
       ? h('div', { class: 'so-label' }, '🧺', gr.icon)
       : h('div', { class: 'so-label' }, '🧺', h('span', { class: 'so-swatch' }));
+    if (gr.say) speakable(label, gr.say);
     const b = h('div', { class: 'so-basket' }, label, h('div', { class: 'so-in' }));
     b.style.setProperty('--c', gr.color);
     b.dataset.key = gr.key;
     return b;
   });
-  const pieces = chosen.map((t) => h('div', { class: 'so-item' }, t.e));
+  const pieces = chosen.map((t) => speakable(h('div', { class: 'so-item' }, t.e), t.say));
   ctx.stage.append(h('div', { class: 'so-baskets' }, ...baskets), h('div', { class: 'so-items' }, ...pieces));
 
   let left = chosen.length;
@@ -75,7 +77,7 @@ export async function round(ctx) {
           if (!target) return false;
           if (target.dataset.key !== String(t.key)) { ctx.wrong(el); return false; }
           el.remove();
-          target.querySelector('.so-in').append(h('span', {}, t.e));
+          target.querySelector('.so-in').append(speakable(h('span', {}, t.e), t.say));
           flash(target, 'bounce');
           sfx.drop();
           ctx.say(t.say);

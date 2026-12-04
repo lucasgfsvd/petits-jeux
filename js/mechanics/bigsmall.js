@@ -3,6 +3,7 @@
 import { h, pickOne, shuffle } from '../core/ui.js';
 import { choose } from '../core/choices.js';
 import { phrase } from '../data/phrases.js';
+import { word } from '../core/i18n.js';
 import { useStyle } from '../core/style.js';
 
 useStyle('bigsmall', `
@@ -25,6 +26,8 @@ export async function round(ctx) {
   await choose(ctx, {
     items: shuffle(sizes),
     correct: best,
+    onWrong: () => word(item),
+    after: () => word(item),
     render: (s) => h('span', { class: 'bs-emo', style: { fontSize: `calc(clamp(120px, 26vmin, 220px) * ${s})` } }, item.e),
   });
 }
