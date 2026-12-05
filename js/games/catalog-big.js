@@ -14,6 +14,7 @@ const MID = [3, 4, 4];
 const sayLetter = (it) => phrase('letter', it.ch);
 
 export const bigGames = [
+  G('stories', '📚', 'Histoires', 'おはなし', 'stories', { world: 'big' }, { toy: true }),
   G('studio', '🖼️', 'Atelier', 'アトリエ', 'studio', {}, { toy: true }),
   G('cars', '🚦', 'Les voitures', 'くるま の まち', 'cars', {}, { toy: true }),
   G('farm', '🐄', 'La ferme', 'ぼくじょう', 'playground', { scene: 'farm' }, { toy: true }),

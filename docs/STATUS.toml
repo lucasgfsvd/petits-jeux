@@ -23,7 +23,7 @@ next_actions = [
   "Install on the iPad mini from https://lucasgfsvd.github.io/petits-jeux/ (Safari > Share > Add to Home Screen), open once on wifi",
   "Airplane-mode test on the real iPad: every game in both worlds and both languages, voices downloaded",
   "Listen to the Japanese prompts on the iPad voice and fix any word it misreads",
-  "Roadmap: a Stories hub (one tile per world) of many 2-3 minute children's stories in French and Japanese: illustrated scenes read aloud page by page, where touching a character or thing makes it speak/move and says its word, plus 1-2 small questions per story to reinforce the vocabulary (start with a story engine + 3 stories per world)",
+  "More stories: add 2-3 per world (one file each in js/data/stories/ + a line in shelf-small.js / shelf-big.js); have a native speaker skim the Japanese of the first six",
 ]
 
 # Optional: what is actually in the way (max 5). A blocker is something outside
