@@ -7,5 +7,5 @@ Offline PWA of learning games for two small children (3 and 5) on an iPad mini, 
 - **Children cannot read**: every instruction is spoken, targets are big, no text-only buttons, no fail states.
 - **Everything on screen speaks**: a wrong answer names itself (choose() default), a right one is said, and any other word/number is marked with speakable() (js/core/spoken.js); never nest data-say inside an element that already speaks.
 - Mechanic CSS goes next to its code via `useStyle()`; shared look in `css/`.
-- **After any file change run `node scripts/build-precache.mjs`** or iPads keep the old offline copy.
+- **After any file change run `node scripts/build-precache.mjs`**: it stamps the version into `sw.js`, which is how installed iPads notice and download the update (`js/core/updates.js`; tested by `tests/update.mjs`).
 - Gates: `node tests/smoke.mjs` (needs `python3 -m http.server 8765`) and `node scripts/check-file-sizes.mjs`.

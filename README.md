@@ -16,6 +16,12 @@ no internet once installed.
 Do this in the **last few days before the flight**: iOS may delete the offline
 copy of a home-screen app that has not been opened for some weeks.
 
+**Updates are automatic.** Whenever the app is opened (or the iPad comes back
+online while it is open), it checks for a new version, downloads every game in
+the background, and switches to it the next time the home screen shows — never
+in the middle of a game. Nothing to reinstall: one icon, always up to date.
+Before the flight, just open it once on wifi and give it a few seconds.
+
 ## Before the flight (5 minutes)
 
 - **Voices:** Settings → Accessibility → Spoken Content → Voices → download a

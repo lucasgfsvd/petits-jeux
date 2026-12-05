@@ -2,11 +2,13 @@
 import { renderHome } from './home.js';
 import { openGame } from './core/shell.js';
 import { lang } from './core/i18n.js';
+import { startUpdates, onHomeShown } from './core/updates.js';
 
 const root = document.getElementById('app');
 document.documentElement.lang = lang();
 
 function home() {
+  onHomeShown();
   renderHome(root, (game) => openGame(game, root, home));
 }
 
@@ -17,8 +19,6 @@ document.addEventListener('touchmove', (e) => {
   if (!e.target.closest('.tiles')) e.preventDefault();
 }, { passive: false });
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch((err) => console.warn('offline cache', err));
-}
+startUpdates(() => !!root.querySelector('.home'));
 
 home();
