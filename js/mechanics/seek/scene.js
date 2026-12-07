@@ -1,10 +1,13 @@
 // A find-it scene: a themed backdrop with faint decorations, and touchable
 // objects scattered on a grid (one per cell, so nothing overlaps), each
 // gently bobbing. Positions are in %, sizes follow the scene's real size.
+// Objects can be picked up and carried around with a finger (core/grab.js).
 import { h, shuffle } from '../../core/ui.js';
 import { useStyle } from '../../core/style.js';
 import { shapeSvg } from '../../core/render.js';
 import { SCENES } from '../../data/scenes.js';
+import { sfx } from '../../core/sfx.js';
+import { makeDraggable } from '../../core/grab.js';
 
 useStyle('seek-scene', `
 .sk-scene { position: relative; flex: 1; align-self: stretch; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); min-height: 0; --cell: 100px; }
@@ -78,7 +81,14 @@ export function makeScene(sceneId) {
         style: { left: `${cx}%`, top: `${cy}%`, '--s': o.scale || 1, '--d': `${2.2 + Math.random() * 2}s`, '--dl': `${-Math.random() * 3}s`, '--wx': `${Math.round(Math.random() * 12 - 6)}px` },
       }, h('span', { class: 'sk-bob' }, hop));
       const obj = { el: node, hop, data: o };
-      node.addEventListener('pointerdown', (e) => { e.preventDefault(); o.onTouch?.(obj); });
+      // Tap it, or pick it up and carry it: either way it is "touched"
+      // (it says its name; the asked one is found). It stays where dropped.
+      makeDraggable(node, {
+        area: el,
+        onTap: () => o.onTouch?.(obj),
+        onPick: () => o.onTouch?.(obj),
+        onDrop: () => { sfx.drop(); return true; },
+      });
       el.append(node);
       return obj;
     });

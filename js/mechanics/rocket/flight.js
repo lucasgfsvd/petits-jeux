@@ -8,6 +8,7 @@ import { numbers } from '../../data/basics.js';
 import { spaceThings } from '../../data/fun-things.js';
 import { funPhrase } from '../../data/phrases-fun.js';
 import { phrase } from '../../data/phrases.js';
+import { makeDraggable } from '../../core/grab.js';
 
 const tap = (el, fn) => el.addEventListener('pointerdown', (e) => { e.preventDefault(); fn(); });
 
@@ -70,7 +71,7 @@ export async function countdownAndLaunch(ctx, scene, rocket) {
   await sleep(2600);
 }
 
-/** In space: touch things (they say their names); the 🌍 button flies home. */
+/** In space: touch things (they say their names) or drag them around; the 🌍 button flies home. */
 export async function visitSpace(ctx, scene, rocket) {
   scene.querySelectorAll('.rk-cloud, .rk-pad, .rk-tower, .rk-smoke').forEach((x) => x.remove());
   scene.classList.add('in-space');
@@ -79,13 +80,15 @@ export async function visitSpace(ctx, scene, rocket) {
   const spots = shuffle([[14, 18], [84, 16], [12, 52], [88, 50], [24, 84], [76, 84], [50, 12], [36, 34], [66, 36]]);
   const things = shuffle(spaceThings).slice(0, spots.length).map((t, i) => {
     const el = h('button', { class: 'rk-thing', style: { left: `${spots[i][0]}%`, top: `${spots[i][1]}%` } }, t.e);
-    tap(el, () => {
+    const meet = () => {
       sfx.pop();
       el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
       ctx.say(phrase('itIs', word(t)));
       touched.add(t.id);
       if (touched.size >= 3) home.classList.add('ready');
-    });
+    };
+    // tap: it says its name; drag: float it around space
+    makeDraggable(el, { area: scene, onTap: meet, onPick: meet, onDrop: () => true });
     return el;
   });
   const touched = new Set();

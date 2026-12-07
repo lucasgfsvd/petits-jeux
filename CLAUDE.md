@@ -7,6 +7,7 @@ Offline PWA of learning games for two small children (3 and 5) on an iPad mini, 
 - **Children cannot read**: every instruction is spoken, targets are big, no text-only buttons, no fail states.
 - **Everything on screen speaks**: a wrong answer names itself (choose() default), a right one is said, and any other word/number is marked with speakable() (js/core/spoken.js); never nest data-say inside an element that already speaks.
 - **Stories are data**: one file per story in `js/data/stories/` (format in `kit.js`), listed in `shelf-small.js` / `shelf-big.js`; the player lives in `js/mechanics/story/`.
+- **Dragging**: use `makeDraggable()` from `js/core/grab.js` (tap vs. drag decided once for every game; modes position/float/none, list scrolling) or `addRoamer()` (core/roam.js) for vehicles/animals; never write per-game pointer code.
 - Mechanic CSS goes next to its code via `useStyle()`; shared look in `css/`.
 - **After any file change run `node scripts/build-precache.mjs`**: it stamps the version into `sw.js`, which is how installed iPads notice and download the update (`js/core/updates.js`; tested by `tests/update.mjs`).
 - Tests open games through `window.__pj.open(id)` / `__pj.ids(world)` (js/app.js), not by clicking tiles.

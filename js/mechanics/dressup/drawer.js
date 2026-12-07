@@ -30,7 +30,7 @@ export function applyOutfit(look, o) {
 function button(content, onTap, extra = {}) {
   const b = h('button', { class: `dz-item ${extra.cls || ''}` }, content);
   if (extra.band) b.append(h('span', { class: 'band', style: { background: extra.band } }));
-  b.addEventListener('pointerdown', (e) => { e.preventDefault(); onTap(); });
+  b._tap = onTap; // wired by dressup.js: tap it, or drag it onto the character
   return b;
 }
 

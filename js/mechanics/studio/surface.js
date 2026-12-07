@@ -1,6 +1,8 @@
 // The studio's drawing surface. Everything drawn is kept as a list of actions
 // (strokes, shapes, stickers, clears) and replayed, so undo is cheap on an
-// iPad mini and the picture stays sharp when the screen rotates.
+// iPad mini and the picture stays sharp when the screen rotates. An action
+// may carry onUndo() for things living outside the canvas, like the movable
+// sticker elements of studio/stickers.js.
 import { h } from '../../core/ui.js';
 
 const PATHS = new Map();
@@ -122,7 +124,7 @@ export function makeSurface() {
     },
     undo() {
       if (!actions.length) return false;
-      actions.pop();
+      actions.pop().onUndo?.(); // e.g. a placed sticker element removes itself
       redraw();
       return true;
     },

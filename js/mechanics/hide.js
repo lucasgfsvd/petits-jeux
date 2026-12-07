@@ -1,10 +1,12 @@
 // Hide and seek: animals peek out, hide behind bushes; find the one asked for.
+// Tap a bush to look behind it, or push it aside with a finger.
 // opts: pool, spots: [bushes per level]
 import { h, sample, shuffle, freshTarget, sleep } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { useStyle } from '../core/style.js';
 import { word } from '../core/i18n.js';
 import { phrase } from '../data/phrases.js';
+import { makeDraggable } from '../core/grab.js';
 
 useStyle('hide', `
 .hide-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 20px; }
@@ -24,6 +26,8 @@ useStyle('hide', `
   content: ''; position: absolute; top: -18%; width: 46%; height: 60%; border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, #81c784, #43a047 70%);
 }
+.hide-bush { transition: translate .3s ease-out; }
+.hide-spot.pushing .hide-bush { transition: none; }
 .hide-bush::before { left: 4%; }
 .hide-bush::after { right: 4%; }
 `);
@@ -56,8 +60,7 @@ export async function round(ctx) {
   await new Promise((resolve) => {
     let done = false;
     for (const spot of spots) {
-      spot.addEventListener('pointerdown', async (e) => {
-        e.preventDefault();
+      const look = async () => {
         if (done) return;
         if (!spot.classList.contains('hidden')) { ctx.say(word(spot.animal)); return; }
         spot.classList.remove('hidden');
@@ -73,6 +76,20 @@ export async function round(ctx) {
         await sleep(400);
         spot.classList.add('hidden');
         if (!done) ctx.repeat();
+      };
+      const bush = spot.querySelector('.hide-bush');
+      let x0 = 0;
+      spot.addEventListener('pointerdown', (e) => { x0 = e.clientX; }, true);
+      makeDraggable(spot, {
+        mode: 'none',
+        onTap: look,
+        onPick: () => spot.classList.add('pushing'),
+        onMove: (el, pt) => {
+          const dx = Math.max(-110, Math.min(110, pt.x - x0));
+          bush.style.translate = `${dx}px 0`;
+          if (Math.abs(dx) > 50 && !spot.peeked) { spot.peeked = true; look(); }
+        },
+        onDrop: () => { spot.classList.remove('pushing'); bush.style.translate = ''; spot.peeked = false; return true; },
       });
     }
   });

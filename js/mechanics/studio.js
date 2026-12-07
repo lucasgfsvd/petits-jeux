@@ -1,6 +1,7 @@
 // Toy: the painting studio. Brushes in 11 colours (one is a rainbow) and 3
 // sizes, an eraser, 8 shapes and over 100 stickers to stamp, undo and clear.
-// Picking a colour, shape or sticker says its name.
+// Picking a colour, shape or sticker says its name. Stuck-on stickers can be
+// moved with a finger, and go away when held or dropped on the 🗑️.
 import { h } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { label } from '../core/i18n.js';
@@ -9,6 +10,7 @@ import { stickerSheets } from '../data/stickers.js';
 import { toyPhrase } from '../data/phrases-toys.js';
 import { makeSurface } from './studio/surface.js';
 import { makeToolbar, INKS, SIZES } from './studio/toolbar.js';
+import { makeStickerLayer } from './studio/stickers.js';
 
 const STAMP = 3.5; // shapes and stickers are this many times the brush width
 
@@ -23,10 +25,16 @@ export function round(ctx) {
     onTool: () => sfx.tap(),
     onSize: () => sfx.tap(),
     onUndo: () => { if (paper.undo()) sfx.flip(); },
-    onClear: () => { if (!paper.isEmpty()) { paper.add({ type: 'clear' }); sfx.pop(); } },
+    onClear: () => {
+      if (paper.isEmpty()) return;
+      const gone = stickers.removeAll();
+      paper.add({ type: 'clear', onUndo: () => stickers.restore(gone) });
+      sfx.pop();
+    },
   });
   ctx.stage.append(bar.tools, h('div', { class: 'studio-main' }, paper.wrap, bar.drawer, bar.bottom));
   paper.fit();
+  const stickers = makeStickerLayer(paper, { say, trash: () => bar.tools.lastElementChild });
 
   const strokes = new Map();
   const inkColor = () => state.ink.hex;
@@ -43,7 +51,7 @@ export function round(ctx) {
     }
     if (state.tool === 'sticker') {
       sfx.pop();
-      paper.add({ type: 'sticker', e: state.sticker.e, x: p.x, y: p.y, size: stampSize() });
+      stickers.place(state.sticker, p.x, p.y, stampSize()); // a movable sticker (studio/stickers.js)
       if (Math.random() < 0.5) say(state.sticker);
       return;
     }

@@ -1,5 +1,6 @@
 // Two trays of things: touch a tray to hear it counted (each thing lights up),
-// then give the crown 👑 to the tray with more.
+// then give the crown 👑 to the tray with more (tap a crown, or drag a crown
+// onto a tray).
 // opts: max [per level], digits (also show each tray's number, for the 5-year-old)
 import { h, randInt, pickOne, sleep, flash } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
@@ -9,6 +10,8 @@ import { sparkle } from '../core/celebrate.js';
 import { numbers } from '../data/basics.js';
 import { counters } from '../data/counters.js';
 import { seekPhrase } from '../data/phrases-seek.js';
+import { makeDraggable } from '../core/grab.js';
+import { hits } from '../core/drag.js';
 
 useStyle('trays', `
 .tr-wrap { display: flex; gap: 4vmin; align-items: stretch; justify-content: center; width: 100%; flex: 1; min-height: 0; }
@@ -65,25 +68,36 @@ export async function round(ctx) {
   ctx.hintTarget = cols.find((c) => c.n === best).crown;
 
   await new Promise((resolve) => {
+    const give = async (c, crown) => {
+      if (done) return false;
+      if (c.n === best) {
+        done = true;
+        counting++;
+        c.tray.classList.add('won');
+        sparkle(c.tray, 12);
+        await ctx.say(seekPhrase('thereAre', word(numbers[c.n]) || c.n));
+        await ctx.right(crown);
+        resolve();
+        return true;
+      }
+      flash(crown, 'wiggle');
+      ctx.misses += 1;
+      if (ctx.misses >= 2) ctx.showHint();
+      await ctx.say(seekPhrase('thereAre', word(numbers[c.n]) || c.n));
+      if (!done) ctx.repeat();
+      return false;
+    };
     for (const c of cols) {
-      c.crown.addEventListener('pointerdown', async (ev) => {
-        ev.preventDefault();
-        if (done) return;
-        if (c.n === best) {
-          done = true;
-          counting++;
-          c.tray.classList.add('won');
-          sparkle(c.tray, 12);
-          await ctx.say(seekPhrase('thereAre', word(numbers[c.n]) || c.n));
-          await ctx.right(c.crown);
-          resolve();
-        } else {
-          flash(c.crown, 'wiggle');
-          ctx.misses += 1;
-          if (ctx.misses >= 2) ctx.showHint();
-          await ctx.say(seekPhrase('thereAre', word(numbers[c.n]) || c.n));
-          if (!done) ctx.repeat();
-        }
+      makeDraggable(c.crown, {
+        mode: 'float',
+        onTap: () => give(c, c.crown),
+        onDrop: (pt) => {
+          const to = cols.find((x) => hits(pt, x.tray, 10));
+          if (!to) return false;
+          if (to.n === best) c.crown.style.translate = '';
+          give(to, c.crown);
+          return to.n === best;
+        },
       });
     }
     ctx.ask(() => seekPhrase(ctx.opts.digits ? 'trayAskNumber' : 'trayAsk'));

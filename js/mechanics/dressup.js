@@ -1,6 +1,7 @@
 // Toy: dress your own character. Picture drawers (outfits, hair, tops,
 // trousers & skirts, dresses, shoes, hats, glasses, things to hold, capes &
-// wings); touching an item puts it on (or takes it off) and says its word.
+// wings); touching an item — or dragging it onto the character — puts it on
+// (or takes it off) and says its word; dragging a worn item off removes it.
 // 🎤 goes on stage to dance (dressup/stage.js); 🎲 picks a surprise outfit.
 import { h, pickOne, flash } from '../core/ui.js';
 import { useStyle } from '../core/style.js';
@@ -13,6 +14,7 @@ import { makePhrase } from '../data/phrases-make.js';
 import { makeFigure, defaultLook } from './dressup/figure.js';
 import { drawer, applyOutfit } from './dressup/drawer.js';
 import { showStage } from './dressup/stage.js';
+import { dragOnto, dragOff } from './dressup/dragwear.js';
 
 useStyle('dressup', `
 .game.dressup .stage { flex-direction: row; align-items: stretch; gap: 12px; padding-top: 0; }
@@ -91,7 +93,11 @@ function dressingRoom(ctx, start, startTab, save) {
       setLook: (l, said) => { look = l; sfx.good(); sparkle(fig, 10); ctx.say(said); redraw(); },
       look: () => look,
     };
-    function fill() { itemsBox.replaceChildren(...drawer(tab, look, api, items, outfits)); }
+    function fill() {
+      const nodes = drawer(tab, look, api, items, outfits);
+      nodes.forEach((n) => { if (n._tap) dragOnto(n, { figure: fig, scroller: itemsBox, onTap: n._tap }); });
+      itemsBox.replaceChildren(...nodes);
+    }
 
     const dice = h('button', { class: 'dz-act', 'aria-label': 'surprise' }, '🎲');
     dice.addEventListener('pointerdown', (e) => {
@@ -101,7 +107,11 @@ function dressingRoom(ctx, start, startTab, save) {
     });
     const stageBtn = h('button', { class: 'dz-act stage-btn', 'aria-label': 'stage' }, '🎤');
     stageBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.fanfare(); save(look, tab); resolve(true); });
-    fig.addEventListener('pointerdown', () => { sfx.good(); ctx.say(makePhrase('tadam')); flash(fig, 'pop', 500); });
+    dragOff(fig, {
+      look: () => look,
+      onTap: () => { sfx.good(); ctx.say(makePhrase('tadam')); flash(fig, 'pop', 500); },
+      takeOff: (slot) => { const it = items.find((x) => x.id === look.wear[slot]); if (it) wearItem(it); },
+    });
     room.append(h('div', { class: 'dz-actions' }, stageBtn, dice));
 
     fill();

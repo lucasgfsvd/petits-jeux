@@ -1,11 +1,14 @@
-// Rocket, part 1: the launch pad. Tap the four parts to stack the rocket,
-// tap the astronaut to get in, press the pump to fill the tank.
+// Rocket, part 1: the launch pad. Tap the four parts (or drag them onto the
+// rocket) to stack it, tap the astronaut (or drag them into the rocket) to get
+// in, press the pump to fill the tank.
 import { h, sleep, shuffle } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { word } from '../../core/i18n.js';
 import { sparkle } from '../../core/celebrate.js';
 import { rocketParts } from '../../data/fun-things.js';
 import { funPhrase } from '../../data/phrases-fun.js';
+import { makeDraggable } from '../../core/grab.js';
+import { hits } from '../../core/drag.js';
 
 const ST = 'stroke="#37474f" stroke-width="4" stroke-linejoin="round"';
 const PARTS = {
@@ -50,7 +53,7 @@ export async function buildRocket(ctx, scene) {
     rocketParts.forEach((p, i) => {
       const el = h('div', { class: 'rk-part loose', html: PARTS[p.id], style: { left: `${spots[i][0]}%`, top: `${spots[i][1]}%` } });
       scene.append(el);
-      tap(el, async () => {
+      const attach = async () => {
         if (el.classList.contains('busy')) return;
         el.classList.add('busy');
         sfx.drop();
@@ -59,6 +62,13 @@ export async function buildRocket(ctx, scene) {
         sparkle(el);
         left -= 1;
         if (!left) done();
+      };
+      makeDraggable(el, {
+        area: scene,
+        enabled: () => !el.classList.contains('busy'),
+        onTap: attach,
+        onPick: () => ctx.say(word(p)),
+        onDrop: (pt) => { if (hits(pt, rocket, 40)) attach(); else sfx.drop(); return true; },
       });
     });
   });
@@ -69,13 +79,24 @@ export async function buildRocket(ctx, scene) {
   scene.append(astro);
   ctx.hintTarget = astro;
   ctx.ask(() => funPhrase('board'));
-  await new Promise((done) => tap(astro, async () => {
-    sfx.good();
-    astro.classList.add('walk-in');
-    await sleep(1200);
-    astro.remove();
-    done();
-  }));
+  await new Promise((done) => {
+    let gone = false;
+    const board = async () => {
+      if (gone) return;
+      gone = true;
+      sfx.good();
+      astro.style.translate = '';
+      astro.classList.add('walk-in');
+      await sleep(1200);
+      astro.remove();
+      done();
+    };
+    makeDraggable(astro, {
+      mode: 'float',
+      onTap: board,
+      onDrop: (pt) => { if (!hits(pt, rocket, 40)) return false; board(); return true; },
+    });
+  });
 
   // Fill the tank: five presses on the pump.
   const fill = h('div', { class: 'rk-fill' });

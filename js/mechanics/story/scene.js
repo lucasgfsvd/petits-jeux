@@ -6,6 +6,7 @@ import { useStyle } from '../../core/style.js';
 import { sfx } from '../../core/sfx.js';
 import { lang } from '../../core/i18n.js';
 import { phrase } from '../../data/phrases.js';
+import { makeDraggable } from '../../core/grab.js';
 
 export const BACKDROPS = {
   meadow: 'linear-gradient(#bbdefb 0 35%, #9ccc65 35%)',
@@ -56,12 +57,21 @@ export function drawScene(ctx, page) {
   const props = page.props.map((p) => {
     const cls = ['st-prop', p.flip ? 'flip' : '', p.enter ? `st-enter-${p.enter}` : ''].join(' ');
     const node = h('button', { class: cls, style: { left: `${p.x}%`, top: `${p.y}%`, '--s': p.size || 1 } }, h('span', { class: 'fl' }, h('span', { class: 'em' }, p.e)));
-    node.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
+    const talk = () => {
       sfx.pop();
       flash(node, p.anim || 'hop', 900);
       const said = p.says ? p.says[lang()] : (p.word ? phrase('itIs', p.word[lang()]) : null);
       if (said) ctx.say(said);
+    };
+    // Tap: it moves and talks. Drag: carry it around the page (it stays there).
+    makeDraggable(node, {
+      area: el,
+      onTap: talk,
+      onPick: () => {
+        node.className = node.className.replace(/\bst-enter-\w+/, ''); // stop the walk-in animation
+        talk();
+      },
+      onDrop: () => { sfx.drop(); return true; },
     });
     el.append(node);
     return node;

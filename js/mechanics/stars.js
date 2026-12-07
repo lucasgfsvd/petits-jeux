@@ -1,5 +1,6 @@
 // Toy: tap the night sky, a star appears and is counted out loud.
 // opts.max: after this many stars, fireworks and the sky clears.
+// A star can be dragged around (make constellations); tapping it says its number.
 import { h, sleep } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { confetti } from '../core/celebrate.js';
@@ -7,14 +8,16 @@ import { useStyle } from '../core/style.js';
 import { word } from '../core/i18n.js';
 import { numbers } from '../data/basics.js';
 import { phrase } from '../data/phrases.js';
+import { makeDraggable } from '../core/grab.js';
 
 useStyle('stars', `
 .sky {
   position: absolute; inset: 0; overflow: hidden; touch-action: none;
   background: radial-gradient(ellipse at 70% 20%, #3949ab, #1a237e 55%, #0d1240);
 }
-.sky-star { position: absolute; font-size: 64px; line-height: 1; transform: translate(-50%, -50%); pointer-events: none; }
-.sky-num { position: absolute; font-size: 26px; font-weight: 800; color: #fff59d; transform: translate(-50%, 26px); pointer-events: none; }
+.sky-star { position: absolute; font-size: 64px; line-height: 1; transform: translate(-50%, -50%); padding: 4px; }
+.sky-star .em { display: block; }
+.sky-num { position: absolute; left: 50%; top: 100%; font-size: 26px; font-weight: 800; color: #fff59d; transform: translate(-50%, -8px); pointer-events: none; }
 .sky-moon { position: absolute; right: 24px; bottom: 18px; font-size: 80px; pointer-events: none; }
 `);
 
@@ -32,9 +35,11 @@ export function round(ctx) {
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     n += 1;
-    const star = h('span', { class: 'sky-star', style: { left: `${x}px`, top: `${y}px` } }, '⭐');
-    const num = h('span', { class: 'sky-num', style: { left: `${x}px`, top: `${y}px` } }, String(n));
-    sky.append(star, num);
+    const k = n;
+    const star = h('span', { class: 'sky-star', style: { left: `${(x / r.width) * 100}%`, top: `${(y / r.height) * 100}%` } },
+      h('span', { class: 'em' }, '⭐'), h('span', { class: 'sky-num' }, String(k)));
+    sky.append(star);
+    makeDraggable(star, { area: sky, onTap: () => { sfx.note(440 + k * 40, 0.3); ctx.say(word(numbers[k])); }, onDrop: () => true });
     star.animate([{ scale: 0, rotate: '-90deg' }, { scale: 1.3 }, { scale: 1, rotate: '0deg' }], { duration: 400 });
     sfx.note(440 + n * 40, 0.3);
     ctx.say(word(numbers[n]));
@@ -45,7 +50,7 @@ export function round(ctx) {
       confetti(40);
       await ctx.say(phrase('bravo'));
       await sleep(1200);
-      sky.querySelectorAll('.sky-star, .sky-num').forEach((s) => s.remove());
+      sky.querySelectorAll('.sky-star').forEach((s) => s.remove());
       n = 0;
       busy = false;
     }
