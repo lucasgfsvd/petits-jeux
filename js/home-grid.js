@@ -1,4 +1,4 @@
-// The home screen's content: four shelves of tiles, or one opened folder.
+// The home screen's content: shelves of tiles, or one opened folder.
 import { h } from './core/ui.js';
 import { tr } from './core/i18n.js';
 import { starsOf } from './core/store.js';
@@ -46,7 +46,7 @@ export function homeContent({ world, games, folder, tap, go }) {
     return g ? gameTile(g, tap(() => go.game(g))) : null;
   };
 
-  const open = folder && layout.learn.concat(layout.play, layout.create).find((e) => e.folder && e.id === folder);
+  const open = folder && Object.values(layout).flat().find((e) => e.folder && e.id === folder);
   if (open) {
     const back = h('button', { class: 'folder-back', 'aria-label': 'back', onpointerdown: tap(() => go.folder(null)) }, '⬅️');
     return h('div', { class: 'shelves' },

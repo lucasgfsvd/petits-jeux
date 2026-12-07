@@ -1,12 +1,14 @@
-// How each world's home screen is arranged: four picture-labelled shelves,
+// How each world's home screen is arranged: picture-labelled shelves (the
+// interactive games and memory first, simpler toys on 'more'),
 // and on them game ids (from catalog-small.js / catalog-big.js, without the
 // s-/b- prefix) or FOLDERS that open a second grid. A game not listed here
 // is not shown. A new game = a catalog entry + its id on a shelf below.
 
 export const SHELVES = [
-  { id: 'stories', icon: '📚', name: { fr: 'Histoires', ja: 'おはなし' } },
   { id: 'play', icon: '🎮', name: { fr: 'Jouer', ja: 'あそぼう' } },
+  { id: 'stories', icon: '📚', name: { fr: 'Histoires', ja: 'おはなし' } },
   { id: 'create', icon: '🎨', name: { fr: 'Créer', ja: 'つくろう' } },
+  { id: 'more', icon: '🎈', name: { fr: 'Encore des jeux', ja: 'もっと あそぼう' } },
   { id: 'learn', icon: '🧠', name: { fr: 'Apprendre', ja: 'まなぼう' } },
 ];
 
@@ -15,8 +17,8 @@ const F = (id, icon, fr, ja, games) => ({ folder: true, id, icon, name: { fr, ja
 export const LAYOUT = {
   small: {
     stories: ['stories'],
-    play: ['cars', 'jump', 'kart', 'football', 'basketball', 'dance', 'chores', 'fishing', 'dino', 'rocket', 'farm', 'zoo', 'drums',
-      'balloons', 'stars', 'sounds', 'xylophone', 'hide', 'feed', 'puzzle', 'memory'],
+    play: ['jump', 'kart', 'football', 'basketball', 'cars', 'dance', 'chores', 'dino', 'fishing', 'rocket', 'drums', 'memory'],
+    more: ['balloons', 'farm', 'zoo', 'xylophone', 'stars', 'sounds', 'hide', 'feed', 'puzzle'],
     create: ['studio', 'kitchen', 'dressup'],
     learn: [
       F('words', '🔤', 'Les mots', 'ことば', ['animals', 'fruits', 'food', 'vehicles', 'clothes', 'body', 'sea', 'sky',
@@ -28,8 +30,8 @@ export const LAYOUT = {
   },
   big: {
     stories: ['stories'],
-    play: ['cars', 'jump', 'kart', 'football', 'basketball', 'dance', 'chores', 'fishing', 'dino', 'rocket', 'farm', 'zoo', 'drums',
-      'money', 'puzzle', 'memory', 'balloon-numbers', 'balloon-letters'],
+    play: ['jump', 'kart', 'football', 'basketball', 'cars', 'dance', 'chores', 'dino', 'fishing', 'rocket', 'drums', 'memory'],
+    more: ['balloon-numbers', 'balloon-letters', 'farm', 'zoo', 'money', 'puzzle'],
     create: ['studio', 'color-in', 'kitchen', 'dressup'],
     learn: [
       F('words', '🔤', 'Les mots', 'ことば', ['wild', 'jobs', 'house', 'flags', 'colors', 'shapes']),
