@@ -22,6 +22,7 @@ function voiceFor(tag) {
 }
 
 let token = 0;
+let closed = 0; // bumped only when a game is closed (stopSpeech)
 
 /** Speak text in the current language; resolves when done (or on a timeout). */
 export function speak(text, { rate } = {}) {
@@ -37,16 +38,22 @@ export function speak(text, { rate } = {}) {
     u.rate = rate ?? (lang() === 'ja' ? 0.9 : 0.85);
     // Safari sometimes never fires onend: never wait forever.
     const guard = setTimeout(resolve, 1500 + text.length * 160);
-    u.onend = u.onerror = () => { clearTimeout(guard); resolve(); };
+    let over = false;
+    u.onend = u.onerror = () => { over = true; clearTimeout(guard); resolve(); };
     // iPad Safari can start an utterance late, after the game that asked for it
-    // was closed: a stale one silences itself the moment it starts.
-    u.onstart = () => { if (my !== token) synth.cancel(); };
+    // was closed: such a one silences itself when it starts. Only a CLOSED game
+    // counts (a newer sentence already cancelled this one itself), and the late
+    // start event of an utterance that already ended/was cancelled is ignored —
+    // otherwise it would cancel the sentence that replaced it.
+    const myClosed = closed;
+    u.onstart = () => { if (!over && myClosed !== closed) synth.cancel(); };
     // A tiny delay after cancel() avoids iOS dropping the new utterance.
     setTimeout(() => { if (my === token) synth.speak(u); }, 40);
   });
 }
 
 export function stopSpeech() {
+  closed++;
   const my = ++token;
   if (!synth) return;
   synth.cancel();
