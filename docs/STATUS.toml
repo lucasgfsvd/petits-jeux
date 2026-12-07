@@ -15,12 +15,13 @@ purpose = "Offline iPad web app (PWA) with 60 French/Japanese learning games for
 stage = "active"
 
 # The date this file was last made true (YYYY-MM-DD).
-updated = 2026-12-06
+updated = 2026-12-07
 
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
   "Install on the iPad mini from https://lucasgfsvd.github.io/petits-jeux/ (Safari > Share > Add to Home Screen), open once on wifi",
+  "Time the kart race and the car town on the real iPad mini (frame rate) and simplify drawing if they stutter",
   "Airplane-mode test on the real iPad: every game in both worlds and both languages, voices downloaded",
   "Listen to the Japanese prompts on the iPad voice and fix any word it misreads",
   "More stories: add 2-3 per world (one file each in js/data/stories/ + a line in shelf-small.js / shelf-big.js); have a native speaker skim the Japanese of the first six",

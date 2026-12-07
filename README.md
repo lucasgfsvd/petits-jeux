@@ -44,9 +44,10 @@ Before the flight, just open it once on wifi and give it a few seconds.
 - Every instruction is spoken; nobody needs to read. If they do nothing for
   a while, the instruction is repeated and the answer glows. After two wrong
   taps, the answer glows too.
-- 📚 **Histoires** (first tile in both worlds): illustrated stories read aloud page by page (◀ ▶ to turn, 🔊 re-reads); touching a character or anything in the picture makes it move and speak; a short quiz at the end. 3 stories for the little one, 3 more for the big one (whose shelf has all 6).
-- Both worlds start with two free-play toys: 🖼️ the painting studio (11 colours incl. a rainbow brush, 3 sizes, eraser, 8 shapes, 100+ stickers that say their name, ↩️ undo) and 🚦 the car town (drag vehicles around; a tap honks — siren, bell, train whistle… — and says its name), 🐄 the farm and 🦒 the zoo (drag the animals around; a tap says the animal's cry and its name).
-- **Parents — birthday on the year wheel (🎡 L’année):** hold the small 🎂 for 2 seconds (the wheel gets a pink dashed ring), then tap your child's birth month. From then on "ton anniversaire" / たんじょうび is one of the events to place.
+- 📚 **Histoires**: illustrated stories read aloud page by page (◀ ▶, 🔊 re-reads); touching a character or anything in the picture makes it move and speak; a short quiz at the end.
+- 🎮 **Jouer**: 🚦 car town with rescue missions (fire, thief, ambulance, tow truck, rubbish, school bus, post, boat), 🏎️ kart race, ⚽ football penalties, 🏀 basketball, 🩰 ballet, 🎣 fishing, 🦖 dinosaur dig, 🚀 rocket launch, 🐄 farm and 🦒 zoo playgrounds, 🥁 drums, balloons, puzzles and more.
+- 🎨 **Créer**: 🖼️ the studio (colours, rainbow brush, shapes, ~320 stickers that say their name, undo), 🍳 cooking (burger, pizza, sushi, cake, ice cream for an animal customer), 👗 dress-up (everyday, princess, superhero and K-pop stage sets; 🎤 makes the character dance).
+- 🧠 **Apprendre**: folders of word, number, letter, time and thinking games.
 - 5 right answers = a big ⭐ (counted on the tile), and the game gets a bit harder.
 
 ## For the developer
