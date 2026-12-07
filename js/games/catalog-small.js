@@ -61,4 +61,6 @@ export const smallGames = [
   // Touchable clock and days song
   G('myclock', '⏰', 'Mon horloge', 'とけい', 'myclock', { simple: true }, { toy: true }),
   G('days-song', '🎵', 'La chanson des jours', 'ようび の うた', 'song', { kind: 'days' }, { toy: true }),
+  // Dance: move the dancer as the voice says
+  G('dance', '💃', 'La danse', 'ダンス', 'dance', {}),
 ];

@@ -15,7 +15,7 @@ const F = (id, icon, fr, ja, games) => ({ folder: true, id, icon, name: { fr, ja
 export const LAYOUT = {
   small: {
     stories: ['stories'],
-    play: ['cars', 'kart', 'football', 'basketball', 'ballet', 'fishing', 'dino', 'rocket', 'farm', 'zoo', 'drums',
+    play: ['cars', 'kart', 'football', 'basketball', 'dance', 'fishing', 'dino', 'rocket', 'farm', 'zoo', 'drums',
       'balloons', 'stars', 'sounds', 'xylophone', 'hide', 'feed', 'puzzle', 'memory'],
     create: ['studio', 'kitchen', 'dressup'],
     learn: [
@@ -28,7 +28,7 @@ export const LAYOUT = {
   },
   big: {
     stories: ['stories'],
-    play: ['cars', 'kart', 'football', 'basketball', 'ballet', 'fishing', 'dino', 'rocket', 'farm', 'zoo', 'drums',
+    play: ['cars', 'kart', 'football', 'basketball', 'dance', 'fishing', 'dino', 'rocket', 'farm', 'zoo', 'drums',
       'money', 'puzzle', 'memory', 'balloon-numbers', 'balloon-letters'],
     create: ['studio', 'color-in', 'kitchen', 'dressup'],
     learn: [
