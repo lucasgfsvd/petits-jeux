@@ -8,8 +8,8 @@
 import { HW, STEP, nearest, pointAt } from './track.js';
 
 export const WORLD = {
-  small: { top: 230, turn: 2.0, assist: 4.5, centre: 0.5, laps: 2, rival: [0.7, 0.76, 0.82], ahead: 0.6, behind: 0.98 },
-  big: { top: 270, turn: 2.4, assist: 1.3, centre: 0, laps: 3, rival: [0.74, 0.8, 0.86], ahead: 0.68, behind: 0.95 },
+  small: { top: 230, turn: 2.0, assist: 4.5, centre: 0.5, kerb: 1, laps: 2, rival: [0.7, 0.76, 0.82], ahead: 0.6, behind: 0.98 },
+  big: { top: 270, turn: 2.4, assist: 0.45, centre: 0, kerb: 0.62, laps: 3, rival: [0.82, 0.87, 0.92], ahead: 0.68, behind: 0.95 },
 };
 const KART_R = 22; // half the distance at which two karts touch
 
@@ -75,6 +75,8 @@ function stepPlayer(st, t, cfg, dt, ev) {
     p.a = wrap(a - sgn * 0.22);
     // one soft slow-down per bounce; a finger kept on that side just slides along the kerb
     if (!p.edgeCool) { p.edgeCool = 1.5; p.v *= 0.8; ev.push({ type: 'edge', side: sgn }); }
+    // big world: scraping along the kerb is slow, so steering matters
+    p.v = Math.min(p.v, cfg.top * cfg.kerb);
   }
   // laps: crossing the start line forward (or back, if driving the wrong way)
   if (prevI > t.N * 0.75 && p.i < t.N * 0.25) { p.lap += 1; ev.push({ type: 'lap', lap: p.lap }); resetItems(t); }
