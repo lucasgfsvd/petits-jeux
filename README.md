@@ -47,7 +47,7 @@ Before the flight, just open it once on wifi and give it a few seconds.
 - 📚 **Histoires**: illustrated stories read aloud page by page (◀ ▶, 🔊 re-reads); touching a character or anything in the picture makes it move and speak; a short quiz at the end.
 - 🎮 **Jouer**: 🚦 car town with rescue missions (fire, thief, ambulance, tow truck, rubbish, school bus, post, boat), 🏎️ kart race, ⚽ football penalties, 🏀 basketball, 🩰 ballet, 🎣 fishing, 🦖 dinosaur dig, 🚀 rocket launch, 🐄 farm and 🦒 zoo playgrounds, 🥁 drums, balloons, puzzles and more.
 - 🎨 **Créer**: 🖼️ the studio (colours, rainbow brush, shapes, ~320 stickers that say their name, undo), 🍳 cooking (burger, pizza, sushi, cake, ice cream for an animal customer), 👗 dress-up (everyday, princess, superhero and K-pop stage sets; 🎤 makes the character dance).
-- 🧠 **Apprendre**: folders of word, number, letter, time and thinking games.
+- 🧠 **Apprendre**: folders of word, number, letter, time and thinking games — mostly find-it scenes (everything moves and says its name when touched), a counting basket, a clock whose hands they drag (it says the time), a calendar to explore and days/months songs.
 - 5 right answers = a big ⭐ (counted on the tile), and the game gets a bit harder.
 
 ## For the developer
