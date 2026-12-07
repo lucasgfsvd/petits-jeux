@@ -21,8 +21,9 @@ let z = 10;
 /**
  * Put emoji `e` at (x%, y%) of `area`, draggable anywhere inside it.
  * flips: mirror when dragged right. onTap(el): called on a tap.
+ * onMove(el) / onDrop(el): called while it is dragged / when it is let go.
  */
-export function addRoamer(area, { e, x, y, flips = false, onTap, cls = '' }) {
+export function addRoamer(area, { e, x, y, flips = false, onTap, onMove, onDrop, cls = '' }) {
   const el = h('div', { class: `roam ${cls}`, 'data-tap': '', style: { left: `${x}%`, top: `${y}%` } }, h('span', {}, e));
   area.append(el);
   let drag = null;
@@ -47,6 +48,7 @@ export function addRoamer(area, { e, x, y, flips = false, onTap, cls = '' }) {
       drag.lastX = ev.clientX;
     }
     if (drag.moved > 12) el.classList.add('moving');
+    onMove?.(el);
   });
   const end = (ev) => {
     if (!drag || ev.pointerId !== drag.id) return;
@@ -56,6 +58,8 @@ export function addRoamer(area, { e, x, y, flips = false, onTap, cls = '' }) {
     if (tap) {
       flash(el, 'tapped', 500);
       onTap?.(el);
+    } else {
+      onDrop?.(el);
     }
   };
   el.addEventListener('pointerup', end);

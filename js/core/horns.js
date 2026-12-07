@@ -67,17 +67,24 @@ const SOUNDS = {
   rocket: () => { noise({ dur: 1.8, from: 150, to: 900, vol: 0.4 }); osc(90, { dur: 1.6, type: 'sawtooth', to: 400, vol: 0.06 }); },
   chop: () => noise({ dur: 1.4, from: 500, to: 500, vol: 0.3, wobble: 12 }),
   ring: () => { osc(988, { dur: 0.12, type: 'square', vol: 0.06 }); osc(988, { at: 0.18, dur: 0.12, type: 'square', vol: 0.06 }); },
+  reverse: () => { for (let i = 0; i < 4; i++) osc(1040, { at: i * 0.32, dur: 0.18, type: 'square', vol: 0.07 }); },
+  airhorn: () => { osc(155, { dur: 1, type: 'sawtooth', vol: 0.11 }); osc(196, { dur: 1, type: 'sawtooth', vol: 0.09 }); osc(233, { dur: 1, type: 'sawtooth', vol: 0.06 }); },
+  meep: () => { osc(700, { dur: 0.14, type: 'square', vol: 0.07, to: 820 }); osc(700, { at: 0.2, dur: 0.14, type: 'square', vol: 0.07, to: 820 }); },
+  prop: () => { noise({ dur: 1.3, from: 200, to: 260, vol: 0.25, wobble: 28 }); osc(110, { dur: 1.3, type: 'sawtooth', vol: 0.05, to: 130 }); },
 };
 
 const BY_VEHICLE = {
   car: 'beep', taxi: 'beep', bus: 'honk', truck: 'honk', firetruck: 'siren', police: 'wail', ambulance: 'siren',
   tractor: 'putt', motorbike: 'vroom', bike: 'bell', scooter: 'ring', train: 'whistle', plane: 'whoosh',
   helicopter: 'chop', rocket: 'rocket', boat: 'foghorn',
+  garbage: 'reverse', towtruck: 'honk', schoolbus: 'honk', postvan: 'beep', lorry: 'airhorn',
+  moped: 'meep', speedboat: 'vroom', smallplane: 'prop',
 };
 
 // How long each sound lasts (s), so the name is said after it.
 const DURATION = { beep: 0.65, honk: 0.6, siren: 1.6, wail: 1.6, bell: 0.65, whistle: 1.45, vroom: 0.9,
-  putt: 0.85, foghorn: 1.2, whoosh: 1.4, rocket: 1.8, chop: 1.4, ring: 0.3 };
+  putt: 0.85, foghorn: 1.2, whoosh: 1.4, rocket: 1.8, chop: 1.4, ring: 0.3,
+  reverse: 1.15, airhorn: 1, meep: 0.35, prop: 1.3 };
 
 /** Play the vehicle's own sound (a plain beep for anything unknown); returns its length in ms. */
 export function honk(vehicleId) {
