@@ -1,9 +1,10 @@
 // The studio's drawing surface. Everything drawn is kept as a list of actions
-// (strokes, shapes, stickers, clears) and replayed, so undo is cheap on an
+// (strokes, fills, shapes, stickers, scenes, clears) and replayed, so undo is cheap on an
 // iPad mini and the picture stays sharp when the screen rotates. An action
 // may carry onUndo() for things living outside the canvas, like the movable
 // sticker elements of studio/stickers.js.
 import { h } from '../../core/ui.js';
+import { drawStroke } from './brushes.js';
 
 const PATHS = new Map();
 
@@ -33,8 +34,6 @@ function shapePath(shape) {
   return p;
 }
 
-const segColor = (a, i) => (a.color === 'rainbow' ? `hsl(${(a.hue + i * 6) % 360} 90% 55%)` : a.color);
-
 export function makeSurface() {
   const canvas = h('canvas', { 'data-tap': '' });
   const wrap = h('div', { class: 'studio-paper' }, canvas);
@@ -42,30 +41,9 @@ export function makeSurface() {
   const dpr = window.devicePixelRatio || 1;
   const actions = [];
 
-  function drawStroke(a, from = 1) {
-    g.globalCompositeOperation = a.erase ? 'destination-out' : 'source-over';
-    g.lineWidth = a.width;
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-    const pts = a.pts;
-    if (pts.length === 1) {
-      g.fillStyle = segColor(a, 0);
-      g.beginPath();
-      g.arc(pts[0].x, pts[0].y, a.width / 2, 0, Math.PI * 2);
-      g.fill();
-    }
-    for (let i = Math.max(1, from); i < pts.length; i++) {
-      g.strokeStyle = segColor(a, i);
-      g.beginPath();
-      g.moveTo(pts[i - 1].x, pts[i - 1].y);
-      g.lineTo(pts[i].x, pts[i].y);
-      g.stroke();
-    }
-    g.globalCompositeOperation = 'source-over';
-  }
-
   function draw(a) {
-    if (a.type === 'stroke') drawStroke(a);
+    if (a.type === 'stroke') drawStroke(g, a);
+    else if (a.type === 'fill') g.drawImage(a.img, a.x, a.y, a.w, a.h);
     else if (a.type === 'shape') {
       g.save();
       g.translate(a.x - a.size / 2, a.y - a.size / 2);
@@ -73,11 +51,6 @@ export function makeSurface() {
       g.fillStyle = a.color === 'rainbow' ? `hsl(${a.hue} 90% 55%)` : a.color;
       g.fill(shapePath(a.shape));
       g.restore();
-    } else if (a.type === 'sticker') {
-      g.font = `${a.size}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(a.e, a.x, a.y);
     }
   }
 
@@ -120,7 +93,7 @@ export function makeSurface() {
     extend(a, p) {
       a.pts.push(p);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawStroke(a, a.pts.length - 1);
+      drawStroke(g, a, a.pts.length - 1);
     },
     undo() {
       if (!actions.length) return false;
