@@ -2,5 +2,7 @@
 import kitten from './kitten.js';
 import rainbow from './rainbow.js';
 import bear from './bear.js';
+import farm from './farm.js';
+import cow from './cow.js';
 
-export default [kitten, rainbow, bear];
+export default [kitten, rainbow, bear, farm, cow];

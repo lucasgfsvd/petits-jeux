@@ -23,6 +23,13 @@ export const BACKDROPS = {
   airport: 'linear-gradient(#e3f2fd 0 60%, #b0bec5 60%)',
   snow: 'linear-gradient(#e3f2fd 0 45%, #ffffff 45%)',
   autumn: 'linear-gradient(#fff3e0 0 40%, #ffb74d 40%)',
+  farm: 'linear-gradient(#b3e5fc 0 40%, #aed581 40% 78%, #a1887f 78%)',
+  dawn: 'linear-gradient(#ffcc80, #fff3e0 40%, #aed581 40% 78%, #a1887f 78%)',
+  castle: 'linear-gradient(#b0bec5 0 68%, #795548 68%)',
+  dark: 'linear-gradient(#263238, #37474f 70%, #212121 70%)',
+  party: 'linear-gradient(#fce4ec 0 68%, #f48fb1 68%)',
+  laundry: 'linear-gradient(#e0f7fa 0 68%, #80cbc4 68%)',
+  socks: 'linear-gradient(#f8bbd0, #e1bee7 40%, #b3e5fc 40% 70%, #fff59d 70%)',
 };
 
 useStyle('story-scene', `
@@ -56,7 +63,7 @@ export function drawScene(ctx, page) {
   const el = h('div', { class: 'st-scene', style: { background: BACKDROPS[page.bg] || BACKDROPS.meadow } });
   const props = page.props.map((p) => {
     const cls = ['st-prop', p.flip ? 'flip' : '', p.enter ? `st-enter-${p.enter}` : ''].join(' ');
-    const node = h('button', { class: cls, style: { left: `${p.x}%`, top: `${p.y}%`, '--s': p.size || 1 } }, h('span', { class: 'fl' }, h('span', { class: 'em' }, p.e)));
+    const node = h('button', { class: cls, style: { left: `${p.x}%`, top: `${p.y}%`, '--s': p.size || 1 } }, h('span', { class: 'fl' }, h('span', { class: 'em', style: p.hue == null ? null : { filter: `sepia(1) saturate(4) hue-rotate(${p.hue}deg)` } }, p.e)));
     const talk = () => {
       sfx.pop();
       flash(node, p.anim || 'hop', 900);
