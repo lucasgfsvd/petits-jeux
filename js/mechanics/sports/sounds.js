@@ -3,7 +3,7 @@
 // a whistle, ball bounces, a swish and a rim clank.
 import { audioContext, soundOut } from '../../core/sfx.js';
 
-function tone(freq, { at = 0, dur = 0.2, type = 'sine', vol = 0.12, to = null } = {}) {
+export function tone(freq, { at = 0, dur = 0.2, type = 'sine', vol = 0.12, to = null } = {}) {
   const ac = audioContext();
   if (!ac) return;
   const t = ac.currentTime + at;
@@ -21,7 +21,7 @@ function tone(freq, { at = 0, dur = 0.2, type = 'sine', vol = 0.12, to = null } 
 }
 
 let noiseBuf = null;
-function noise({ at = 0, dur = 0.4, vol = 0.2, type = 'bandpass', from = 800, to = 800, q = 1 } = {}) {
+export function noise({ at = 0, dur = 0.4, vol = 0.2, type = 'bandpass', from = 800, to = 800, q = 1 } = {}) {
   const ac = audioContext();
   if (!ac) return;
   if (!noiseBuf) {

@@ -1,6 +1,12 @@
 // Pictures of the dinosaurs: emoji for the T-rex and diplodocus, simple
 // cartoon SVGs for those with no emoji (triceratops, stegosaurus, pterodactyl).
 import { h } from '../../core/ui.js';
+import { useStyle } from '../../core/style.js';
+
+useStyle('dino-pic', `
+.dino-pic.svg { width: 100%; display: block; } .dino-pic.svg svg { width: 100%; height: auto; display: block; }
+.dino-pic.emo { font-size: min(30vw, 34vh); line-height: 1; }
+`);
 
 const S = 'stroke="#33261d" stroke-width="4" stroke-linejoin="round"';
 
