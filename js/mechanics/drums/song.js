@@ -1,7 +1,7 @@
 // The play-along song: "Frère Jacques" (traditional, public domain — known in
 // Japan as the same tune), played on a soft synth, with a drum pattern that
 // tells the child which pad to tap on each beat.
-import { audioContext } from '../../core/sfx.js';
+import { audioContext, soundOut } from '../../core/sfx.js';
 
 const N = { G3: 196, C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392, A: 440 };
 const BAR = {
@@ -44,7 +44,7 @@ export function playSong(onBeat) {
   let stopped = false;
   const out = ac ? ac.createGain() : null; // silenced by stop()
   if (ac) {
-    out.connect(ac.destination);
+    out.connect(soundOut());
     let t = ac.currentTime + 0.3;
     for (const [n, beats] of MELODY) {
       note(ac, out, t, N[n], beats * BEAT);

@@ -7,10 +7,12 @@ import { addStar } from './store.js';
 import { phrase } from '../data/phrases.js';
 import { tr } from './i18n.js';
 import { sayTextOf } from './spoken.js';
+import { stopAllSound } from './sfx.js';
 
 const ROUNDS_PER_STAR = 5;
 
 export async function openGame(game, root, onExit) {
+  stopAllSound(); // nothing from the previous game may carry over
   const mech = await import(`../mechanics/${game.mech}.js`);
   const stage = h('div', { class: 'stage' });
   const dots = h('div', { class: 'dots' },

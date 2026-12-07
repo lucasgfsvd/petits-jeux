@@ -1,7 +1,7 @@
 // A tiny synthesised step sequencer (WebAudio): a looping melody, bass,
 // chords and drums, no audio files. Used by the ballet and the dress-up stage.
 // startMusic(ctx, song) → stop(). It also stops by itself when the game exits.
-import { audioContext } from '../../core/sfx.js';
+import { audioContext, soundOut } from '../../core/sfx.js';
 
 const freq = (m) => 440 * 2 ** ((m - 69) / 12);
 
@@ -57,7 +57,7 @@ export function startMusic(ctx, song) {
   if (!ac) return () => {};
   const out = ac.createGain();
   out.gain.value = song.volume ?? 0.8;
-  out.connect(ac.destination);
+  out.connect(soundOut());
   const stepDur = 60 / song.bpm / (song.stepsPerBeat || 2);
   let step = 0;
   let next = ac.currentTime + 0.1;
@@ -135,5 +135,5 @@ export const WALTZ = {
 export function applause() {
   const ac = audioContext();
   if (!ac) return;
-  for (let i = 0; i < 26; i++) noiseHit(ac, ac.destination, ac.currentTime + Math.random() * 1.5, 0.05, 0.12 + Math.random() * 0.1, 1200);
+  for (let i = 0; i < 26; i++) noiseHit(ac, soundOut(), ac.currentTime + Math.random() * 1.5, 0.05, 0.12 + Math.random() * 0.1, 1200);
 }

@@ -1,5 +1,5 @@
 // Drum kit sounds synthesised with WebAudio (no recordings, works offline).
-import { audioContext } from '../../core/sfx.js';
+import { audioContext, soundOut } from '../../core/sfx.js';
 
 function noise(ac, dur) {
   const buf = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate);
@@ -14,7 +14,7 @@ function env(ac, t, vol, dur) {
   const g = ac.createGain();
   g.gain.setValueAtTime(vol, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  g.connect(ac.destination);
+  g.connect(soundOut());
   return g;
 }
 

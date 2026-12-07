@@ -4,6 +4,25 @@ let ac = null;
 /** The shared AudioContext (null until the first tap unlocks it). */
 export const audioContext = () => ac;
 
+// Every sound goes through one bus. Closing a game cuts the bus (stopAllSound),
+// which silences at once everything that game scheduled, songs and engines
+// included, so nothing leaks into the next game.
+let bus = null;
+
+/** Where a sound connects instead of ac.destination. */
+export function soundOut() {
+  if (!ac) return null;
+  if (!bus) { bus = ac.createGain(); bus.connect(ac.destination); }
+  return bus;
+}
+
+/** Silence everything playing or scheduled now (a game was closed). */
+export function stopAllSound() {
+  if (!bus) return;
+  try { bus.disconnect(); } catch { /* already gone */ }
+  bus = null;
+}
+
 export function unlockAudio() {
   try {
     ac ??= new (window.AudioContext || window.webkitAudioContext)();
@@ -22,7 +41,7 @@ function tone(freq, { dur = 0.15, type = 'sine', at = 0, vol = 0.18, slide = 0 }
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  osc.connect(g).connect(ac.destination);
+  osc.connect(g).connect(soundOut());
   osc.start(t);
   osc.stop(t + dur + 0.02);
 }

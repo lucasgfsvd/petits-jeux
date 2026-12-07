@@ -1,7 +1,7 @@
 // Sounds for the sports games, synthesised with WebAudio (offline):
 // a kart engine that follows the speed, splashes, turbo, kicks, crowd cheers,
 // a whistle, ball bounces, a swish and a rim clank.
-import { audioContext } from '../../core/sfx.js';
+import { audioContext, soundOut } from '../../core/sfx.js';
 
 function tone(freq, { at = 0, dur = 0.2, type = 'sine', vol = 0.12, to = null } = {}) {
   const ac = audioContext();
@@ -15,7 +15,7 @@ function tone(freq, { at = 0, dur = 0.2, type = 'sine', vol = 0.12, to = null } 
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(ac.destination);
+  o.connect(g).connect(soundOut());
   o.start(t);
   o.stop(t + dur + 0.02);
 }
@@ -41,7 +41,7 @@ function noise({ at = 0, dur = 0.4, vol = 0.2, type = 'bandpass', from = 800, to
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.05, dur / 3));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  src.connect(f).connect(g).connect(ac.destination);
+  src.connect(f).connect(g).connect(soundOut());
   src.start(t, Math.random());
   src.stop(t + dur + 0.05);
 }
@@ -76,7 +76,7 @@ export function engine() {
   lp.frequency.value = 700;
   g.gain.value = 0.0001;
   g.gain.exponentialRampToValueAtTime(0.035, ac.currentTime + 0.3);
-  o.connect(lp).connect(g).connect(ac.destination);
+  o.connect(lp).connect(g).connect(soundOut());
   o.start();
   let on = true;
   return {

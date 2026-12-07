@@ -2,7 +2,7 @@
 // draws one round into ctx.stage and resolves when the child solves it.
 // Toys (paint, piano…) simply never resolve.
 import { speak, stopSpeech } from './speech.js';
-import { sfx } from './sfx.js';
+import { sfx, stopAllSound } from './sfx.js';
 import { sparkle } from './celebrate.js';
 import { flash, sleep } from './ui.js';
 import { phrase } from '../data/phrases.js';
@@ -65,6 +65,7 @@ export function makeContext(game, stage) {
     stop() {
       ctx.alive = false;
       stopSpeech();
+      stopAllSound();
     },
   };
 

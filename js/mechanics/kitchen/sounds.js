@@ -1,5 +1,5 @@
 // Kitchen sounds: the service bell, munching, a sizzle.
-import { audioContext } from '../../core/sfx.js';
+import { audioContext, soundOut } from '../../core/sfx.js';
 
 function tone(f, at, dur, vol, type = 'sine') {
   const ac = audioContext();
@@ -11,7 +11,7 @@ function tone(f, at, dur, vol, type = 'sine') {
   o.frequency.setValueAtTime(f, t);
   g.gain.setValueAtTime(vol, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(ac.destination);
+  o.connect(g).connect(soundOut());
   o.start(t);
   o.stop(t + dur + 0.05);
 }
@@ -30,7 +30,7 @@ function noise(at, dur, vol, lp) {
   f.frequency.value = lp;
   const g = ac.createGain();
   g.gain.value = vol;
-  src.connect(f).connect(g).connect(ac.destination);
+  src.connect(f).connect(g).connect(soundOut());
   src.start(t);
 }
 

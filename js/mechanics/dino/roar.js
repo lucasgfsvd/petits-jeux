@@ -1,5 +1,5 @@
 // Dinosaur voices synthesised with WebAudio: a deep roar, a grunt, a hum, a screech.
-import { audioContext } from '../../core/sfx.js';
+import { audioContext, soundOut } from '../../core/sfx.js';
 
 function voice({ type = 'sawtooth', from, to, dur, vol = 0.2, at = 0, wobble = 0 }) {
   const ac = audioContext();
@@ -25,7 +25,7 @@ function voice({ type = 'sawtooth', from, to, dur, vol = 0.2, at = 0, wobble = 0
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + 0.08);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(f).connect(g).connect(ac.destination);
+  o.connect(f).connect(g).connect(soundOut());
   o.start(t);
   o.stop(t + dur + 0.05);
 }

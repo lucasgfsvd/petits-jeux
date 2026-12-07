@@ -38,12 +38,19 @@ export function speak(text, { rate } = {}) {
     // Safari sometimes never fires onend: never wait forever.
     const guard = setTimeout(resolve, 1500 + text.length * 160);
     u.onend = u.onerror = () => { clearTimeout(guard); resolve(); };
+    // iPad Safari can start an utterance late, after the game that asked for it
+    // was closed: a stale one silences itself the moment it starts.
+    u.onstart = () => { if (my !== token) synth.cancel(); };
     // A tiny delay after cancel() avoids iOS dropping the new utterance.
     setTimeout(() => { if (my === token) synth.speak(u); }, 40);
   });
 }
 
 export function stopSpeech() {
-  token++;
-  synth?.cancel();
+  const my = ++token;
+  if (!synth) return;
+  synth.cancel();
+  // iOS sometimes ignores one cancel() while an utterance is starting
+  // (unless something new was said since).
+  setTimeout(() => { if (my === token && (synth.speaking || synth.pending)) synth.cancel(); }, 120);
 }

@@ -1,6 +1,6 @@
 // Vehicle sounds synthesised with WebAudio: horns, sirens, a bell, a whistle,
 // engines and whooshes. hornFor(vehicleId) returns the sound for a vehicle.
-import { audioContext } from './sfx.js';
+import { audioContext, soundOut } from './sfx.js';
 
 function osc(freq, { at = 0, dur = 0.3, type = 'square', vol = 0.12, to = null } = {}) {
   const ac = audioContext();
@@ -15,7 +15,7 @@ function osc(freq, { at = 0, dur = 0.3, type = 'square', vol = 0.12, to = null }
   g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
   g.gain.setValueAtTime(vol, t + dur - 0.05);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(ac.destination);
+  o.connect(g).connect(soundOut());
   o.start(t);
   o.stop(t + dur + 0.02);
 }
@@ -47,7 +47,7 @@ function noise({ at = 0, dur = 1, vol = 0.25, from = 400, to = 2000, wobble = 0 
     lfo.start(t);
     lfo.stop(t + dur);
   }
-  src.connect(f).connect(g).connect(ac.destination);
+  src.connect(f).connect(g).connect(soundOut());
   src.start(t);
 }
 

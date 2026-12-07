@@ -1,7 +1,7 @@
 // Rocket, part 2: the big red button, the countdown 10 → 0 with rumble and
 // smoke, the climb through the clouds, space (touch everything), the way home.
 import { h, sleep, shuffle } from '../../core/ui.js';
-import { sfx, audioContext } from '../../core/sfx.js';
+import { sfx, audioContext, soundOut } from '../../core/sfx.js';
 import { word } from '../../core/i18n.js';
 import { confetti } from '../../core/celebrate.js';
 import { numbers } from '../../data/basics.js';
@@ -29,7 +29,7 @@ function rumble(seconds) {
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(0.6, t + seconds * 0.4);
   g.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
-  src.connect(f).connect(g).connect(ac.destination);
+  src.connect(f).connect(g).connect(soundOut());
   src.start(t);
 }
 
