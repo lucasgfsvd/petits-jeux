@@ -1,3 +1,5 @@
+// Limb dragging for the dance puppet: a limb TURNS around its joint, so this is
+// not core/grab.js (which moves things to positions).
 // Moving the dancer with the finger (several fingers at once work):
 // - drag a hand or a foot: the limb turns around its shoulder / hip to follow;
 // - drag the body: sideways moves along the stage, down ducks, a flick up jumps;

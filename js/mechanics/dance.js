@@ -1,6 +1,6 @@
 // La danse: pick a dancer, music plays, and the voice gives directions —
 // raise the right hand, duck, jump, go left… — which the child does WITH THE
-// FINGER on the puppet (grab.js). After ~3 s the part to move glows with an
+// FINGER on the puppet (dance/limbs.js). After ~3 s the part to move glows with an
 // arrow. Five done = one round. Free movement is always allowed (it is a toy
 // too); limbs drift back down between directions.
 // Mirror rule: the dancer faces the child; "droite"/みぎ = the screen's right.
@@ -12,7 +12,7 @@ import { phrase } from '../data/phrases.js';
 import { dancePhrase } from '../data/phrases-dance.js';
 import { startMusic, stepSeconds } from './ballet/music.js';
 import { makePuppet, PARTS } from './dance/puppet.js';
-import { attachGrab } from './dance/grab.js';
+import { attachGrab } from './dance/limbs.js';
 import { nextMove, completes, MOVES } from './dance/moves.js';
 import { makeStage, pickDancer, SONGS } from './dance/stage.js';
 

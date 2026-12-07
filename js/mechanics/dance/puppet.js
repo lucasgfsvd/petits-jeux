@@ -1,7 +1,7 @@
 // A posable dancer: one SVG with rotating arms and legs, moved around a
 // stage. The pose is plain numbers (degrees "raised" per limb, 0 = hanging
 // down) so the instructions can be checked against it (moves.js); the finger
-// handling lives in grab.js.
+// handling lives in limbs.js.
 // Mirror rule: the puppet faces the child, so the limb drawn on the RIGHT of
 // the screen (.arm-r/.leg-r) is "la main droite" / みぎて — the child's right.
 import { h } from '../../core/ui.js';
