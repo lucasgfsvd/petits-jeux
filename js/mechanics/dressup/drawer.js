@@ -6,12 +6,14 @@ import { sfx } from '../../core/sfx.js';
 import { word } from '../../core/i18n.js';
 import { skins, hairColors, hairStyles } from '../../data/dressup.js';
 import { figureSvg } from './figure.js';
+import { itemThumb } from './thumb.js';
 
 useStyle('dressup-drawer', `
 .dz-item { position: relative; height: 92px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); font-size: 46px; line-height: 1;
   display: grid; place-items: center; overflow: hidden; }
 .dz-item.on { outline: 5px solid var(--accent); }
 .dz-item .band { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; }
+.dz-item svg.dz-thumb { width: 78px; height: 78px; filter: drop-shadow(0 0 1px #90a4ae) drop-shadow(0 0 1px #90a4ae); }
 .dz-item.outfit { height: 150px; padding: 4px; }
 .dz-item.outfit svg { height: 128px; width: auto; }
 .dz-item.outfit .badge { position: absolute; top: 4px; right: 6px; font-size: 26px; }
@@ -52,8 +54,7 @@ export function drawer(tab, look, api, items, outfits) {
       () => api.setLook({ ...api.look(), hair: { ...api.look().hair, style: s.id } }, word(s)), { cls: look.hair.style === s.id ? 'on' : '' }));
     return [...styles, h('div', { class: 'dz-sep' }), ...cols, h('div', { class: 'dz-sep' }), ...sk];
   }
-  return items.filter((it) => it.slot === tab).map((it) => button(it.icon, () => api.wear(it), {
+  return items.filter((it) => it.slot === tab).map((it) => button(h('span', { html: itemThumb(it) }), () => api.wear(it), {
     cls: look.wear[it.slot] === it.id ? 'on' : '',
-    band: it.look.color2 && it.look.deco === 'stripes' ? `repeating-linear-gradient(90deg, ${it.look.color} 0 8px, ${it.look.color2} 8px 14px)` : it.look.color,
   }));
 }

@@ -13,7 +13,8 @@ const M = {
   orderDone: { fr: 'Exactement ma commande ! Bravo, chef !', ja: 'ちゅうもん どおり！ すごい シェフ！' },
   emptyPlate: { fr: 'L’assiette est vide ! Ajoute quelque chose.', ja: 'おさら が からっぽ！ なにか のせて ね。' },
   // dress-up
-  dressIntro: { fr: 'Habille ton personnage ! Touche les vêtements.', ja: 'ふく を きせて あげよう！ タッチ して ね。' },
+  dressIntro: { fr: 'Habille ton personnage ! Glisse les vêtements sur lui, ou touche-les.', ja: 'ふく を きせて あげよう！ ふく を ひっぱって、 からだ に のせて ね。' },
+  undress: { fr: 'On enlève tout ! On recommence.', ja: 'ぜんぶ ぬいだ よ！ もう いちど きせて ね。' },
   onStage: { fr: 'Sur scène ! Touche l’écran pour applaudir !', ja: 'ステージ だよ！ タッチ して おうえん しよう！' },
   tadam: { fr: 'Tadam !', ja: 'じゃーん！' },
   cheer: { fr: ['Bravo !', 'Super star !', 'Quelle danse !'], ja: ['すてき！', 'かっこいい！', 'じょうず！'] },

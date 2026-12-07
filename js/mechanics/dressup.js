@@ -1,8 +1,11 @@
 // Toy: dress your own character. Picture drawers (outfits, hair, tops,
 // trousers & skirts, dresses, shoes, hats, glasses, things to hold, capes &
-// wings); touching an item — or dragging it onto the character — puts it on
-// (or takes it off) and says its word; dragging a worn item off removes it.
-// 🎤 goes on stage to dance (dressup/stage.js); 🎲 picks a surprise outfit.
+// wings, each showing the real garment); touching an item — or dragging it onto
+// the character — puts it on (or takes it off) and says its word; dragging a
+// worn item off removes it. The character starts in underwear (hair and skin are
+// remembered) so the children dress it themselves, clothes drawers first.
+// 🎤 goes on stage to dance (dressup/stage.js); 🎲 picks a surprise outfit;
+// 🧺 takes everything off.
 import { h, pickOne, flash } from '../core/ui.js';
 import { useStyle } from '../core/style.js';
 import { sfx } from '../core/sfx.js';
@@ -15,6 +18,7 @@ import { makeFigure, defaultLook } from './dressup/figure.js';
 import { drawer, applyOutfit } from './dressup/drawer.js';
 import { showStage } from './dressup/stage.js';
 import { dragOnto, dragOff } from './dressup/dragwear.js';
+import { fitThumbs } from './dressup/thumb.js';
 
 useStyle('dressup', `
 .game.dressup .stage { flex-direction: row; align-items: stretch; gap: 12px; padding-top: 0; }
@@ -35,14 +39,17 @@ useStyle('dressup', `
 @media (max-aspect-ratio: 1/1) { .game.dressup .stage { flex-direction: column; } .dz-room { flex: 1.3; } }
 `);
 
+// Hair and skin are kept from last time; the clothes are not, so each visit
+// starts with dressing.
 const load = () => {
   const saved = get('dressLook');
-  return saved && saved.wear ? saved : defaultLook();
+  const base = saved && saved.hair ? saved : defaultLook();
+  return { ...base, wear: {} };
 };
 
 export async function round(ctx) {
   let look = load();
-  let tab = 'sets';
+  let tab = 'top';
   for (;;) {
     const goStage = await dressingRoom(ctx, look, tab, (l, t) => { look = l; tab = t; set('dressLook', l); });
     if (!ctx.alive || !goStage) return;
@@ -97,6 +104,7 @@ function dressingRoom(ctx, start, startTab, save) {
       const nodes = drawer(tab, look, api, items, outfits);
       nodes.forEach((n) => { if (n._tap) dragOnto(n, { figure: fig, scroller: itemsBox, onTap: n._tap }); });
       itemsBox.replaceChildren(...nodes);
+      fitThumbs(itemsBox);
     }
 
     const dice = h('button', { class: 'dz-act', 'aria-label': 'surprise' }, '🎲');
@@ -105,6 +113,11 @@ function dressingRoom(ctx, start, startTab, save) {
       const o = pickOne(outfits);
       api.setLook(applyOutfit(look, o), word(o));
     });
+    const undress = h('button', { class: 'dz-act', 'aria-label': 'undress' }, '🧺');
+    undress.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      api.setLook({ ...look, wear: {} }, makePhrase('undress'));
+    });
     const stageBtn = h('button', { class: 'dz-act stage-btn', 'aria-label': 'stage' }, '🎤');
     stageBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.fanfare(); save(look, tab); resolve(true); });
     dragOff(fig, {
@@ -112,7 +125,7 @@ function dressingRoom(ctx, start, startTab, save) {
       onTap: () => { sfx.good(); ctx.say(makePhrase('tadam')); flash(fig, 'pop', 500); },
       takeOff: (slot) => { const it = items.find((x) => x.id === look.wear[slot]); if (it) wearItem(it); },
     });
-    room.append(h('div', { class: 'dz-actions' }, stageBtn, dice));
+    room.append(h('div', { class: 'dz-actions' }, stageBtn, dice, undress));
 
     fill();
     ctx.stage.replaceChildren(room, h('div', { class: 'dz-side' }, h('div', { class: 'dz-tabs' }, ...tabBtns), itemsBox));

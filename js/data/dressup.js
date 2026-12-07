@@ -73,10 +73,9 @@ export const items = [
 
 export const byId = new Map(items.map((i) => [i.id, i]));
 
-// Drawer tabs, by picture. 'hair' and 'sets' are special drawers.
+// Drawer tabs, by picture. 'hair' and 'sets' are special drawers. Clothes come
+// first so the children dress the character piece by piece; ready-made outfits last.
 export const tabs = [
-  { id: 'sets', icon: '⭐', fr: 'les tenues', ja: 'コーデ' },
-  { id: 'hair', icon: '💇', fr: 'les cheveux', ja: 'かみがた' },
   { id: 'top', icon: '👕', fr: 'les hauts', ja: 'うわぎ' },
   { id: 'bottom', icon: '👖', fr: 'les pantalons et les jupes', ja: 'ズボン と スカート' },
   { id: 'dress', icon: '👗', fr: 'les robes', ja: 'ドレス' },
@@ -85,6 +84,8 @@ export const tabs = [
   { id: 'glasses', icon: '🕶️', fr: 'les lunettes', ja: 'めがね' },
   { id: 'hand', icon: '🎤', fr: 'les accessoires', ja: 'こもの' },
   { id: 'back', icon: '🧚', fr: 'les capes et les ailes', ja: 'マント と はね' },
+  { id: 'hair', icon: '💇', fr: 'les cheveux', ja: 'かみがた' },
+  { id: 'sets', icon: '⭐', fr: 'les tenues', ja: 'コーデ' },
 ];
 
 export const skins = ['#ffe0bd', '#f1c27d', '#e0ac69', '#c68642', '#8d5524'];
