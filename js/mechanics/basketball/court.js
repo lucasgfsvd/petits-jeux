@@ -1,17 +1,19 @@
-// The basketball court: a backboard with its hoop and net, the ball, and
-// the throw itself (an arc that shrinks the ball as it flies away).
+// The basketball court: backboards with their hoops and nets, the ball, the
+// player, and the throw itself (an arc that shrinks the ball as it flies away).
 import { h } from '../../core/ui.js';
 import { useStyle } from '../../core/style.js';
 import { speakable } from '../../core/spoken.js';
 import { word } from '../../core/i18n.js';
 import { sportsWords } from '../../data/phrases-sports.js';
+import { playerEl } from '../sports/team.js';
 
 useStyle('basketball', `
 .bb-court { position: relative; flex: 1; align-self: stretch; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); touch-action: none;
   background: linear-gradient(#90caf9 0 55%, #d7a86e 55%); }
 .bb-court::after { content: ''; position: absolute; left: 10%; right: 10%; top: 72%; height: 4px; background: #fff; opacity: .7; }
-.bb-hoop { position: absolute; top: 8%; width: 26%; height: 30%; transform: translateX(-50%); }
-.bb-board { position: absolute; inset: 0 0 25% 0; background: #fff; border: 6px solid #37474f; border-radius: 10px; }
+.bb-hoop { position: absolute; transform: translateX(-50%); }
+.bb-board { position: absolute; inset: 0 0 25% 0; background: #fff; border: 6px solid #37474f; border-radius: 10px; display: grid; place-items: start; padding: 0 6%;
+  font-size: clamp(22px, 5vmin, 44px); font-weight: 800; color: #37474f; }
 .bb-board::after { content: ''; position: absolute; left: 32%; right: 32%; top: 38%; bottom: 8%; border: 5px solid #e53935; }
 .bb-rim { position: absolute; left: 28%; right: 28%; top: 70%; height: 14px; border: 6px solid #ff5722; border-radius: 50%; background: transparent; z-index: 3; }
 .bb-net { position: absolute; left: 31%; right: 31%; top: 76%; height: 22%; clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
@@ -19,17 +21,30 @@ useStyle('basketball', `
 .bb-net.swish { animation: bb-swish .5s; }
 @keyframes bb-swish { 50% { transform: scaleY(1.3) translateY(6%); } }
 .bb-ball { position: absolute; transform: translate(-50%, -50%); font-size: clamp(70px, 13vmin, 120px); line-height: 1; z-index: 1; will-change: left, top, transform; }
-.bb-score { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); display: flex; gap: 8px; font-size: clamp(22px, 4vmin, 36px); background: rgba(255,255,255,.9); border-radius: 16px; padding: 2px 12px; }
+.bb-score { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); display: flex; gap: 8px; font-size: clamp(22px, 4vmin, 36px); background: rgba(255,255,255,.9); border-radius: 16px; padding: 2px 12px; z-index: 7; }
+.bb-me { position: absolute; left: 28%; top: 80%; transform: translate(-50%, -50%); z-index: 2; }
+.bb-actor { position: absolute; transform: translate(-50%, -50%); font-size: clamp(56px, 10vmin, 96px); line-height: 1; z-index: 5; pointer-events: none; }
 `);
 
-export function buildCourt() {
+/**
+ * A hoop at x (fraction), its top at `top`, `w` wide (fractions of the court).
+ * label: what is drawn on the board. Returns { el, net, x, rimY, w }.
+ */
+export function makeHoop({ x = 0.5, top = 0.08, w = 0.26, label = '', say = () => word(sportsWords.hoop) } = {}) {
   const net = h('div', { class: 'bb-net' });
-  const hoop = speakable(h('div', { class: 'bb-hoop', style: { left: '50%' } },
-    h('div', { class: 'bb-board' }), h('div', { class: 'bb-rim' }), net), () => word(sportsWords.hoop));
-  const ball = h('div', { class: 'bb-ball' }, '🏀');
+  const hgt = 0.3 * (w / 0.26);
+  const el = speakable(h('div', { class: 'bb-hoop', style: { left: `${x * 100}%`, top: `${top * 100}%`, width: `${w * 100}%`, height: `${hgt * 100}%` } },
+    h('div', { class: 'bb-board' }, label), h('div', { class: 'bb-rim' }), net), say);
+  return { el, net, x, w, rimY: top + hgt * 0.7 };
+}
+
+/** The court with its hoops, the ball, the player and the five score marks. */
+export function buildCourt({ hoops = [makeHoop()], ball = '🏀', team = null, cls = '' } = {}) {
+  const ballEl = h('div', { class: 'bb-ball' }, ball);
   const score = h('div', { class: 'bb-score' }, ...Array.from({ length: 5 }, () => h('span', {}, '⚪')));
-  const court = h('div', { class: 'bb-court', 'data-tap': '' }, hoop, ball, score);
-  return { court, hoop, net, ball, score };
+  const me = team ? speakable(h('div', { class: 'bb-me' }, playerEl(team.animal, team.kit)), () => word(team.animal)) : null;
+  const court = h('div', { class: `bb-court ${cls}`, 'data-tap': '' }, ...hoops.map((x) => x.el), ...(me ? [me] : []), ballEl, score);
+  return { court, hoops, ball: ballEl, score, me, team, ballEmoji: ball };
 }
 
 /** Put the ball at (x, y) fractions of the court, at a given scale. */
