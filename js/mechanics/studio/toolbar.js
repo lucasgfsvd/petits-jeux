@@ -26,10 +26,10 @@ useStyle('studio', `
 .studio-drawer { position: absolute; left: 0; right: 0; bottom: 74px; max-height: 70%; background: #fffdf5; border-radius: 24px;
   box-shadow: 0 8px 30px rgba(0,0,0,.25); padding: 12px; display: flex; flex-direction: column; gap: 10px; z-index: 5; }
 .studio-drawer[hidden] { display: none; }
-.studio-tabs { display: flex; gap: 8px; justify-content: center; }
-.studio-tab { font-size: 38px; width: 64px; height: 56px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+.studio-tabs { display: flex; gap: 8px; overflow-x: auto; touch-action: pan-x; padding: 4px 2px 8px; flex: none; -webkit-overflow-scrolling: touch; }
+.studio-tab { flex: none; font-size: 38px; width: 64px; height: 56px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
 .studio-tab.on { background: var(--accent); }
-.studio-grid { overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.studio-grid { overflow-y: auto; min-height: 0; touch-action: pan-y; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
 .studio-grid button { font-size: 56px; height: 80px; border-radius: 16px; background: #fff; }
 .studio-grid .shape { width: 60px; margin: auto; }
 @media (max-width: 700px) { .studio-btn { width: 58px; height: 58px; font-size: 32px; } .studio-ink { width: 44px; height: 44px; } }
@@ -39,6 +39,13 @@ const INKS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'bro
   .map((id) => colors.find((c) => c.id === id));
 export const RAINBOW = { id: 'rainbow', hex: 'rainbow', fr: 'l’arc-en-ciel', ja: 'にじいろ' };
 export const SIZES = [8, 22, 46]; // brush width; shapes and stickers are 3.5× bigger
+
+// In the scrolling drawer, pick on click: a finger that scrolls never picks.
+const tapBtn = (cls, kid, on) => {
+  const b = h('button', { class: cls }, kid);
+  b.addEventListener('click', (e) => { e.preventDefault(); on(); });
+  return b;
+};
 
 const btn = (cls, kid, on) => {
   const b = h('button', { class: cls }, kid);
@@ -75,14 +82,16 @@ export function makeToolbar(state, cb) {
         cb.onShape(s);
       }))));
     } else {
-      showSheet(stickerSheets[0]);
+      showSheet(currentSheet);
     }
   }
 
+  let currentSheet = stickerSheets[0];
   function showSheet(sheet) {
+    currentSheet = sheet;
     const tabs = h('div', { class: 'studio-tabs' }, ...stickerSheets.map((sh) =>
-      btn(`studio-tab${sh === sheet ? ' on' : ''}`, sh.icon, () => showSheet(sh))));
-    const grid = h('div', { class: 'studio-grid' }, ...sheet.items.map((it) => btn('', it.e, () => {
+      tapBtn(`studio-tab${sh === sheet ? ' on' : ''}`, sh.icon, () => showSheet(sh))));
+    const grid = h('div', { class: 'studio-grid' }, ...sheet.items.map((it) => tapBtn('', it.e, () => {
       state.sticker = it;
       stickerIcon.textContent = it.e;
       drawer.hidden = true;
@@ -90,6 +99,7 @@ export function makeToolbar(state, cb) {
       cb.onSticker(it);
     })));
     drawer.replaceChildren(tabs, grid);
+    tabs.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
 
   toolBtns.brush = btn('studio-btn on', '🖌️', () => { drawer.hidden = true; setTool('brush'); });

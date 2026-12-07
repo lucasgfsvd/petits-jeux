@@ -51,4 +51,8 @@ export const smallGames = [
   G('kitchen', '🍳', 'La cuisine', 'おりょうり', 'kitchen', { orders: false }),
   G('dressup', '👗', 'Habillage', 'きせかえ', 'dressup', {}, { toy: true }),
   G('ballet', '🩰', 'Ballet', 'バレエ', 'ballet', { ring: false }),
+  G('fishing', '🎣', 'La pêche', 'さかなつり', 'fishing', { mode: 'free', goal: [3, 4, 5] }),
+  G('dino', '🦖', 'Les dinosaures', 'きょうりゅう', 'dino', {}),
+  G('rocket', '🚀', 'La fusée', 'ロケット', 'rocket', {}),
+  G('drums', '🥁', 'La batterie', 'ドラム', 'drums', {}, { toy: true }),
 ];

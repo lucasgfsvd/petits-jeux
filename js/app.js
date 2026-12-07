@@ -17,7 +17,7 @@ function home() {
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => {
-  if (!e.target.closest('.tiles')) e.preventDefault();
+  if (!e.target.closest('.tiles, .shelves, .studio-grid, .studio-tabs')) e.preventDefault();
 }, { passive: false });
 
 startUpdates(() => !!root.querySelector('.home'));

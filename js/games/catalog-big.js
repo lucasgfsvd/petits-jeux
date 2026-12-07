@@ -61,4 +61,8 @@ export const bigGames = [
   G('kitchen', '🍳', 'La cuisine', 'おりょうり', 'kitchen', { orders: true }),
   G('dressup', '👗', 'Habillage', 'きせかえ', 'dressup', {}, { toy: true }),
   G('ballet', '🩰', 'Ballet', 'バレエ', 'ballet', { ring: true }),
+  G('fishing', '🎣', 'La pêche', 'さかなつり', 'fishing', { mode: 'order' }),
+  G('dino', '🦖', 'Les dinosaures', 'きょうりゅう', 'dino', {}),
+  G('rocket', '🚀', 'La fusée', 'ロケット', 'rocket', {}),
+  G('drums', '🥁', 'La batterie', 'ドラム', 'drums', {}, { toy: true }),
 ];
