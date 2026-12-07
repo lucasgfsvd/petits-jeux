@@ -15,7 +15,7 @@ useStyle('pop-special', `
 .balloon.gold .bb { background: radial-gradient(circle at 32% 28%, #fff 0 8%, rgba(255,255,255,.6) 14%, transparent 34%),
   conic-gradient(from 30deg, #ffd54f, #ffb300, #fff59d, #ffa000, #ffd54f); box-shadow: inset -10px -14px 0 rgba(0,0,0,.12), 0 0 26px 6px #ffe082; }
 .balloon.cluster .bb { position: relative; }
-.balloon.cluster .bb::before, .balloon.cluster .bb::after { content: ''; position: absolute; top: 34%; width: 40px; height: 48px;
+.balloon.cluster .bb::before, .balloon.cluster .bb::after { content: ''; position: absolute; top: 58%; width: 40px; height: 48px;
   border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.6), transparent 40%), var(--c);
   box-shadow: inset -4px -5px 0 rgba(0,0,0,.15); }
 .balloon.cluster .bb::before { left: -22px; rotate: -24deg; }
