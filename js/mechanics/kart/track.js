@@ -1,138 +1,122 @@
-// The kart track: a loop of road segments with curves, stars, puddles and
-// turbo pads, drawn as a pseudo-3D road on one canvas (classic "road
-// segments" projection: nearest segment at the bottom, the horizon at 40%).
-export const SEG = 200; // segment length (world units)
-export const ROAD = 2000; // road half-width (world units)
-export const DRAW = 110; // segments drawn ahead
-const CAM_H = 1000;
-const DEPTH = 0.84;
-export const PLAYER_Z = CAM_H * DEPTH; // the kart sits this far ahead of the camera
+// The track as geometry: a closed spline through the theme's control points,
+// resampled every STEP world units (position + direction per sample), the
+// road as one Path2D, and what lies on it (stars, turbo pads, gifts) or
+// beside it (scenery). Built once per race; nothing here runs per frame
+// except nearest() and pointAt(), which are a few dozen multiplications.
+export const UNIT = 230; // world units per grid unit of the theme's points
+export const STEP = 10; // spacing of the samples along the road
+export const HW = 100; // road half-width
 
-/** Build one lap: sections of straights and eased curves, with things on the road. */
-export function buildTrack() {
-  const segs = [];
-  const add = (n, curve) => {
-    for (let i = 0; i < n; i++) {
-      const ease = curve ? Math.sin(Math.PI * (i / n)) : 0; // in, hold, out
-      segs.push({ i: segs.length, curve: curve * ease, items: [] });
-    }
-  };
-  [[40, 0], [50, 3], [25, 0], [55, -4], [30, 0], [45, 5], [30, 0], [50, -3], [30, 0], [45, 4], [30, 0]]
-    .forEach(([n, c]) => add(n, c));
-  const kinds = ['star', 'star', 'star', 'puddle', 'boost'];
-  for (let i = 30; i < segs.length - 10; i += 9) {
-    const kind = kinds[Math.floor(Math.random() * kinds.length)];
-    const off = [-0.55, 0, 0.55][Math.floor(Math.random() * 3)];
-    segs[i].items.push({ kind, off, taken: false });
-    if (kind === 'star' && Math.random() < 0.5) segs[i + 2].items.push({ kind: 'star', off, taken: false });
-  }
-  return { segs, length: segs.length * SEG };
-}
-
-const ITEM = { star: '⭐', puddle: '💧', boost: '⏩' };
-
-function drawKart(g, x, y, size, kart) {
-  const w = size;
-  const hgt = size * 0.42;
-  g.fillStyle = '#212121';
-  [[-0.5, 0.2], [0.38, 0.2]].forEach(([dx]) => g.fillRect(x + dx * w, y - hgt * 0.55, w * 0.14, hgt * 0.6));
-  g.fillStyle = kart.color;
-  g.beginPath();
-  g.roundRect(x - w * 0.4, y - hgt, w * 0.8, hgt * 0.8, hgt * 0.3);
-  g.fill();
-  g.fillStyle = 'rgba(255,255,255,.85)';
-  g.fillRect(x - w * 0.25, y - hgt * 0.62, w * 0.5, hgt * 0.14);
-  g.font = `${Math.round(size * 0.55)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
-  g.textAlign = 'center';
-  g.textBaseline = 'bottom';
-  g.fillText(kart.e, x, y - hgt * 0.75);
-}
-
-/**
- * Draw the road and everything on it.
- * st: { pos, x (player offset, road half-widths), karts: [{ z, x, e, color }], player: { e, color }, sky }
- */
-export function render(g, w, h, track, st) {
-  const N = track.segs.length;
-  const H0 = h * 0.4;
-  const RW = w * 0.225;
-  // sky + hills
-  const sky = g.createLinearGradient(0, 0, 0, H0);
-  sky.addColorStop(0, '#4fc3f7');
-  sky.addColorStop(1, '#e1f5fe');
-  g.fillStyle = sky;
-  g.fillRect(0, 0, w, H0 + 2);
-  g.font = `${Math.round(h * 0.12)}px "Apple Color Emoji", sans-serif`;
-  g.textAlign = 'center';
-  g.textBaseline = 'bottom';
-  ['⛰️', '🌳', '⛰️', '🏰', '⛰️', '🌳'].forEach((e, i) => {
-    const px = ((i * w) / 4 + st.sky * w * 0.5) % (w * 1.5);
-    g.fillText(e, px < -w * 0.25 ? px + w * 1.5 : px - w * 0.25, H0 + 4);
-  });
-  g.font = `${Math.round(h * 0.08)}px "Apple Color Emoji", sans-serif`;
-  g.fillText('☁️', (w * 0.2 + st.sky * w * 0.2) % w, h * 0.12);
-  g.fillText('☁️', (w * 0.7 + st.sky * w * 0.2) % w, h * 0.2);
-
-  const base = Math.floor(st.pos / SEG);
-  const pct = (st.pos % SEG) / SEG;
-  const camX = st.x * ROAD;
-  let x = 0;
-  let dx = -track.segs[base % N].curve * pct;
-  let maxy = h;
-  const proj = [];
-  // Project a point z ahead of the camera, wx across: at the kart (z = PLAYER_Z)
-  // the road's half-width is RW pixels and it touches the bottom edge.
-  const P = (z, wx) => {
-    const s = DEPTH / Math.max(z, 1);
-    return { y: H0 + s * CAM_H * (h - H0), x: w / 2 + (s * (wx - camX) * RW * CAM_H) / ROAD, w: s * RW * CAM_H };
-  };
-  for (let n = 0; n < DRAW; n++) {
-    const seg = track.segs[(base + n) % N];
-    const z1 = n * SEG - pct * SEG + 1;
-    const p1 = P(z1, x);
-    const p2 = P(z1 + SEG, x + dx);
-    x += dx;
-    dx += seg.curve;
-    proj[n] = { seg, p1 };
-    if (z1 <= 1 || p2.y >= maxy) continue;
-    const light = Math.floor(seg.i / 3) % 2 === 0;
-    g.fillStyle = light ? '#8bc34a' : '#7cb342';
-    g.fillRect(0, p2.y, w, p1.y - p2.y + 1);
-    quad(g, p1, p2, 1.15, light ? '#f44336' : '#ffffff');
-    quad(g, p1, p2, 1, light ? '#90a4ae' : '#8a9ca6');
-    if (light) quad(g, p1, p2, 0.03, '#ffffff');
-    if (seg.i < 3) quad(g, p1, p2, 1, seg.i % 2 ? '#212121' : '#fafafa'); // start line
-    maxy = p2.y;
-  }
-  // far to near: things on the road, then the other karts
-  for (let n = DRAW - 1; n > 0; n--) {
-    const { seg, p1 } = proj[n];
-    if (p1.y > h || p1.y < H0) continue;
-    for (const it of seg.items) {
-      if (it.taken) continue;
-      const size = p1.w * (it.kind === 'puddle' ? 0.5 : 0.36);
-      g.font = `${Math.round(size)}px "Apple Color Emoji", sans-serif`;
-      g.fillText(ITEM[it.kind], p1.x + p1.w * it.off, p1.y);
+function spline(pts) {
+  const out = [];
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const [p0, p1, p2, p3] = [-1, 0, 1, 2].map((k) => pts[(i + k + n) % n]);
+    for (let t = 0; t < 1; t += 1 / 24) {
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
     }
   }
-  const sorted = [...st.karts].sort((a, b) => b.z - a.z);
-  for (const k of sorted) {
-    const ahead = (k.z - st.pos + track.length * 2) % track.length;
-    const n = Math.floor(ahead / SEG);
-    if (n <= 0 || n >= DRAW - 1 || !proj[n]) continue;
-    const p = proj[n].p1;
-    drawKart(g, p.x + p.w * k.x, p.y, p.w * 0.7, k);
-  }
-  drawKart(g, w / 2, h - 6, RW * 0.95, st.player);
+  return out;
 }
 
-function quad(g, p1, p2, f, color) {
-  g.fillStyle = color;
-  g.beginPath();
-  g.moveTo(p1.x - p1.w * f, p1.y);
-  g.lineTo(p1.x + p1.w * f, p1.y);
-  g.lineTo(p2.x + p2.w * f, p2.y);
-  g.lineTo(p2.x - p2.w * f, p2.y);
-  g.closePath();
-  g.fill();
+export function buildTrack(theme) {
+  const dense = spline(theme.points.map(([x, y]) => [x * UNIT, y * UNIT]));
+  // resample at a fixed arc length
+  const xs = [];
+  const ys = [];
+  let [px, py] = dense[0];
+  xs.push(px); ys.push(py);
+  let carry = 0;
+  for (let i = 1; i <= dense.length; i++) {
+    const [qx, qy] = dense[i % dense.length];
+    let seg = Math.hypot(qx - px, qy - py);
+    let sx = px;
+    let sy = py;
+    while (carry + seg >= STEP) {
+      const f = (STEP - carry) / seg;
+      sx += (qx - sx) * f; sy += (qy - sy) * f;
+      seg = Math.hypot(qx - sx, qy - sy);
+      carry = 0;
+      xs.push(sx); ys.push(sy);
+    }
+    carry += seg;
+    px = qx; py = qy;
+  }
+  if (Math.hypot(xs.at(-1) - xs[0], ys.at(-1) - ys[0]) < STEP * 0.5) { xs.pop(); ys.pop(); }
+  const N = xs.length;
+  const ang = xs.map((_, i) => Math.atan2(ys[(i + 1) % N] - ys[(i - 1 + N) % N], xs[(i + 1) % N] - xs[(i - 1 + N) % N]));
+  const path = new Path2D();
+  for (let i = 0; i < N; i += 2) i ? path.lineTo(xs[i], ys[i]) : path.moveTo(xs[i], ys[i]);
+  path.closePath();
+  const track = { theme, xs, ys, ang, N, L: N * STEP, path, items: [], scenery: [], dots: [] };
+  placeItems(track);
+  placeScenery(track);
+  return track;
+}
+
+/** World point at distance s along the road, `off` road half-widths to the right. */
+export function pointAt(t, s, off = 0) {
+  const f = (((s % t.L) + t.L) % t.L) / STEP;
+  const i = Math.floor(f) % t.N;
+  const j = (i + 1) % t.N;
+  const k = f - Math.floor(f);
+  const a = t.ang[i];
+  const x = t.xs[i] + (t.xs[j] - t.xs[i]) * k;
+  const y = t.ys[i] + (t.ys[j] - t.ys[i]) * k;
+  return { x: x - Math.sin(a) * off * HW, y: y + Math.cos(a) * off * HW, a };
+}
+
+/** Nearest sample to (x, y), searched around the last one: { i, off (signed, world units, + = right) }. */
+export function nearest(t, x, y, hint) {
+  let best = hint;
+  let bd = Infinity;
+  for (let k = -30; k <= 30; k++) {
+    const i = (hint + k + t.N) % t.N;
+    const d = (t.xs[i] - x) ** 2 + (t.ys[i] - y) ** 2;
+    if (d < bd) { bd = d; best = i; }
+  }
+  const a = t.ang[best];
+  const off = -(x - t.xs[best]) * Math.sin(a) + (y - t.ys[best]) * Math.cos(a);
+  return { i: best, off };
+}
+
+// Every ~420 units a little something, in turn: a row of stars, a turbo pad,
+// stars weaving across, three gift boxes side by side.
+function placeItems(t) {
+  const patterns = [
+    (s) => [0, 1, 2].map((k) => ({ kind: 'star', s: s + k * 50, off: -0.55 })),
+    (s) => [{ kind: 'boost', s, off: 0.45 }],
+    (s) => [0, 1, 2].map((k) => ({ kind: 'star', s: s + k * 50, off: 0.55 })),
+    (s) => [-0.55, 0, 0.55].map((off) => ({ kind: 'gift', s, off })),
+    (s) => [0, 1, 2].map((k) => ({ kind: 'star', s: s + k * 50, off: -0.5 + k * 0.5 })),
+    (s) => [{ kind: 'boost', s, off: -0.45 }],
+  ];
+  let p = 0;
+  for (let s = 420; s < t.L - 300; s += 420, p++) {
+    for (const it of patterns[p % patterns.length](s)) t.items.push({ ...it, ...pointAt(t, it.s, it.off), taken: false });
+  }
+}
+
+// Scenery and ground speckles, never on the road.
+function placeScenery(t) {
+  let seed = t.N * 7 + 3;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const clear = (x, y, gap) => {
+    for (let i = 0; i < t.N; i += 3) if ((t.xs[i] - x) ** 2 + (t.ys[i] - y) ** 2 < gap * gap) return false;
+    return true;
+  };
+  const em = t.theme.scenery;
+  for (let s = 0; s < t.L; s += 110) {
+    const side = rnd() < 0.5 ? -1 : 1;
+    const p = pointAt(t, s, side * (1.9 + rnd() * 1.6));
+    if (clear(p.x, p.y, HW + 70)) t.scenery.push({ x: p.x, y: p.y, e: em[Math.floor(rnd() * em.length)], size: 70 + rnd() * 50 });
+  }
+  for (let k = 0; k < 500; k++) {
+    const x = -400 + rnd() * 3200;
+    const y = -400 + rnd() * 2400;
+    t.dots.push({ x, y, r: 3 + rnd() * 6 });
+  }
 }
