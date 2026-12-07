@@ -65,4 +65,7 @@ export const bigGames = [
   G('dino', '🦖', 'Les dinosaures', 'きょうりゅう', 'dino', {}),
   G('rocket', '🚀', 'La fusée', 'ロケット', 'rocket', {}),
   G('drums', '🥁', 'La batterie', 'ドラム', 'drums', {}, { toy: true }),
+  G('kart', '🏎️', 'Course de karts', 'カート レース', 'kart', {}, { toy: true }),
+  G('football', '⚽', 'Football', 'サッカー', 'football', { goalW: [0.62, 0.56, 0.5], keeper: [1, 1.3, 1.6], save: [0.25, 0.35, 0.45] }),
+  G('basketball', '🏀', 'Basket', 'バスケット', 'basketball', { tol: [0.12, 0.1, 0.08], move: [0, 0.08, 0.14] }),
 ];

@@ -15,7 +15,8 @@ const F = (id, icon, fr, ja, games) => ({ folder: true, id, icon, name: { fr, ja
 export const LAYOUT = {
   small: {
     stories: ['stories'],
-    play: ['cars', 'farm', 'zoo', 'balloons', 'stars', 'sounds', 'xylophone', 'hide', 'feed', 'puzzle', 'memory', 'ballet', 'fishing', 'dino', 'rocket', 'drums'],
+    play: ['cars', 'kart', 'football', 'basketball', 'ballet', 'fishing', 'dino', 'rocket', 'farm', 'zoo', 'drums',
+      'balloons', 'stars', 'sounds', 'xylophone', 'hide', 'feed', 'puzzle', 'memory'],
     create: ['studio', 'kitchen', 'dressup'],
     learn: [
       F('words', '🔤', 'Les mots', 'ことば', ['animals', 'fruits', 'food', 'vehicles', 'clothes', 'body', 'sea', 'sky',
@@ -26,7 +27,8 @@ export const LAYOUT = {
   },
   big: {
     stories: ['stories'],
-    play: ['cars', 'farm', 'zoo', 'money', 'puzzle', 'memory', 'balloon-numbers', 'balloon-letters', 'ballet', 'fishing', 'dino', 'rocket', 'drums'],
+    play: ['cars', 'kart', 'football', 'basketball', 'ballet', 'fishing', 'dino', 'rocket', 'farm', 'zoo', 'drums',
+      'money', 'puzzle', 'memory', 'balloon-numbers', 'balloon-letters'],
     create: ['studio', 'color-in', 'kitchen', 'dressup'],
     learn: [
       F('words', '🔤', 'Les mots', 'ことば', ['wild', 'jobs', 'house', 'flags', 'colors', 'shapes']),

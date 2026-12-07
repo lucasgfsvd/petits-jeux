@@ -1,0 +1,38 @@
+// The football pitch: a goal with its net, a goalkeeper (a bear with
+// gloves), the ball, and the five shots of the round at the top.
+import { h } from '../../core/ui.js';
+import { useStyle } from '../../core/style.js';
+import { speakable } from '../../core/spoken.js';
+import { word } from '../../core/i18n.js';
+import { sportsWords } from '../../data/phrases-sports.js';
+
+useStyle('football', `
+.fb-pitch { position: relative; flex: 1; align-self: stretch; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); touch-action: none;
+  background: repeating-linear-gradient(#66bb6a 0 12%, #5cad60 12% 24%); }
+.fb-crowd { position: absolute; left: 0; right: 0; top: 0; height: 9%; background: #455a64; font-size: clamp(18px, 3vmin, 30px); white-space: nowrap; overflow: hidden; letter-spacing: 2px; }
+.fb-crowd.cheer { animation: fb-cheer .25s 8 alternate; }
+@keyframes fb-cheer { to { transform: translateY(-5px); } }
+.fb-goal { position: absolute; top: 12%; height: 30%; transform: translateX(-50%); border: 10px solid #fff; border-bottom: 0; border-radius: 8px 8px 0 0;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 2px, transparent 2px 16px), repeating-linear-gradient(-45deg, rgba(255,255,255,.35) 0 2px, transparent 2px 16px), rgba(0,0,0,.08); }
+.fb-goal.ripple { animation: fb-ripple .5s 2; }
+@keyframes fb-ripple { 50% { transform: translateX(-50%) scaleY(1.06); } }
+.fb-line { position: absolute; left: 4%; right: 4%; top: 42%; height: 6px; background: rgba(255,255,255,.8); }
+.fb-keeper { position: absolute; top: 24%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; line-height: 1; transition: transform .3s; }
+.fb-keeper .face { font-size: clamp(54px, 10vmin, 96px); }
+.fb-keeper .gloves { font-size: clamp(26px, 5vmin, 46px); margin-top: -8px; }
+.fb-keeper.dive-l { transform: translateX(-50%) rotate(-70deg); } .fb-keeper.dive-r { transform: translateX(-50%) rotate(70deg); }
+.fb-ball { position: absolute; left: 50%; top: 78%; transform: translate(-50%, -50%); font-size: clamp(70px, 13vmin, 120px); line-height: 1; }
+.fb-shots { position: absolute; left: 50%; top: 1.5%; transform: translateX(-50%); display: flex; gap: 8px; font-size: clamp(22px, 4vmin, 36px); background: rgba(255,255,255,.9); border-radius: 16px; padding: 2px 12px; }
+`);
+
+/** Build the pitch. goalW: goal width as a fraction of the pitch. */
+export function buildPitch(goalW) {
+  const crowd = h('div', { class: 'fb-crowd' }, '🙂😀🥳😃🙂😄🤩😀🙂😆😃🥳🙂😀😄🤩🙂😃😆😀🥳🙂😄😀🙂😃🤩😆');
+  const goal = speakable(h('div', { class: 'fb-goal', style: { left: '50%', width: `${goalW * 100}%` } }), () => word(sportsWords.goal));
+  const keeper = speakable(h('div', { class: 'fb-keeper', style: { left: '50%' } },
+    h('span', { class: 'face' }, '🐻'), h('span', { class: 'gloves' }, '🧤🧤')), () => word(sportsWords.keeper));
+  const ball = h('div', { class: 'fb-ball' }, '⚽');
+  const shots = h('div', { class: 'fb-shots' }, ...Array.from({ length: 5 }, () => h('span', {}, '⚪')));
+  const pitch = h('div', { class: 'fb-pitch', 'data-tap': '' }, crowd, h('div', { class: 'fb-line' }), goal, keeper, ball, shots);
+  return { pitch, crowd, goal, keeper, ball, shots };
+}
