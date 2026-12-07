@@ -26,6 +26,14 @@ const C = {
   eventIsIn: { fr: (ev, m) => `${cap(ev)}, c’est en ${m} !`, ja: (ev, m) => `${ev}、${m}！` },
   birthday: { fr: 'ton anniversaire', ja: 'たんじょうび' },
   todayWord: { fr: 'aujourd’hui', ja: 'きょう' },
+  // My calendar: "samedi 14 décembre" / "じゅうにがつ じゅうよっか、どようび"
+  fullDate: { fr: (day, d, m) => cap(`${day} ${d.replace(/^le /, '')} ${m}`), ja: (day, d, m) => `${m} ${d}、${day}` },
+  todayIs: { fr: (full) => `Aujourd’hui, c’est ${full.charAt(0).toLowerCase()}${full.slice(1)} !`, ja: (full) => `きょう、${full}！` },
+  exploreCal: { fr: 'Touche les jours et change de mois avec les flèches !', ja: 'ひにち を タッチ して ね。 やじるし で つき が かわる よ！' },
+  daysSong: { fr: 'La chanson des jours ! Appuie sur le bouton pour chanter.', ja: 'ようび の うた！ ボタン を おして うたおう！' },
+  monthsSong: { fr: 'La chanson des mois ! Appuie sur le bouton pour chanter.', ja: 'つき の うた！ ボタン を おして うたおう！' },
+  yourTurn: { fr: 'À toi ! Touche celui qui brille.', ja: 'こんど、きみ の ばん！ ひかって いる の を タッチ！' },
+  songDone: { fr: 'Bravo, tu connais la chanson !', ja: 'じょうず！ うた を おぼえた ね！' },
   whenSeason: { fr: (s) => `Où est ${s} ?`, ja: (s) => `${s}、どこかな？` },
 };
 

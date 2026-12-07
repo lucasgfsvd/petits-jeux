@@ -58,4 +58,7 @@ export const smallGames = [
   G('kart', '🏎️', 'Course de karts', 'カート レース', 'kart', {}, { toy: true }),
   G('football', '⚽', 'Football', 'サッカー', 'football', { goalW: [0.75, 0.7, 0.65], keeper: [0.6, 0.8, 1], save: [0.1, 0.2, 0.25] }),
   G('basketball', '🏀', 'Basket', 'バスケット', 'basketball', { tol: [0.17, 0.15, 0.13], move: [0, 0, 0.08] }),
+  // Touchable clock and days song
+  G('myclock', '⏰', 'Mon horloge', 'とけい', 'myclock', { simple: true }, { toy: true }),
+  G('days-song', '🎵', 'La chanson des jours', 'ようび の うた', 'song', { kind: 'days' }, { toy: true }),
 ];
