@@ -55,7 +55,7 @@ export const smallGames = [
   G('dino', '🦖', 'Les dinosaures', 'きょうりゅう', 'dino', {}),
   G('rocket', '🚀', 'La fusée', 'ロケット', 'rocket', {}),
   G('drums', '🥁', 'La batterie', 'ドラム', 'drums', {}, { toy: true }),
-  G('kart', '🏎️', 'Course de karts', 'カート レース', 'kart', {}, { toy: true }),
+  G('kart', '🏎️', 'Course de karts', 'カート レース', 'kart', { world: 'small' }, { toy: true }),
   G('football', '⚽', 'Football', 'サッカー', 'football', { goalW: [0.75, 0.7, 0.65], keeper: [0.6, 0.8, 1], save: [0.1, 0.2, 0.25] }),
   G('basketball', '🏀', 'Basket', 'バスケット', 'basketball', { tol: [0.17, 0.15, 0.13], move: [0, 0, 0.08] }),
   // Touchable clock and days song
