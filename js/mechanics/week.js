@@ -30,7 +30,7 @@ const QUESTIONS = [
 ];
 
 export async function round(ctx) {
-  const kinds = QUESTIONS.slice(0, ctx.lv([1, 2, 4]));
+  const kinds = QUESTIONS.slice(0, ctx.lv(ctx.opts.kinds || [1, 2, 4]));
   let ti = randInt(0, 6);
   if (ti === ctx.last) ti = (ti + 3) % 7;
   ctx.last = ti;

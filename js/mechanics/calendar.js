@@ -78,7 +78,7 @@ export async function round(ctx) {
   let m = randInt(0, 11);
   if (m === ctx.last) m = (m + 5) % 12;
   ctx.last = m;
-  const level = ctx.level;
+  const level = ctx.lv(ctx.opts.levels || [0, 1, 2]); // opts.levels caps the difficulty
   const cal = monthPage(y, m, level >= 2 ? 'small' : '');
   ctx.stage.append(cal.page);
 

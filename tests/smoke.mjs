@@ -43,17 +43,17 @@ for (const langCode of ['fr', 'ja']) {
       localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {} }));
     }, [langCode, world]);
     await page.reload();
-    const ids = await page.$$eval('.tile', (ts) => ts.map((t) => t.dataset.id));
+    const ids = await page.evaluate((w) => window.__pj.ids(w), world);
     for (const id of ids) {
       if (filter && !id.includes(filter)) continue;
       const before = errors.length;
-      await page.click(`.tile[data-id="${id}"]`);
+      await page.evaluate((x) => window.__pj.open(x), id);
       await page.waitForTimeout(400);
       await tapAround(12);
       const inGame = await page.$('.game');
       if (!inGame) errors.push(`${id}: game screen missing (crashed back home?)`);
       await page.click('.bar .hbtn').catch(() => {});
-      await page.waitForSelector('.tiles');
+      await page.waitForSelector('.shelves');
       opened++;
       if (errors.length > before) console.log(`✗ ${langCode} ${id}:`, errors.slice(before).join(' | '));
     }

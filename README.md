@@ -39,6 +39,7 @@ Before the flight, just open it once on wifi and give it a few seconds.
 
 - Top left: 🐥 **3** or 🦁 **5** picks their world. Top right: 🇫🇷 / 🇯🇵
   switches the language of **every** game.
+- The home screen has four shelves: 📚 Histoires · 🎮 Jouer · 🎨 Créer · 🧠 Apprendre. The learning games are grouped in folders (🔤 words, 🔢 numbers, 🕒 time…); ⬅️ goes back.
 - Tap a big picture to play. 🏠 goes back, 🔊 repeats the instruction.
 - Every instruction is spoken; nobody needs to read. If they do nothing for
   a while, the instruction is repeated and the answer glows. After two wrong

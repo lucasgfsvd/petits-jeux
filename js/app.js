@@ -1,5 +1,6 @@
 // Entry point: home ⇄ game, offline cache, iPad touch hardening.
-import { renderHome } from './home.js';
+import { renderHome, WORLDS } from './home.js';
+import { reachableIds } from './home-grid.js';
 import { openGame } from './core/shell.js';
 import { lang } from './core/i18n.js';
 import { startUpdates, onHomeShown } from './core/updates.js';
@@ -20,5 +21,15 @@ document.addEventListener('touchmove', (e) => {
 }, { passive: false });
 
 startUpdates(() => !!root.querySelector('.home'));
+
+// Test hook: open any game directly, list the games each world shows.
+window.__pj = {
+  ids: (world) => reachableIds(world),
+  open: (id) => {
+    const g = [...WORLDS.small.games, ...WORLDS.big.games].find((x) => x.id === id);
+    if (g) openGame(g, root, home);
+    return !!g;
+  },
+};
 
 home();

@@ -16,14 +16,14 @@ let ok = 0;
 for (const w of ['small', 'big']) {
   await p.evaluate((ww) => localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: 'ja', world: ww, stars: {} })), w);
   await p.reload();
-  const ids = await p.$$eval('.tile', (ts) => ts.map((t) => t.dataset.id));
+  const ids = await p.evaluate((ww) => window.__pj.ids(ww), w);
   for (const id of ids) {
-    await p.click(`.tile[data-id="${id}"]`);
+    await p.evaluate((x) => window.__pj.open(x), id);
     await p.waitForSelector('.game .stage', { timeout: 3000 });
     await p.waitForTimeout(300);
     if (await p.$('.stage > *')) ok++; else console.log('empty stage offline:', id);
     await p.click('.bar .hbtn');
-    await p.waitForSelector('.tiles');
+    await p.waitForSelector('.shelves');
   }
 }
 console.log(`offline: ${ok} games drew their first round`);

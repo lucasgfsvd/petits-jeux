@@ -11,7 +11,7 @@ p.on('pageerror', (e) => console.log('pageerror', e.message));
 await p.goto(process.env.BASE || 'http://127.0.0.1:8765/');
 await p.evaluate(([l, w]) => localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {} })), [lang, world]);
 await p.reload();
-if (id) { await p.click(`.tile[data-id="${id}"]`); }
+if (id) { await p.evaluate((x) => window.__pj.open(x), id); }
 await p.waitForTimeout(+wait);
 await p.screenshot({ path: out });
 await b.close();
