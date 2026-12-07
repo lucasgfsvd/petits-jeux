@@ -34,7 +34,8 @@ export async function openGame(game, root, onExit) {
   // Any label marked with speakable() says itself when touched.
   screen.addEventListener('pointerdown', (e) => {
     const el = e.target.closest?.('[data-say]');
-    if (el && screen.contains(el)) ctx.say(sayTextOf(el));
+    // play areas (ball courts, pitches) are quiet: touching there is playing
+    if (el && screen.contains(el) && !el.closest('[data-quiet]')) ctx.say(sayTextOf(el));
   });
 
   // Say the game's name while the first round is drawn; the first

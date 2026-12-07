@@ -11,7 +11,7 @@ const S = {
   saved: { fr: ['Arrêté par le gardien !', 'Le gardien l’a attrapé !'], ja: ['キーパー が とめた！', 'おしい！ キーパー が キャッチ！'] },
   wide: { fr: ['Oh, à côté !', 'Presque !'], ja: ['あっ、はずれ！', 'おしい！'] },
   goalsTotal: { fr: (k) => `Tu as marqué ${n(k)} ${k > 1 ? 'buts' : 'but'} !`, ja: (k) => `ゴール ${n(k)} こ！ すごい！` },
-  throwIt: { fr: 'Lance le ballon vers le panier !', ja: 'ボール を ゴール に なげて ね！' },
+  throwIt: { fr: 'Pousse le ballon vers le panier, ou tire-le en arrière, et lâche ! Les points jaunes, c’est dedans !', ja: 'ボール を ゴール の ほう へ おして、 はなして ね！ きいろ の てんてん なら はいる よ！' },
   basket: { fr: (k) => `Panier ! Ça fait ${n(k)} !`, ja: (k) => `はいった！ ${n(k)}！` },
   rim: { fr: ['Ouh, presque !', 'Encore !'], ja: ['おしい！', 'もう いっかい！'] },
   // choosing how to play, the team, the prizes

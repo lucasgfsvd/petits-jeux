@@ -56,50 +56,51 @@ export function targets(ctx, team) {
   return new Promise((resolve) => {
     flickZone(s.pitch, { left: 0, top: 45, width: 100, height: 55 }, {
       enabled: () => !busy,
-      onTap: (p) => { if (hits(s.ball, p)) ctx.say(word(team.ball)); },
-      onFlick: async ({ dx, dy }) => {
-        if (dy > -30) return;
-        busy = true;
-        const tx = aimAt(s.pitch, dx, dy, 0.5, 0.78, 0.27);
-        const ring = rings.reduce((a, b) => (Math.abs(b.x - tx) < Math.abs(a.x - tx) ? b : a));
-        const near = Math.abs(ring.x - tx) < 0.14;
-        sports.kick();
-        const anim = kickBall(s.ball, { x1: near ? ring.x : tx, y1: near ? 0.27 : 0.15 });
-        await anim.finished.catch(() => {});
-        if (!ctx.alive) return;
-        if (!near) {
-          sports.aww();
-          await ctx.say(sportsPhrase('wide'));
-        } else if (ring === want) {
-          ring.el.classList.add('pop');
-          sparkle(ring.el, 12);
-          funny.boing();
-          celebrate(s);
-          sports.cheer();
-          s.shots.children[hit].textContent = '🎯';
-          hit += 1;
-          await ctx.say(sportsPhrase('target', colorAdj(ring.c, true), word(ring.a)));
-          celebrate(s, false);
-        } else {
-          ring.el.animate([{ rotate: '0deg' }, { rotate: '-20deg' }, { rotate: '20deg' }, { rotate: '0deg' }], { duration: 500 });
-          sports.bump();
-          await ctx.say(sportsPhrase('target', colorAdj(ring.c, true), word(ring.a)));
-        }
-        anim.cancel();
-        if (!ctx.alive) return;
-        if (hit >= 3) {
-          confetti(40);
-          await sleep(400);
-          resolve();
-          return;
-        }
-        if (ring === want) {
-          await surprise(ctx, s, 0.3, ['dog', 'hen', 'wind']);
-          newSet();
-        } else ctx.repeat();
-        busy = false;
-      },
+      // touching the ball kicks it at one of the targets, never names it
+      onTap: (p) => { if (hits(s.ball, p)) fire(pickOne(rings).x); },
+      onFlick: ({ dx, dy }) => { if (dy <= -30) fire(aimAt(s.pitch, dx, dy, 0.5, 0.78, 0.27)); },
     });
+    async function fire(tx) {
+      if (busy) return;
+      busy = true;
+      const ring = rings.reduce((a, b) => (Math.abs(b.x - tx) < Math.abs(a.x - tx) ? b : a));
+      const near = Math.abs(ring.x - tx) < 0.14;
+      sports.kick();
+      const anim = kickBall(s.ball, { x1: near ? ring.x : tx, y1: near ? 0.27 : 0.15 });
+      await anim.finished.catch(() => {});
+      if (!ctx.alive) return;
+      if (!near) {
+        sports.aww();
+        await ctx.say(sportsPhrase('wide'));
+      } else if (ring === want) {
+        ring.el.classList.add('pop');
+        sparkle(ring.el, 12);
+        funny.boing();
+        celebrate(s);
+        sports.cheer();
+        s.shots.children[hit].textContent = '🎯';
+        hit += 1;
+        await ctx.say(sportsPhrase('target', colorAdj(ring.c, true), word(ring.a)));
+        celebrate(s, false);
+      } else {
+        ring.el.animate([{ rotate: '0deg' }, { rotate: '-20deg' }, { rotate: '20deg' }, { rotate: '0deg' }], { duration: 500 });
+        sports.bump();
+        await ctx.say(sportsPhrase('target', colorAdj(ring.c, true), word(ring.a)));
+      }
+      anim.cancel();
+      if (!ctx.alive) return;
+      if (hit >= 3) {
+        confetti(40);
+        await sleep(400);
+        resolve();
+        return;
+      }
+      if (ring === want) {
+        await surprise(ctx, s, 0.3, ['dog', 'hen', 'wind']);
+        newSet();
+      } else ctx.repeat();
+      busy = false;
+    }
     newSet();
   });
 }

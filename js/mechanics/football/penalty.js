@@ -46,21 +46,23 @@ export function penalty(ctx, team) {
   return new Promise((resolve) => {
     flickZone(s.pitch, { left: 0, top: 45, width: 100, height: 55 }, {
       enabled: () => !busy,
-      onTap: (p) => { if (hits(s.ball, p)) ctx.say(word(team.ball)); else if (hits(me, p)) ctx.say(word(team.animal)); },
-      onFlick: async ({ dx, dy }) => {
-        if (dy > -30) return;
-        busy = true;
-        await shoot(dx, dy);
-        if (shot < 5 && ctx.alive) fx = await surprise(ctx, s, 0.3);
-        busy = false;
-        if (shot >= 5) {
-          await sleep(600);
-          await ctx.say(sportsPhrase('goalsTotal', goals));
-          if (goals) confetti(40);
-          resolve();
-        }
-      },
+      // touching the ball kicks it (somewhere in the goal), never names it
+      onTap: (p) => { if (hits(s.ball, p) || hits(me, p)) fire((Math.random() - 0.5) * 160, -220); },
+      onFlick: ({ dx, dy }) => { if (dy <= -30) fire(dx, dy); },
     });
+    async function fire(dx, dy) {
+      if (busy) return;
+      busy = true;
+      await shoot(dx, dy);
+      if (shot < 5 && ctx.alive) fx = await surprise(ctx, s, 0.3);
+      busy = false;
+      if (shot >= 5) {
+        await sleep(600);
+        await ctx.say(sportsPhrase('goalsTotal', goals));
+        if (goals) confetti(40);
+        resolve();
+      }
+    }
   });
 
   async function shoot(dx, dy) {

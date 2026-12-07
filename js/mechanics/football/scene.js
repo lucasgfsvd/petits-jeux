@@ -39,7 +39,7 @@ export function buildPitch(goalW, { keeper = '🐻', keeperWord = sportsWords.ke
     () => word(keeperWord));
   const ballEl = h('div', { class: 'fb-ball' }, ball);
   const shotsEl = h('div', { class: 'fb-shots' }, ...Array.from({ length: shots }, () => h('span', {}, '⚪')));
-  const pitch = h('div', { class: 'fb-pitch', 'data-tap': '' }, crowd, h('div', { class: 'fb-line' }), goal, keeperEl, ballEl, shotsEl);
+  const pitch = h('div', { class: 'fb-pitch', 'data-tap': '', 'data-quiet': '' }, crowd, h('div', { class: 'fb-line' }), goal, keeperEl, ballEl, shotsEl);
   return { pitch, crowd, goal, keeper: keeperEl, ball: ballEl, shots: shotsEl, ballEmoji: ball };
 }
 

@@ -65,7 +65,6 @@ export function dribble(ctx, team) {
     makeDraggable(s.ball, {
       area: s.pitch,
       enabled: () => !done,
-      onTap: () => ctx.say(word(team.ball)),
       onMove: () => {
         follow();
         if (performance.now() - lastKick > 260) { lastKick = performance.now(); sports.bounce(); }

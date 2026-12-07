@@ -43,7 +43,7 @@ export function buildCourt({ hoops = [makeHoop()], ball = '🏀', team = null, c
   const ballEl = h('div', { class: 'bb-ball' }, ball);
   const score = h('div', { class: 'bb-score' }, ...Array.from({ length: 5 }, () => h('span', {}, '⚪')));
   const me = team ? speakable(h('div', { class: 'bb-me' }, playerEl(team.animal, team.kit)), () => word(team.animal)) : null;
-  const court = h('div', { class: `bb-court ${cls}`, 'data-tap': '' }, ...hoops.map((x) => x.el), ...(me ? [me] : []), ballEl, score);
+  const court = h('div', { class: `bb-court ${cls}`, 'data-tap': '', 'data-quiet': '' }, ...hoops.map((x) => x.el), ...(me ? [me] : []), ballEl, score);
   return { court, hoops, ball: ballEl, score, me, team, ballEmoji: ball };
 }
 
