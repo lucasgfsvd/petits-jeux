@@ -24,6 +24,7 @@ next_actions = [
   "Time the kart race and the car town on the real iPad mini (frame rate) and simplify drawing if they stutter",
   "Airplane-mode test on the real iPad: every game in both worlds and both languages, voices downloaded",
   "Listen to the Japanese prompts on the iPad voice and fix any word it misreads",
+  "Try the studio on the iPad: paint pot speed on a full page, the gallery (IndexedDB) surviving an app restart, sticker ➕➖🔄 buttons size for small fingers",
   "More stories: add 2-3 per world (one file each in js/data/stories/ + a line in shelf-small.js / shelf-big.js); have a native speaker skim the Japanese of the first six",
 ]
 
