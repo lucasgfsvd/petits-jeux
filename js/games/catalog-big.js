@@ -58,4 +58,7 @@ export const bigGames = [
   G('calendar', '📌', 'Le calendrier', 'カレンダー', 'calendar', { levels: [0, 0, 1] }),
   G('clock-2', '⏰', 'Les quarts d’heure', 'じかん', 'clock', { half: [true], quarter: [false, true, true], digital: [false, false, true], n: [3, 3, 4] }),
   G('year', '🎡', 'L’année', 'いちねん', 'yearwheel', {}),
+  G('kitchen', '🍳', 'La cuisine', 'おりょうり', 'kitchen', { orders: true }),
+  G('dressup', '👗', 'Habillage', 'きせかえ', 'dressup', {}, { toy: true }),
+  G('ballet', '🩰', 'Ballet', 'バレエ', 'ballet', { ring: true }),
 ];

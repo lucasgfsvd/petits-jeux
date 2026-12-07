@@ -48,4 +48,7 @@ export const smallGames = [
   G('order', '🪜', 'Dans l’ordre', 'じゅんばん', 'order', { mode: 'numbers', max: [3, 4, 5] }),
   G('day-times', '🌅', 'Matin et soir', 'あさ と よる', 'whenday', { n: [2, 3, 4] }),
   G('seasons', '🌸', 'Les saisons', 'きせつ', 'pick', { pool: seasons, n: [2, 3, 4], caption: true }),
+  G('kitchen', '🍳', 'La cuisine', 'おりょうり', 'kitchen', { orders: false }),
+  G('dressup', '👗', 'Habillage', 'きせかえ', 'dressup', {}, { toy: true }),
+  G('ballet', '🩰', 'Ballet', 'バレエ', 'ballet', { ring: false }),
 ];
