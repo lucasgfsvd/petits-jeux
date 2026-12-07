@@ -1,13 +1,14 @@
-// Balloons rise from the bottom; tap to pop them.
+// Balloons rise from the bottom; tap to pop them. The pop itself (shreds,
+// string, "POP!", sound), the special balloons and the surprises live in pop/.
 // opts.mode: 'free' (any balloon, says its colour) | 'color' | 'number' | 'letter'
 // opts.pool: the targets (colours, numbers, letters); opts.goal: pops per round [per level].
 import { h, pickOne, freshTarget, randInt } from '../core/ui.js';
-import { sfx } from '../core/sfx.js';
-import { sparkle } from '../core/celebrate.js';
 import { useStyle } from '../core/style.js';
 import { lang, word, label } from '../core/i18n.js';
 import { colors } from '../data/basics.js';
 import { phrase } from '../data/phrases.js';
+import { pickKind, kindWidth, squeeze, popBalloon, GIANT_TAPS } from './pop/special.js';
+import { maybeSurprise } from './pop/surprise.js';
 
 useStyle('pop', `
 .pop-field { position: relative; flex: 1; align-self: stretch; overflow: hidden; }
@@ -21,9 +22,7 @@ useStyle('pop', `
   animation: sway 2.4s ease-in-out infinite;
 }
 .balloon .str { display: block; width: 2px; height: 32px; margin: 0 auto; background: #8d6e63; }
-.balloon.burst { pointer-events: none; animation: burst .25s ease-out forwards; }
 @keyframes sway { 50% { transform: rotate(4deg) translateX(6px); } }
-@keyframes burst { to { opacity: 0; scale: 1.6; } }
 `);
 
 const PALETTE = colors.filter((c) => !['white', 'black', 'brown'].includes(c.id));
@@ -57,10 +56,10 @@ export function round(ctx) {
 
     function spawn() {
       if (!ctx.alive || finished) { clearInterval(timer); return; }
-      const live = [...field.children].filter((b) => !b.classList.contains('burst'));
+      const live = [...field.querySelectorAll('.balloon')];
       if (live.length >= MAX_ON_SCREEN) return;
-      const right = mode === 'free' || !live.some((b) => b.isRight) || Math.random() < 0.45;
-      const item = mode === 'free' ? pickOne(PALETTE) : (right || !others.length ? target : pickOne(others));
+      const want = mode === 'free' || !live.some((b) => b.isRight) || Math.random() < 0.45;
+      const item = mode === 'free' ? pickOne(PALETTE) : (want || !others.length ? target : pickOne(others));
       const color = mode === 'color' || mode === 'free' ? item : pickOne(PALETTE);
       const text = mode === 'number' ? String(item.n) : mode === 'letter' ? item.ch : '';
       const body = h('span', { class: 'bb' }, text);
@@ -70,24 +69,32 @@ export function round(ctx) {
       let lane = randInt(0, lanes - 1);
       for (let i = 0; i < 6 && lastLanes.includes(lane); i++) lane = randInt(0, lanes - 1);
       lastLanes = [lane, ...lastLanes].slice(0, Math.min(3, lanes - 1));
-      const b = h('button', { class: 'balloon', style: { left: `${lane * (W / lanes) + (W / lanes - BW) / 2}px` } },
+      const right = mode === 'free' || item === target;
+      const kind = right ? pickKind(mode) : 'normal';
+      const bw = kindWidth(kind);
+      const b = h('button', { class: `balloon ${kind}`, style: { left: `${Math.max(0, Math.min(W - bw, lane * (W / lanes) + (W / lanes - bw) / 2))}px` } },
         body, h('span', { class: 'str' }));
       b.style.setProperty('--c', color.hex);
-      b.isRight = mode === 'free' || item === target;
+      b.isRight = right;
+      let hits = 0;
       if (b.isRight) ctx.hintTarget = body;
-      const anim = b.animate([{ transform: `translateY(${H}px)` }, { transform: 'translateY(-220px)' }],
-        { duration: randInt(7000, 9500), easing: 'linear' });
+      const anim = b.animate([{ transform: `translateY(${H}px)` }, { transform: `translateY(-${kind === 'giant' ? 300 : 220}px)` }],
+        { duration: randInt(7000, 9500) * (kind === 'giant' ? 1.4 : 1), easing: 'linear' });
       anim.onfinish = () => b.remove();
 
       b.addEventListener('pointerdown', async (e) => {
         e.preventDefault();
-        if (finished || b.classList.contains('burst')) return;
+        if (finished || !b.isConnected) return;
         if (!b.isRight) { ctx.wrong(body); ctx.say(nameOf(mode, item)); return; }
-        sfx.pop();
-        sparkle(body, 6);
+        hits += 1;
+        if (kind === 'giant' && hits < GIANT_TAPS) {
+          squeeze(b, hits);
+          if (hits === 1 && mode === 'free') ctx.say(phrase('giantBalloon'));
+          return;
+        }
         anim.pause();
-        b.classList.add('burst');
-        setTimeout(() => b.remove(), 260);
+        const at = popBalloon(field, b, color.hex, kind, mode);
+        maybeSurprise(field, at, color.hex, ctx, { talk: mode === 'free' && !finished && popped + 1 < goal, chance: kind === 'normal' ? 0.28 : 0.12 });
         popped += 1;
         if (popped >= goal) {
           finished = true;
@@ -95,7 +102,7 @@ export function round(ctx) {
           await ctx.say(nameOf(mode, item));
           await ctx.right(null);
           resolve();
-        } else {
+        } else if (!(mode === 'free' && kind === 'gold')) {
           ctx.say(nameOf(mode, item));
         }
       });

@@ -27,6 +27,8 @@ const P = {
   popColor: { fr: (c) => `Les ballons ${c} !`, ja: (c) => `${c} の ふうせん を わって！` },
   popThe: { fr: (w) => `Touche ${w} !`, ja: (w) => `${w} を タッチ！` },
   popAll: { fr: ['Éclate les ballons !'], ja: ['ふうせん を わって！'] },
+  popWord: { fr: ['POP !', 'PAF !', 'BOUM !'], ja: ['パン！', 'パーン！', 'ポン！'] },
+  giantBalloon: { fr: ['Un ballon géant ! Tape trois fois !'], ja: ['おおきい ふうせん！ 3かい たたいて！'] },
   dragShadow: { fr: ['Mets chaque image sur son ombre !'], ja: ['かげ に あわせて ね！'] },
   sortIt: { fr: ['Range dans le bon panier !'], ja: ['ただしい かご に いれて ね！'] },
   memory: { fr: ['Trouve les paires !'], ja: ['おなじ カード を さがそう！'] },
