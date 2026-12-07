@@ -10,6 +10,7 @@ import { drumPads } from '../data/fun-things.js';
 import { funPhrase } from '../data/phrases-fun.js';
 import { playPad } from './drums/kit-sounds.js';
 import { playSong } from './drums/song.js';
+import { makeLane } from './drums/lane.js';
 
 useStyle('drums', `
 .drum-room { position: relative; flex: 1; align-self: stretch; border-radius: 28px; box-shadow: var(--shadow);
@@ -33,6 +34,7 @@ export function round(ctx) {
   let target = null;
   const meter = h('div', { class: 'drum-meter' });
   let goodHits = 0;
+  const lane = makeLane();
 
   const pads = drumPads.map((p) => {
     const el = h('button', { class: 'drum-pad', 'data-tap': '', style: { '--c': p.color } }, p.e);
@@ -68,11 +70,13 @@ export function round(ctx) {
       if (!ctx.alive) { song?.stop(); return; }
       pads.forEach((x) => x.el.classList.toggle('glow', x.p.id === padId));
       target = padId;
+      lane.show(i);
       setTimeout(() => { if (target === padId) target = null; }, ms * 0.95);
     });
     await song.done;
     song = null;
     target = null;
+    lane.clear();
     pads.forEach((x) => x.el.classList.remove('glow'));
     play.textContent = '▶️';
     if (!ctx.alive) return;
@@ -83,7 +87,7 @@ export function round(ctx) {
 
   ctx.stage.append(h('div', { class: 'drum-room' },
     h('div', { class: 'drum-pads' }, ...pads.map((x) => x.el)),
-    h('div', { class: 'drum-bar' }, play, meter)));
+    h('div', { class: 'drum-bar' }, play, lane.el, meter)));
   ctx.ask(() => funPhrase('drums'));
   return new Promise(() => {});
 }

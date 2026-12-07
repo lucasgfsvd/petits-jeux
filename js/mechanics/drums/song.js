@@ -13,7 +13,7 @@ const BAR = {
 const MELODY = ['a', 'a', 'b', 'b', 'c', 'c', 'd', 'd'].flatMap((k) => BAR[k]);
 
 // One pad per beat (32 beats): kick/snare, toms in the busy bars, cymbal to end.
-const PATTERN = [
+export const PATTERN = [
   ...Array(16).fill(0).map((_, i) => (i % 2 ? 'snare' : 'kick')),
   ...['tom1', 'tom2', 'tom1', 'tom2', 'tom1', 'tom2', 'tom1', 'tom2'],
   ...['kick', 'snare', 'kick', 'clap', 'kick', 'snare', 'kick', 'cymbal'],
