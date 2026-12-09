@@ -6,7 +6,7 @@ import { label } from '../../core/i18n.js';
 import { dancers } from './dancers.js';
 
 useStyle('dance-stage', `
-.game.dance .stage { padding-top: 0; gap: 10px; }
+.game.dance .stage { padding-top: 0; gap: 12px; flex-direction: column; }
 .dn-stage { position: relative; flex: 1; align-self: stretch; border-radius: 28px; overflow: hidden; min-height: 0;
   background: linear-gradient(#1a0b3d, #4a148c 70%); perspective: 900px; }
 .dn-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 20%;
@@ -35,6 +35,12 @@ export function makeStage() {
   el.append(arrow);
   return {
     el,
+    /** The 🎭 button (top left) that brings the dancer picker back. */
+    changeButton(onPress) {
+      const b = h('button', { class: 'dn-change', 'aria-label': 'change dancer' }, '🎭');
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); onPress(); });
+      return b;
+    },
     /** Show an arrow at a screen point (or hide it with null). */
     arrow(point, glyph) {
       if (!point) { arrow.hidden = true; return; }

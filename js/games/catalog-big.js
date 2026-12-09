@@ -77,4 +77,7 @@ export const bigGames = [
   G('months-song', '🎶', 'La chanson des mois', 'つき の うた', 'song', { kind: 'months' }, { toy: true }),
   // Dance: move the dancer as the voice says
   G('dance', '💃', 'La danse', 'ダンス', 'dance', {}),
+  // Repeat after me: a little tune, or colours on a light-up dance mat
+  G('simon-music', '🎼', 'Répète la musique', 'おと の まね', 'simon', { mode: 'music', pads: [4, 5, 6], len: [3, 4, 5] }),
+  G('simon-floor', '🟥', 'Le tapis de danse', 'ダンス マット', 'simon', { mode: 'floor', pads: [4, 6, 8], len: [3, 4, 5] }),
 ];

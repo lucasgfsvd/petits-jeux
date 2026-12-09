@@ -1,57 +1,61 @@
-// The dance instructions and how each is recognised from the puppet.
-// A move is done when an event from one of its `parts` arrives and its test
-// passes: pose tests read degrees "raised" (puppet.js), event tests read the
-// kind of gesture (jump, duck, spin, wave, move).
-// Mirror rule: "R"/droite/みぎ = the right side of the SCREEN (the child's right).
+// The dance instructions and how each is recognised.
+// Two ways to make the dancer move, both one tap:
+// - a big picture button under the stage (jump, duck, spin, clap, wave, both
+//   hands up, go left/right) — `button` names it;
+// - a tap on the dancer's own hand or knee raises / lowers it (the 5-year-old's
+//   left/right directions). Dragging a limb still works for free play.
+// A move is done when an event from one of its `parts` arrives and its pose
+// test passes. Mirror rule: "R"/droite/みぎ = the right side of the SCREEN.
 import { pickOne } from '../../core/ui.js';
 
-// How far is "up": generous for the 3-year-old.
-const UP = { small: 80, big: 105 };
+export const UP = 80; // degrees "raised" that count as a hand in the air
+export const RAISED = { hand: 150, knee: 70 }; // where a tapped limb goes
 const DOWN = 40;
 const KNEE = 42;
 
-const M = (id, parts, test, hint) => ({ id, parts, test, hint });
+const M = (id, parts, test, hint, button = null) => ({ id, parts, test, hint, button });
+const yes = () => true;
 
-/** hint: [part to glow, arrow], or (pose, world) => that for two-part moves, so the
- * glow points at whichever part still needs moving. Arrows are drawn by dance.js. */
+/** hint: [part to glow, arrow] or pose => that; a move with a button glows its button. */
 export const MOVES = {
-  handRUp: M('handRUp', ['handR'], (p, w) => p.handR >= UP[w], ['handR', '⬆️']),
-  handLUp: M('handLUp', ['handL'], (p, w) => p.handL >= UP[w], ['handL', '⬆️']),
+  bothUp: M('bothUp', ['bothUp', 'handL', 'handR'], (p) => p.handL >= UP && p.handR >= UP, null, 'bothUp'),
+  jump: M('jump', ['jump'], yes, null, 'jump'),
+  duck: M('duck', ['duck'], yes, null, 'duck'),
+  spin: M('spin', ['spin'], yes, null, 'spin'),
+  clap: M('clap', ['clap'], yes, null, 'clap'),
+  wave: M('wave', ['wave'], yes, null, 'wave'),
+  goRight: M('goRight', ['goRight', 'move'], (p) => p.xFrac >= 0.45, null, 'goRight'),
+  goLeft: M('goLeft', ['goLeft', 'move'], (p) => p.xFrac <= -0.45, null, 'goLeft'),
+  handRUp: M('handRUp', ['handR'], (p) => p.handR >= UP, ['handR', '⬆️']),
+  handLUp: M('handLUp', ['handL'], (p) => p.handL >= UP, ['handL', '⬆️']),
   handRDown: M('handRDown', ['handR'], (p) => p.handR <= DOWN, ['handR', '⬇️']),
   handLDown: M('handLDown', ['handL'], (p) => p.handL <= DOWN, ['handL', '⬇️']),
-  bothUp: M('bothUp', ['handL', 'handR'], (p, w) => p.handL >= UP[w] && p.handR >= UP[w],
-    (p, w) => (p.handL < UP[w] ? ['handL', '⬆️'] : ['handR', '⬆️'])),
-  kneeL: M('kneeL', ['kneeL'], (p) => p.kneeL >= KNEE, ['kneeL', '↖️']),
-  kneeR: M('kneeR', ['kneeR'], (p) => p.kneeR >= KNEE, ['kneeR', '↗️']),
-  goRight: M('goRight', ['move'], (p) => p.xFrac >= 0.45, ['body', '➡️']),
-  goLeft: M('goLeft', ['move'], (p) => p.xFrac <= -0.45, ['body', '⬅️']),
-  duck: M('duck', ['duck'], () => true, ['body', '⬇️']),
-  jump: M('jump', ['jump'], () => true, ['body', '⬆️']),
-  spin: M('spin', ['spin'], () => true, ['spin', '🔄']),
-  clap: M('clap', ['handL', 'handR'], (p) => p.handL <= -20 && p.handR <= -20, (p) => (p.handL > -20 ? ['handL', '👏'] : ['handR', '👏'])),
-  wave: M('wave', ['wave'], () => true, ['handR', '👋']),
-  comboRupLdown: M('comboRupLdown', ['handL', 'handR'], (p, w) => p.handR >= UP[w] && p.handL <= DOWN,
-    (p) => (p.handL > DOWN ? ['handL', '⬇️'] : ['handR', '⬆️'])),
-  comboLupKneeR: M('comboLupKneeR', ['handL', 'kneeR'], (p, w) => p.handL >= UP[w] && p.kneeR >= KNEE,
-    (p, w) => (p.handL < UP[w] ? ['handL', '⬆️'] : ['kneeR', '↗️'])),
+  kneeL: M('kneeL', ['kneeL'], (p) => p.kneeL >= KNEE, ['kneeL', '⬆️']),
+  kneeR: M('kneeR', ['kneeR'], (p) => p.kneeR >= KNEE, ['kneeR', '⬆️']),
+  comboRupLdown: M('comboRupLdown', ['handL', 'handR'], (p) => p.handR >= UP && p.handL <= DOWN,
+    (p) => (p.handR < UP ? ['handR', '⬆️'] : ['handL', '⬇️'])),
+  comboLupKneeR: M('comboLupKneeR', ['handL', 'kneeR'], (p) => p.handL >= UP && p.kneeR >= KNEE,
+    (p) => (p.handL < UP ? ['handL', '⬆️'] : ['kneeR', '⬆️'])),
 };
 
-const SMALL = ['handRUp', 'handLUp', 'handRDown', 'handLDown', 'bothUp', 'jump', 'duck', 'spin'];
-const BIG = [...SMALL, 'kneeL', 'kneeR', 'goRight', 'goLeft', 'clap', 'wave', 'comboRupLdown', 'comboLupKneeR'];
+/** The buttons each world shows, in bar order (left/right sit at the ends). */
+export const BUTTONS = {
+  small: ['bothUp', 'jump', 'duck', 'spin', 'clap', 'wave'],
+  big: ['goLeft', 'bothUp', 'jump', 'duck', 'spin', 'clap', 'wave', 'goRight'],
+};
 
-/** Is the move already true right now (so asking it would be pointless)? */
-function alreadyDone(m, pose, w) {
-  if (['jump', 'duck', 'spin', 'wave'].includes(m.id)) return false;
-  return m.test(pose, w);
-}
+// The 3-year-old only gets moves without left and right, all on buttons.
+const SMALL = BUTTONS.small;
+const BIG = [...SMALL, 'goLeft', 'goRight', 'handRUp', 'handLUp', 'handRUp', 'handLUp', 'handRDown', 'handLDown',
+  'kneeL', 'kneeR', 'comboRupLdown', 'comboLupKneeR'];
 
 /** The next instruction: never the same twice, "down" only for a raised hand. */
 export function nextMove(world, pose, lastId) {
   const list = (world === 'big' ? BIG : SMALL).filter((id) => {
     if (id === lastId) return false;
-    if (id === 'handRDown') return pose.handR >= UP[world];
-    if (id === 'handLDown') return pose.handL >= UP[world];
-    return !alreadyDone(MOVES[id], pose, world);
+    if (id === 'handRDown') return pose.handR >= UP;
+    if (id === 'handLDown') return pose.handL >= UP;
+    return !MOVES[id].test(pose) || MOVES[id].test === yes; // never ask what is already true
   });
   // After a raised hand, often ask to lower it: it feels like a dance.
   const downs = list.filter((id) => id.endsWith('Down'));
@@ -59,5 +63,8 @@ export function nextMove(world, pose, lastId) {
   return MOVES[pickOne(list)];
 }
 
-/** Does this event (a part id or a gesture kind) complete the move? */
-export const completes = (move, kind, pose, world) => move.parts.includes(kind) && move.test(pose, world);
+/** Does this event (a button, a part id or a gesture kind) complete the move? */
+export const completes = (move, kind, pose) => move.parts.includes(kind) && move.test(pose);
+
+/** The part that still needs moving, for a limb move: [part, arrow]. */
+export const hintOf = (move, pose) => (typeof move.hint === 'function' ? move.hint(pose) : move.hint);

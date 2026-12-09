@@ -3,7 +3,7 @@
 // Moving the dancer with the finger (several fingers at once work):
 // - drag a hand or a foot: the limb turns around its shoulder / hip to follow;
 // - drag the body: sideways moves along the stage, down ducks, a flick up jumps;
-// - the 🔄 button spins; a tap on any part names it.
+// - a tap on a part is reported (dance.js raises/lowers a tapped hand or knee).
 // Everything is reported through callbacks; the instructions are checked in moves.js.
 import { PARTS } from './puppet.js';
 
@@ -11,7 +11,7 @@ const DEG = 180 / Math.PI;
 
 /**
  * cb: { onLimb(id, startedAt), onWave(id, startedAt), onMove(startedAt), onDuck(startedAt),
- *       onJump(startedAt), onSpin(startedAt), onTouch(part), onAny() } — startedAt = when the
+ *       onJump(startedAt), onTouch(part), onAny() } — startedAt = when the
  *       finger landed (Date.now()), so a gesture begun before a direction can be ignored.
  */
 export function attachGrab(puppet, stage, cb) {
@@ -108,14 +108,6 @@ export function attachGrab(puppet, stage, cb) {
   };
   puppet.svg.addEventListener('pointerup', end);
   puppet.svg.addEventListener('pointercancel', end);
-
-  puppet.spinBtn.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    puppet.play('spin');
-    cb.onAny?.();
-    cb.onSpin?.(Date.now());
-  });
 
   return { busy: () => drags.size > 0 };
 }
