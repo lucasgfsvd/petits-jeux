@@ -42,7 +42,11 @@ export async function round(ctx) {
   let sum = 0;
   let solved = null;
   const done = new Promise((r) => { solved = r; });
-  const show = () => { total.textContent = `${sum} €`; };
+  const show = () => {
+    total.textContent = `${sum} €`;
+    // the glow shows a coin still in the purse that fits what is left to pay
+    ctx.hintTarget = [...purse.children].find((c) => Number(c.dataset.v) <= price - sum) || null;
+  };
 
   const returnAll = () => {
     [...tray.children].forEach((c) => { purse.append(c); flash(c, 'bounce'); });
@@ -78,11 +82,12 @@ export async function round(ctx) {
 
   const coins = [1, 1, 1, 1, 1, 2, 2, 2, 2, 2].map((v) => {
     const c = coinEl(v);
+    c.dataset.v = v;
     c.addEventListener('pointerdown', tapCoin(c, v));
     return c;
   });
   purse.append(...coins);
-  ctx.hintTarget = coins[0];
+  show();
   ctx.ask(() => phrase('costs', price));
 
   await done;
