@@ -18,6 +18,7 @@ export async function openGame(game, root, onExit) {
   const dots = h('div', { class: 'dots' },
     ...Array.from({ length: ROUNDS_PER_STAR }, () => h('span', { class: 'dot' })));
   const ctx = makeContext(game, stage);
+  if (window.__pj) window.__pj.ctx = ctx; // tests only: tests/play.mjs reads hintTarget and the prompt
 
   const exit = (e) => {
     e?.preventDefault();

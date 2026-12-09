@@ -58,6 +58,7 @@ Plain HTML + ES modules, no build step, no dependencies.
 python3 -m http.server 8765                 # serve locally
 node scripts/build-precache.mjs             # after ANY change (updates the offline list + version)
 node tests/smoke.mjs [gameId]               # opens every game in fr + ja and taps around
+node tests/play.mjs [gameId] [--star]       # plays every game: solves rounds, checks toys react
 node scripts/check-file-sizes.mjs           # modularity gate
 ```
 

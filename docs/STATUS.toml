@@ -15,7 +15,7 @@ purpose = "Offline iPad web app (PWA) with about 65 French/Japanese learning and
 stage = "active"
 
 # The date this file was last made true (YYYY-MM-DD).
-updated = 2026-12-07
+updated = 2026-12-09
 
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
@@ -27,6 +27,7 @@ next_actions = [
   "Studio on the iPad: paint pot speed on a full page, the gallery surviving an app restart, WebP stickers showing",
   "Have a native speaker skim the Japanese of the new stories, chores words and music lines; listen to sound words (GLOUP, ヒック) on the iPad voice",
   "Airplane-mode test on the real iPad: every game in both worlds and both languages",
+  "Write play-test solvers for the rewritten dance and the new simon mechanic (tests/play/solvers/dance.mjs, simon.mjs; drop them from NO_SOLVER in tests/play/registry.mjs) so node tests/play.mjs covers every game",
 ]
 
 # Optional: what is actually in the way (max 5). A blocker is something outside
