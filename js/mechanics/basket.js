@@ -6,7 +6,7 @@ import { sfx } from '../core/sfx.js';
 import { lang, word } from '../core/i18n.js';
 import { useStyle } from '../core/style.js';
 import { speakable } from '../core/spoken.js';
-import { draggable, hits } from '../core/drag.js';
+import { hits } from '../core/drag.js';
 import { numbers } from '../data/basics.js';
 import { countables } from '../data/countables.js';
 import { seekPhrase, jaCount } from '../data/phrases-seek.js';
@@ -68,38 +68,33 @@ export async function round(ctx) {
     }
   };
 
-  const objs = scene.place(Array.from({ length: n + extra }, () => ({ face: objectFace(thing) })), { y0: 8, y1: 60 });
-  for (const obj of objs) {
-    let downAt = null;
-    obj.hop.addEventListener('pointerdown', (e) => { downAt = { x: e.clientX, y: e.clientY }; }, true);
-    const putIn = () => {
-      obj.el.style.visibility = 'hidden';
-      obj.hop.style.transform = '';
-      const back = h('button', { class: 'bk-in' }, thing.e);
-      back.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        if (over) return;
-        back.remove();
-        obj.el.style.visibility = '';
-        sfx.pop();
-        count -= 1;
-        update();
-      });
-      basket.append(back);
-      sfx.drop();
-      count += 1;
+  // The scene makes each thing tappable and carriable (core/grab.js): a tap,
+  // or a drop on the basket, puts it in.
+  const putIn = (obj) => {
+    if (over) return false;
+    obj.el.style.visibility = 'hidden';
+    const back = h('button', { class: 'bk-in' }, thing.e);
+    back.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (over) return;
+      back.remove();
+      Object.assign(obj.el.style, obj.home, { visibility: '' });
+      sfx.pop();
+      count -= 1;
       update();
-    };
-    draggable(obj.hop, {
-      onStart: () => { obj.el.style.zIndex = 40; },
-      onDrop: (p) => {
-        if (over) return false;
-        const tapped = downAt && Math.hypot(p.x - downAt.x, p.y - downAt.y) < 12;
-        if (tapped || hits(p, basket, 30)) { putIn(); return true; }
-        return false;
-      },
     });
-  }
+    basket.append(back);
+    sfx.drop();
+    count += 1;
+    update();
+    return true;
+  };
+  const objs = scene.place(Array.from({ length: n + extra }, () => ({
+    face: objectFace(thing),
+    onTap: putIn,
+    onDrop: (p, obj) => hits(p, basket, 30) && putIn(obj),
+  })), { y0: 8, y1: 60 });
+  for (const obj of objs) obj.home = { left: obj.el.style.left, top: obj.el.style.top }; // where it goes back to
 
   ctx.ask(() => instruction(thing, n));
   await done;

@@ -57,7 +57,7 @@ export function makeScene(sceneId) {
   new ResizeObserver(fit).observe(el);
 
   /**
-   * Scatter objects: [{ face: Node, scale, onTouch(obj) }] between heights
+   * Scatter objects: [{ face: Node, scale, onTouch(obj), onTap(obj)?, onDrop(point, obj)? }] between heights
    * y0…y1 (%). Returns their elements ({ el, hop }) in the same order.
    * Replaces any earlier objects.
    */
@@ -85,9 +85,9 @@ export function makeScene(sceneId) {
       // (it says its name; the asked one is found). It stays where dropped.
       makeDraggable(node, {
         area: el,
-        onTap: () => o.onTouch?.(obj),
+        onTap: () => (o.onTap || o.onTouch)?.(obj),
         onPick: () => o.onTouch?.(obj),
-        onDrop: () => { sfx.drop(); return true; },
+        onDrop: (pt) => (o.onDrop ? o.onDrop(pt, obj) : (sfx.drop(), true)),
       });
       el.append(node);
       return obj;
