@@ -77,14 +77,14 @@ export function playThrows(ctx, c, { goal = 5, tol = 0.12, accept, onIn, onOut, 
     });
     async function throwNow(go) {
       if (flying) return;
-      flying = true;
+      flying = state.busy = true; // state.busy: a moving hoop waits (sway.js)
       await fly(go);
       if (!ctx.alive) return;
       if (state.baskets >= goal) { await lastSay; confetti(50); resolve(); return; }
       fx = await surprise(ctx, c, 0.15, kinds);
       nextBall?.();
       home();
-      flying = false;
+      flying = state.busy = false;
     }
     // where the finger came down (makeDraggable reports only the pick)
     c.court.addEventListener('pointerdown', (e) => { c.court._down = { x: e.clientX, y: e.clientY }; }, true);
