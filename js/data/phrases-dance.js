@@ -6,7 +6,11 @@ import { lang } from '../core/i18n.js';
 
 const D = {
   pickDancer: { fr: 'Choisis ton danseur !', ja: 'ダンサー を えらんで ね！' },
-  letsDance: { fr: 'On danse ! Écoute bien et bouge avec ton doigt !', ja: 'おどろう！ よく きいて、ゆび で うごかして ね！' },
+  letsDance: { fr: 'On danse ! Écoute bien, et appuie sur la bonne image !', ja: 'おどろう！ よく きいて、おなじ え を おして ね！' },
+  letsDanceBig: {
+    fr: 'On danse ! Appuie sur les images, ou touche ses mains et ses genoux !',
+    ja: 'おどろう！ え を おしたり、て や ひざ を さわったり して ね！',
+  },
   roundEnd: { fr: 'Quelle belle danse ! Bravo !', ja: 'すてき な ダンス！ すごい！' },
   changeDancer: { fr: 'Un autre danseur ?', ja: 'ほか の ダンサー？' },
   // instructions
@@ -26,6 +30,15 @@ const D = {
   wave: { fr: 'Fais coucou avec la main !', ja: 'て を ふって！' },
   comboRupLdown: { fr: 'Main droite en haut, main gauche en bas !', ja: 'みぎて うえ、ひだりて した！' },
   comboLupKneeR: { fr: 'Lève la main gauche et le genou droit !', ja: 'ひだりて と みぎ の ひざ を あげて！' },
+  // a move the child did instead (named, then the direction is said again)
+  did_bothUp: { fr: 'Ça, c’est les mains en l’air !', ja: 'それ、ばんざい だね！' },
+  did_jump: { fr: 'Ça, c’est sauter !', ja: 'それ、ジャンプ だね！' },
+  did_duck: { fr: 'Ça, c’est s’accroupir !', ja: 'それ、しゃがむ だね！' },
+  did_spin: { fr: 'Ça, c’est tourner !', ja: 'それ、くるっと まわる だね！' },
+  did_clap: { fr: 'Ça, c’est taper dans les mains !', ja: 'それ、て を たたく だね！' },
+  did_wave: { fr: 'Ça, c’est faire coucou !', ja: 'それ、て を ふる だね！' },
+  did_goLeft: { fr: 'Ça, c’est à gauche !', ja: 'それ、ひだり だね！' },
+  did_goRight: { fr: 'Ça, c’est à droite !', ja: 'それ、みぎ だね！' },
   // body parts (said when touched)
   partHandR: { fr: 'la main droite', ja: 'みぎて' },
   partHandL: { fr: 'la main gauche', ja: 'ひだりて' },

@@ -25,9 +25,6 @@ useStyle('dance-puppet', `
 .dn-ring { fill: none; stroke: #ffd54f; stroke-width: 7; stroke-dasharray: 14 9; opacity: 0; }
 .dn-ring.on { opacity: 1; animation: dn-ring 1s linear infinite; }
 @keyframes dn-ring { to { stroke-dashoffset: -46; } }
-.dn-spin-btn { position: absolute; left: 50%; top: -9%; transform: translateX(-50%); font-size: 40px; width: 70px; height: 70px;
-  border-radius: 50%; background: #fff; box-shadow: var(--shadow); }
-.dn-spin-btn.on { animation: hint .8s ease-in-out infinite; }
 `);
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -50,8 +47,7 @@ export const LIMITS = { handL: [-70, 185], handR: [-70, 185], kneeL: [-15, 100],
 
 export function makePuppet(svgString) {
   const body = h('div', { class: 'dn-body', html: svgString });
-  const spinBtn = h('button', { class: 'dn-spin-btn', 'aria-label': 'spin' }, '🔄');
-  const el = h('div', { class: 'dn-puppet' }, body, spinBtn);
+  const el = h('div', { class: 'dn-puppet' }, body);
   const svg = body.querySelector('svg');
   const pose = { handL: 0, handR: 0, kneeL: 0, kneeR: 0, x: 0, xFrac: 0, ducking: false };
   const rings = {};
@@ -80,7 +76,7 @@ export function makePuppet(svgString) {
   }
 
   const api = {
-    el, body, svg, pose, grabs, spinBtn,
+    el, body, svg, pose, grabs,
     /** Set a limb's raise (clamped) and redraw it. */
     setLimb(id, deg) {
       const [lo, hi] = LIMITS[id];
@@ -106,7 +102,6 @@ export function makePuppet(svgString) {
     /** Glow the part(s) to move; [] switches every glow off. */
     glow(parts) {
       Object.entries(rings).forEach(([id, r]) => r.classList.toggle('on', parts.includes(id)));
-      spinBtn.classList.toggle('on', parts.includes('spin'));
     },
     /** A part's anchor point on screen (for the hint arrow and for drags). */
     screenPoint(x, y) {
