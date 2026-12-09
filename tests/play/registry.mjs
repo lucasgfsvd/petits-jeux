@@ -7,7 +7,7 @@
 import { existsSync } from 'node:fs';
 
 /** Mechanics without a solver yet: listed as such, never failed. */
-export const NO_SOLVER = new Set(['dance', 'simon']);
+export const NO_SOLVER = new Set([]);
 
 const cache = new Map();
 
