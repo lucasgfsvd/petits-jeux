@@ -27,7 +27,8 @@ next_actions = [
   "Studio on the iPad: paint pot speed on a full page, the gallery surviving an app restart, WebP stickers showing",
   "Have a native speaker skim the Japanese of the new stories, chores words and music lines; listen to sound words (GLOUP, ヒック) on the iPad voice",
   "Airplane-mode test on the real iPad: every game in both worlds and both languages",
-  "Write play-test solvers for the rewritten dance and the new simon mechanic (tests/play/solvers/dance.mjs, simon.mjs; drop them from NO_SOLVER in tests/play/registry.mjs) so node tests/play.mjs covers every game",
+  "Play-test with the children on the iPad: the new one-tap dance (picture buttons; is 1.2 s hint too soon for the 3-year-old?) and the repeat-after-me games (dance mat, music) — pattern lengths in catalog-*.js simon pads/len",
+  "Big-world jump needs two fingers at once (hold ▶ + jump) — consider an auto-run option like the small world if the 5-year-old struggles",
 ]
 
 # Optional: what is actually in the way (max 5). A blocker is something outside
