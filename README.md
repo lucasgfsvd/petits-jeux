@@ -1,6 +1,6 @@
 # Petits Jeux
 
-60 offline learning games for a 3-year-old (🐥) and a 5-year-old (🦁), in
+62 offline learning games for a 3-year-old (🐥) and a 5-year-old (🦁), in
 French or Japanese, behind one icon on the iPad. No App Store, no account,
 no internet once installed.
 
@@ -45,7 +45,7 @@ Before the flight, just open it once on wifi and give it a few seconds.
   a while, the instruction is repeated and the answer glows. After two wrong
   taps, the answer glows too.
 - 📚 **Histoires**: illustrated stories read aloud page by page (◀ ▶, 🔊 re-reads); touching a character or anything in the picture makes it move and speak; a short quiz at the end.
-- 🎮 **Jouer**: 🚦 car town with rescue missions (fire, thief, ambulance, tow truck, rubbish, school bus, post, boat), 🏎️ kart race, ⚽ football penalties, 🏀 basketball, 💃 dance (the voice says "lève la main droite !", "saute !", "accroupis-toi !" and they move the dancer's hands, knees and body with a finger), 🎣 fishing, 🦖 dinosaur dig, 🚀 rocket launch, 🐄 farm and 🦒 zoo playgrounds, 🥁 drums, balloons, puzzles and more.
+- 🎮 **Jouer**: 🚦 car town with rescue missions (fire, thief, ambulance, tow truck, rubbish, school bus, post, boat), 🏎️ kart race, ⚽ football penalties, 🏀 basketball, 💃 dance (the voice says "saute !", "tape dans tes mains !"… and they press the matching picture under the stage; the 5-year-old also taps the dancer's own hand or knee for "lève la main droite !"), 🟥 dance mat and 🎼 music copy-me games (a short pattern of colours or notes plays, then they repeat it), 🎣 fishing, 🦖 dinosaur dig, 🚀 rocket launch, 🐄 farm and 🦒 zoo playgrounds, 🥁 drums, balloons, puzzles and more.
 - 🎨 **Créer**: 🖼️ the studio (plain, glitter and neon brushes in 11 inks incl. rainbow, paint pot, shapes, picture sticker packs + ~320 emoji stickers that say their name and can grow/shrink/turn, scenes and colouring pages, undo, a clear that asks for a ✔️ first, a gallery of saved drawings on the iPad), 🍳 cooking (burger, pizza, sushi, cake, ice cream for an animal customer), 👗 dress-up (everyday, princess, superhero and K-pop stage sets; 🎤 makes the character dance).
 - 🧠 **Apprendre**: folders of word, number, letter, time and thinking games — mostly find-it scenes (everything moves and says its name when touched), a counting basket, a clock whose hands they drag (it says the time), a calendar to explore and days/months songs.
 - 5 right answers = a big ⭐ (counted on the tile), and the game gets a bit harder.

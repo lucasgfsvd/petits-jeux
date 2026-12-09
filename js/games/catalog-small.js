@@ -65,4 +65,7 @@ export const smallGames = [
   G('days-song', '🎵', 'La chanson des jours', 'ようび の うた', 'song', { kind: 'days' }, { toy: true }),
   // Dance: move the dancer as the voice says
   G('dance', '💃', 'La danse', 'ダンス', 'dance', {}),
+  // Repeat after me: a little tune, or colours on a light-up dance mat
+  G('simon-music', '🎼', 'Répète la musique', 'おと の まね', 'simon', { mode: 'music', pads: [3, 4, 4], len: [2, 2, 3] }),
+  G('simon-floor', '🟥', 'Le tapis de danse', 'ダンス マット', 'simon', { mode: 'floor', pads: [4, 4, 4], len: [2, 3, 3] }),
 ];
