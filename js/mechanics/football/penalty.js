@@ -54,14 +54,15 @@ export function penalty(ctx, team) {
       if (busy) return;
       busy = true;
       await shoot(dx, dy);
-      if (shot < 5 && ctx.alive) fx = await surprise(ctx, s, 0.3);
-      busy = false;
-      if (shot >= 5) {
+      if (shot >= 5) { // the round is over: no sixth shot (busy stays set)
         await sleep(600);
         await ctx.say(sportsPhrase('goalsTotal', goals));
         if (goals) confetti(40);
         resolve();
+        return;
       }
+      if (ctx.alive) fx = await surprise(ctx, s, 0.3);
+      busy = false;
     }
   });
 
