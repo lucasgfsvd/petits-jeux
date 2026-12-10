@@ -1,30 +1,36 @@
-// The home screen's content: shelves of tiles, or one opened folder.
+// The home screen's content: rows of picture cards that scroll sideways —
+// Continue (the last games played here), then Play, Stories, Create, Learn
+// (js/games/layout.js) — or one opened folder as a grid.
 import { h } from './core/ui.js';
 import { tr } from './core/i18n.js';
-import { starsOf } from './core/store.js';
 import { speak } from './core/speech.js';
 import { useStyle } from './core/style.js';
-import { SHELVES, LAYOUT } from './games/layout.js';
+import { playLog } from './core/playlog.js';
+import { SHELVES, LAYOUT, CONTINUE } from './games/layout.js';
+import { gameCard, folderCard } from './home-cards.js';
 
 useStyle('home-grid', `
-.shelves { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 0 4px calc(var(--safe-bottom) + 24px); }
-.shelf-head { display: flex; align-items: center; gap: 10px; margin: 18px 4px 10px; font-size: 26px; font-weight: 800; }
-.shelf-head .si { font-size: 44px; line-height: 1; }
-.shelves .tiles { overflow: visible; flex: none; padding: 0; }
-.tile.folder { background: #fff8e1 !important; box-shadow: 6px 6px 0 #ffcc80, 12px 12px 0 #ffe0b2; }
+.shelves { --card-w: clamp(150px, 18vw, 196px); flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  padding: 0 0 calc(var(--safe-bottom) + 24px); }
+.shelf-head { display: flex; align-items: center; gap: 10px; margin: 10px 4px 6px; font-size: 24px; font-weight: 800; }
+.shelf-head .si { font-size: 40px; line-height: 1; }
+.shelves .tiles.row { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; flex: none;
+  padding: 4px 16px 16px 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.shelves .tiles.grid { display: flex; flex-wrap: wrap; gap: 16px; overflow: visible; padding: 4px; }
 .folder-head { display: flex; align-items: center; gap: 16px; margin: 6px 4px 16px; }
-.folder-back { font-size: 46px; width: 84px; height: 84px; border-radius: 26px; background: #fff; box-shadow: var(--shadow); }
+.folder-back { font-size: 46px; width: 92px; height: 92px; border-radius: 26px; background: #fff; box-shadow: var(--shadow); }
 .folder-title { font-size: 30px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
 .folder-title span { font-size: 54px; }
 `);
 
-/** A game tile (opens the game on click, so scrolling never opens one). */
-function gameTile(g, onOpen) {
-  const n = starsOf(g.id);
-  return h('button', { class: 'tile', 'data-id': g.id, onclick: onOpen },
-    h('span', { class: 'ticon' }, g.icon),
-    h('span', { class: 'tname' }, tr(g.name)),
-    n ? h('span', { class: 'tstars' }, `⭐${n > 1 ? n : ''}`) : null);
+/** Every entry (game id or folder) a world's home shows on its rows. */
+const entriesOf = (world) => Object.values(LAYOUT[world]).flat();
+
+/** The ids (with prefix) of the last games played in this world, newest first. */
+function recentOf(world, prefix) {
+  const shown = new Set(reachableIds(world));
+  return playLog().filter((g) => g.id.startsWith(prefix) && shown.has(g.id))
+    .sort((a, b) => b.last - a.last).slice(0, CONTINUE.size).map((g) => g.id);
 }
 
 /**
@@ -35,35 +41,33 @@ export function homeContent({ world, games, folder, tap, go }) {
   const prefix = world === 'big' ? 'b-' : 's-';
   const byId = new Map(games.map((g) => [g.id, g]));
   const game = (id) => byId.get(prefix + id);
-  const layout = LAYOUT[world];
+  const card = (g) => gameCard(g, tap(() => go.game(g)));
 
-  const entryTile = (entry) => {
-    if (entry.folder) {
-      return h('button', { class: 'tile folder', 'data-folder': entry.id, onclick: tap(() => { speak(tr(entry.name)); go.folder(entry.id); }) },
-        h('span', { class: 'ticon' }, entry.icon), h('span', { class: 'tname' }, tr(entry.name)));
-    }
+  const entryCard = (entry) => {
+    if (entry.folder) return folderCard(entry, tap(() => { speak(tr(entry.name)); go.folder(entry.id); }));
     const g = game(entry);
-    return g ? gameTile(g, tap(() => go.game(g))) : null;
+    return g ? card(g) : null;
   };
 
-  const open = folder && Object.values(layout).flat().find((e) => e.folder && e.id === folder);
+  const open = folder && entriesOf(world).find((e) => e.folder && e.id === folder);
   if (open) {
     const back = h('button', { class: 'folder-back', 'aria-label': 'back', onpointerdown: tap(() => go.folder(null)) }, '⬅️');
     return h('div', { class: 'shelves' },
       h('div', { class: 'folder-head' }, back, h('div', { class: 'folder-title' }, h('span', {}, open.icon), tr(open.name))),
-      h('div', { class: `tiles ${world}` }, ...open.games.map((id) => game(id)).filter(Boolean).map((g) => gameTile(g, tap(() => go.game(g))))));
+      h('div', { class: `tiles grid ${world}` }, ...open.games.map(game).filter(Boolean).map(card)));
   }
 
-  return h('div', { class: 'shelves' }, ...SHELVES.flatMap((s) => {
-    const tiles = (layout[s.id] || []).map(entryTile).filter(Boolean);
-    if (!tiles.length) return [];
-    const head = h('div', { class: 'shelf-head', onpointerdown: () => speak(tr(s.name)) }, h('span', { class: 'si' }, s.icon), tr(s.name));
-    return [head, h('div', { class: `tiles ${world}` }, ...tiles)];
-  }));
+  const row = (s, cards) => (cards.length ? [
+    h('div', { class: 'shelf-head', 'data-shelf': s.id, onpointerdown: () => speak(tr(s.name)) }, h('span', { class: 'si' }, s.icon), tr(s.name)),
+    h('div', { class: `tiles row ${world}`, 'data-shelf': s.id }, ...cards),
+  ] : []);
+  const recent = recentOf(world, prefix).map((id) => byId.get(id)).filter(Boolean).map(card);
+  return h('div', { class: 'shelves' }, ...row(CONTINUE, recent),
+    ...SHELVES.flatMap((s) => row(s, (LAYOUT[world][s.id] || []).map(entryCard).filter(Boolean))));
 }
 
 /** Every game id reachable from a world's home (for tests). */
 export function reachableIds(world) {
   const prefix = world === 'big' ? 'b-' : 's-';
-  return Object.values(LAYOUT[world]).flat().flatMap((e) => (e.folder ? e.games : [e])).map((id) => prefix + id);
+  return entriesOf(world).flatMap((e) => (e.folder ? e.games : [e])).map((id) => prefix + id);
 }

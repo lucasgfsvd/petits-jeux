@@ -75,6 +75,7 @@ if (worse.length) {
         first: r2.first.length < best.first.length ? r2.first : best.first, smallOnes: r2.smallOnes.length < best.smallOnes.length ? r2.smallOnes : best.smallOnes };
     }
     recheck.push([best, regressions(best, base[r.id])]);
+    results[results.indexOf(r)] = best; // the baseline keeps what the game can do
   }
   await again.close();
   worse = recheck.filter(([, b]) => b.length);

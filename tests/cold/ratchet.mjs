@@ -35,7 +35,10 @@ export function saveBaseline(results, old) {
     if (r.fail) continue;
     const f = figures(r);
     // some games pick a random first task: over the target, the length is a ceiling
-    if (f.len > TARGET.len && old[r.id]) f.len = Math.max(f.len, old[r.id].len);
+    const was = old[r.id];
+    if (f.len > TARGET.len && was) f.len = Math.max(f.len, was.len);
+    // locking gains in never loosens what a game already did
+    if (was) Object.assign(f, { points: f.points || was.points, quiet: f.quiet || was.quiet, small: Math.min(f.small, was.small) });
     next[r.id] = f;
   }
   const sorted = Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));

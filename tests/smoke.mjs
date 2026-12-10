@@ -44,6 +44,9 @@ for (const langCode of ['fr', 'ja']) {
     }, [langCode, world]);
     await page.reload();
     const ids = await page.evaluate((w) => window.__pj.ids(w), world);
+    // the home keeps its card budget (js/games/layout.js CARD_BUDGET), Continue row included
+    const cards = await page.$$eval('.shelves .tiles.row > .tile', (els) => els.length);
+    if (cards > 24) errors.push(`${world} home shows ${cards} cards (budget 24)`);
     for (const id of ids) {
       if (filter && !id.includes(filter)) continue;
       const before = errors.length;
