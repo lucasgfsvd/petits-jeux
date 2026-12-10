@@ -4,9 +4,7 @@
 // bit harder). The coach (core/coach.js) shows the hand: round 1 is guided.
 import { h, sleep } from './ui.js';
 import { makeContext } from './context.js';
-import { bigWin } from './celebrate.js';
-import { addStar } from './store.js';
-import { phrase } from '../data/phrases.js';
+import { starWon } from './reward.js';
 import { tr } from './i18n.js';
 import { sayTextOf } from './spoken.js';
 import { stopAllSound } from './sfx.js';
@@ -91,9 +89,7 @@ export async function openGame(game, root, onExit, start = {}) {
     logRound(game.id);
     [...dots.children].forEach((d, i) => d.classList.toggle('on', i < done));
     if (done === ROUNDS_PER_STAR) {
-      addStar(game.id);
-      ctx.say(phrase('bigWin'));
-      await bigWin(screen);
+      await starWon(ctx, screen, game); // a celebration, a sticker, a step on the trip
       done = 0;
       [...dots.children].forEach((d) => d.classList.remove('on'));
       ctx.level = Math.min(ctx.level + 1, MAX_LEVEL);

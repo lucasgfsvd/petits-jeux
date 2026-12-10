@@ -8,6 +8,9 @@ import { sfx, unlockAudio } from './core/sfx.js';
 import { smallGames } from './games/catalog-small.js';
 import { bigGames } from './games/catalog-big.js';
 import { homeContent } from './home-grid.js';
+import { albumButton } from './album/button.js';
+import { renderAlbum } from './album/view.js';
+import { tripStrip } from './trip/strip.js';
 
 let folder = null; // the folder open on the home screen (kept while a game plays)
 
@@ -56,5 +59,6 @@ export function renderHome(root, openGame) {
   });
 
   root.replaceChildren(h('div', { class: 'home' },
-    h('header', { class: 'top' }, worldBar, langBar), grid));
+    h('header', { class: 'top' }, worldBar, albumButton(() => renderAlbum(root, () => renderHome(root, openGame))), langBar),
+    tripStrip({ world, games: WORLDS[world].games, go: (g) => openGame(g) }), grid));
 }
