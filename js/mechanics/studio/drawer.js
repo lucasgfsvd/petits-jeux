@@ -31,7 +31,7 @@ const grid = (cls, kids) => h('div', { class: `studio-grid ${cls}` }, ...kids);
  * onSticker(item), onScene(item), onPhoto(url), say(item), onEmptyGallery() }
  */
 export function makeDrawer(state, cb) {
-  const el = h('div', { class: 'studio-drawer', hidden: true });
+  const el = h('div', { class: 'studio-drawer', hidden: true, 'data-no-ripple': '' }); // its buttons answer on click (it scrolls)
   let sheet = SHEETS[0];
   let urls = [];
 

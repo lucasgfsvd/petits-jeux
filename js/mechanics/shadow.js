@@ -41,6 +41,7 @@ export async function round(ctx) {
   await new Promise((resolve) => {
     items.forEach((it, i) => {
       draggable(pieces[i], {
+        places: () => slots.filter((s) => !s.classList.contains('filled')),
         onDrop: async (pt, el) => {
           if (hits(pt, slots[i], 40)) {
             el.classList.add('done');

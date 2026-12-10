@@ -16,12 +16,13 @@ useStyle('piano', `
 .xroom { position: relative; flex: 1; align-self: stretch; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
 .xtop { display: flex; gap: 14px; height: clamp(110px, 21vh, 160px); }
 .xsongs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.xsong { width: clamp(56px, 9.5vh, 74px); height: 100%; max-height: 74px; border-radius: 20px; background: #fff; box-shadow: var(--shadow);
+.xsong { width: 92px; height: 100%; min-height: 88px; max-height: 96px; border-radius: 20px; background: #fff; box-shadow: var(--shadow);
   font-size: clamp(30px, 5.5vh, 44px); }
 .xsong.on { background: var(--accent); transform: scale(1.06); }
-.xylo { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 2%; padding: 0 2%; }
+.xylo { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 1%; }
 .xbar {
-  flex: 1; max-width: 120px; border-radius: 18px; position: relative;
+  flex: 1; max-width: 140px; border-radius: 28px; position: relative;
+  border: 10px solid transparent; background-clip: padding-box; /* the gaps between bars play too */
   background: var(--c); box-shadow: inset 0 -10px 0 rgba(0,0,0,.18), var(--shadow); touch-action: none;
   display: grid; place-items: center;
 }
@@ -81,5 +82,6 @@ export function round(ctx) {
   room.append(h('div', { class: 'xtop' }, staff.el, songs.el), h('div', { class: 'xylo' }, ...bars));
   ctx.stage.append(room);
   ctx.ask(() => musicPhrase('xylophone'));
+  ctx.how = () => ({ move: 'tap', from: bars[2] }); // the showing hand plays a bar, not a song button
   return new Promise(() => {});
 }

@@ -14,7 +14,7 @@ useStyle('mycalendar', `
 .mcal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .mcal-title { font-size: clamp(30px, 5.4vmin, 48px); font-weight: 800; display: flex; align-items: center; gap: 12px; }
 .mcal-title .e { font-size: 1.3em; }
-.mcal-arrow { font-size: 44px; width: 90px; height: 72px; border-radius: 22px; background: #fff3e0; box-shadow: var(--shadow); }
+.mcal-arrow { font-size: 44px; width: 96px; height: 88px; border-radius: 22px; background: #fff3e0; box-shadow: var(--shadow); }
 .mcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .mcal-wd { font-size: clamp(20px, 3.6vmin, 30px); font-weight: 800; color: #8d6e63; text-align: center; padding: 4px 0; border-radius: 12px; }
 .mcal-wd.we, .mcal-day.we { color: #c62828; }
@@ -97,5 +97,6 @@ export function round(ctx) {
   draw();
   ctx.stage.append(box);
   ctx.ask(() => calPhrase('exploreCal'));
+  ctx.how = () => ({ move: 'tap', from: box.querySelector('.mcal-day.today') || box.querySelector('.mcal-day') });
   return new Promise(() => {});
 }

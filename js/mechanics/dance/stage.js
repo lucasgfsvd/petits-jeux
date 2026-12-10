@@ -18,7 +18,7 @@ useStyle('dance-stage', `
 @keyframes dn-sweep { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
 .dn-arrow { position: absolute; font-size: 64px; pointer-events: none; transform: translate(-50%, -50%); animation: dn-bob .7s ease-in-out infinite alternate; z-index: 5; }
 @keyframes dn-bob { to { transform: translate(-50%, -62%); } }
-.dn-change { position: absolute; left: 14px; top: 14px; font-size: 36px; width: 64px; height: 64px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); z-index: 6; }
+.dn-change { position: absolute; left: 14px; top: 14px; font-size: 48px; width: 92px; height: 92px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); z-index: 6; }
 .dn-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; width: 100%; max-width: 900px; }
 .dn-pick { background: #fff; border-radius: 26px; box-shadow: var(--shadow); height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; }
 .dn-pick .pv { height: 140px; }

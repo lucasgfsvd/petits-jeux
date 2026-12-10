@@ -30,11 +30,11 @@ useStyle('dressup', `
 @keyframes dz-pop { 40% { transform: translateX(-50%) scale(1.06); } }
 .dz-side { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
 .dz-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.dz-tab { font-size: 34px; height: 60px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+.dz-tab { font-size: 40px; height: 88px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
 .dz-tab.on { background: var(--accent); }
 .dz-items { flex: 1; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; align-content: start; padding: 4px; }
 .dz-actions { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
-.dz-act { font-size: 44px; width: 84px; height: 84px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); }
+.dz-act { font-size: 48px; width: 92px; height: 92px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); }
 .dz-act.stage-btn { background: #7c4dff; animation: hint 1.6s ease-in-out infinite; }
 @media (max-aspect-ratio: 1/1) { .game.dressup .stage { flex-direction: column; } .dz-room { flex: 1.3; } }
 `);

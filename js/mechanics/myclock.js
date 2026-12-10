@@ -22,7 +22,7 @@ useStyle('myclock', `
 .mc-act { background: #fff; border-radius: 22px; box-shadow: var(--shadow); padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; height: 104px; overflow: hidden; }
 .mc-act .e { font-size: 64px; line-height: 1; }
 .mc-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.mc-btn { font-size: 40px; min-width: 84px; height: 76px; border-radius: 24px; background: #fff; box-shadow: var(--shadow); padding: 0 12px; font-weight: 800; }
+.mc-btn { font-size: 42px; min-width: 92px; height: 92px; border-radius: 24px; background: #fff; box-shadow: var(--shadow); padding: 0 12px; font-weight: 800; }
 .mc-btn.on { background: var(--accent); }
 .mc-goal { display: flex; align-items: center; justify-content: center; gap: 12px; background: #fff8c4; border-radius: 22px; padding: 6px 14px;
   box-shadow: var(--shadow); font-size: 40px; font-weight: 800; }

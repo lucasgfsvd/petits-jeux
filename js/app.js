@@ -18,7 +18,7 @@ function home() {
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => {
-  if (!e.target.closest('.tiles, .shelves, .studio-grid, .studio-tabs')) e.preventDefault();
+  if (!e.target.closest('.tiles, .shelves, .studio-grid, .studio-tabs, .studio-bottom')) e.preventDefault();
 }, { passive: false });
 
 // Parents: hold 🐥 or 🦁 for 2 s to see what was played (js/parent.js).

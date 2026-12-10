@@ -12,7 +12,7 @@ useStyle('trace', `
 .tr-box { position: relative; background: #fff; border-radius: 28px; box-shadow: var(--shadow); }
 .tr-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tr-box canvas.ink { touch-action: none; }
-.tr-redo { font-size: 44px; width: 76px; height: 76px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); }
+.tr-redo { font-size: 48px; width: 92px; height: 92px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); }
 `);
 
 const NEED_COVER = 0.65; // share of glyph samples under ink

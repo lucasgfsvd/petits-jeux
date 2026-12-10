@@ -23,7 +23,7 @@ useStyle('drums', `
 @keyframes drum-hit { 50% { scale: .9; box-shadow: 0 4px 0 rgba(0,0,0,.3); } }
 .drum-pad.glow { outline: 10px solid #fff; outline-offset: 4px; box-shadow: 0 0 40px 14px #fff9; }
 .drum-bar { display: flex; align-items: center; justify-content: center; gap: 16px; }
-.drum-play { font-size: 46px; width: 96px; height: 76px; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+.drum-play { font-size: 50px; width: 108px; height: 92px; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
 .drum-meter { display: flex; gap: 4px; font-size: 28px; min-height: 36px; }
 @media (orientation: portrait) { .drum-pads { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); } .drum-pad { width: min(100%, 19vh); } }
 `);

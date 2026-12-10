@@ -65,6 +65,7 @@ export async function round(ctx) {
   await new Promise((resolve) => {
     chosen.forEach((m, i) => {
       draggable(pieces[i], {
+        places: baskets,
         onStart: () => ctx.say(word(m)),
         onDrop: async (pt, el) => {
           const target = baskets.find((b) => hits(pt, b, 30));

@@ -9,12 +9,12 @@ import { toyPhrase } from '../data/phrases-toys.js';
 
 useStyle('sounds', `
 .snd-grid {
-  flex: 1; align-self: stretch; display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); align-content: center;
+  flex: 1; align-self: stretch; display: grid; gap: 10px;
+  grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; align-content: stretch; /* the cards fill the screen: no dead space */
 }
 .snd-card {
   background: #fff; border-radius: 26px; box-shadow: var(--shadow);
-  font-size: clamp(56px, 10vmin, 96px); line-height: 1; padding: 14px 0;
+  font-size: clamp(64px, 12vmin, 110px); line-height: 1; padding: 0;
 }
 `);
 

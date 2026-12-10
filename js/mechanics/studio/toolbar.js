@@ -1,6 +1,7 @@
 // The studio's buttons, all pictures: tools on the left (brush, eraser,
 // paint pot, shapes, stickers, scenes), page actions on the right (undo,
-// clear, photo to the gallery, gallery), colours and three sizes below.
+// clear, photo to the gallery, gallery), below the size (one button, each
+// tap the next) and the colours (a strip that scrolls sideways).
 // Grids of choices open in the drawer (studio/drawer.js).
 import { h } from '../../core/ui.js';
 import { useStyle } from '../../core/style.js';
@@ -18,20 +19,20 @@ useStyle('studio', `
 .studio-paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 .studio-paper.flash-photo::after { content: ''; position: absolute; inset: 0; background: #fff; animation: studio-flash .5s ease-out forwards; z-index: 45; pointer-events: none; }
 @keyframes studio-flash { from { opacity: 1; } to { opacity: 0; } }
-.studio-btn { width: 70px; height: 70px; border-radius: 20px; background: #fff; box-shadow: var(--shadow); font-size: 40px; line-height: 1; display: grid; place-items: center; overflow: hidden; }
+.studio-btn { width: 88px; height: 88px; border-radius: 20px; background: #fff; box-shadow: var(--shadow); font-size: 40px; line-height: 1; display: grid; place-items: center; overflow: hidden; }
 .studio-btn.on { outline: 5px solid var(--accent); }
 .studio-btn .shape { width: 46px; }
 .studio-btn .st-face { font-size: 46px; }
 .studio-btn canvas { width: 64px !important; height: 40px !important; }
-.studio-bottom { display: flex; gap: 8px; align-items: center; justify-content: center; }
-.studio-ink { width: 50px; height: 50px; border-radius: 50%; box-shadow: var(--shadow); flex: none; }
-.studio-ink.white { border: 3px solid #bdbdbd; }
+.studio-bottom { display: flex; gap: 8px; align-items: center; overflow-x: auto; touch-action: pan-x; -webkit-overflow-scrolling: touch; padding: 4px 6px 8px; flex: none; }
+.studio-ink { width: 64px; height: 64px; border-radius: 50%; box-shadow: var(--shadow); flex: none; border: 12px solid #fff; box-sizing: content-box; }
+.studio-ink.white { box-shadow: inset 0 0 0 3px #bdbdbd, var(--shadow); }
 .studio-ink.rainbow { background: conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red); }
 .studio-ink.on { outline: 5px solid #3e2723; outline-offset: 3px; }
-.studio-size { width: 58px; height: 58px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; flex: none; }
+.studio-size { width: 88px; height: 88px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; flex: none; }
 .studio-size span { display: block; border-radius: 50%; background: var(--ink-c, #3e2723); }
 .studio-size.on { outline: 5px solid var(--accent); }
-.studio-drawer { position: absolute; left: 0; right: 0; bottom: 74px; max-height: 76%; background: #fffdf5; border-radius: 24px;
+.studio-drawer { position: absolute; left: 0; right: 0; bottom: 104px; max-height: 76%; background: #fffdf5; border-radius: 24px;
   box-shadow: 0 8px 30px rgba(0,0,0,.25); padding: 12px; display: flex; flex-direction: column; gap: 10px; z-index: 50; }
 .studio-drawer[hidden] { display: none; }
 .studio-tabs { display: flex; gap: 8px; overflow-x: auto; touch-action: pan-x; padding: 4px 2px 8px; flex: none; -webkit-overflow-scrolling: touch; }
@@ -108,15 +109,18 @@ export function makeToolbar(state, cb) {
     btn('studio-btn', '📸', () => { drawer.close(); cb.onSave(); }),
     tool('gallery', '🖼️', { drawer: 'gallery', select: false }));
 
-  const sizeBtns = SIZES.map((s, i) => {
-    const dot = h('span', { style: { width: `${10 + i * 12}px`, height: `${10 + i * 12}px` } });
-    return btn(`studio-size${s === state.size ? ' on' : ''}`, dot, () => {
-      state.size = s;
-      sizeBtns.forEach((b) => b.classList.toggle('on', b === sizeBtns[i]));
-      cb.onSize(i);
-    });
+  // one big size button: each tap takes the next size (its dot shows which)
+  const dot = h('span');
+  const showSize = () => { const i = SIZES.indexOf(state.size); Object.assign(dot.style, { width: `${12 + i * 14}px`, height: `${12 + i * 14}px` }); };
+  showSize();
+  const sizeBtn = btn('studio-size on', dot, () => {
+    const i = (SIZES.indexOf(state.size) + 1) % SIZES.length;
+    state.size = SIZES[i];
+    showSize();
+    cb.onSize(i);
   });
-  const inkBtns = [...INKS, RAINBOW].map((c) => {
+  const sizeBtns = [sizeBtn];
+  const inkBtns = [RAINBOW, ...INKS].map((c) => {
     const b = btn(`studio-ink ${c.id}${c === state.ink ? ' on' : ''}`, null, () => {
       state.ink = c;
       inkBtns.forEach((x) => x.classList.toggle('on', x === b));
@@ -128,7 +132,7 @@ export function makeToolbar(state, cb) {
     if (c.id !== 'rainbow') b.style.background = c.hex;
     return b;
   });
-  const bottom = h('div', { class: 'studio-bottom' }, ...inkBtns, h('span', { style: { width: '8px' } }), ...sizeBtns);
+  const bottom = h('div', { class: 'studio-bottom' }, sizeBtn, ...inkBtns);
 
   return { tools, pageBtns, bottom, drawer: drawer.el, trash, closeDrawer: drawer.close };
 }

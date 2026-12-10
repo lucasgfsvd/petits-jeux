@@ -20,8 +20,9 @@ updated = 2026-12-10
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
-  "Build docs/plans/play-first.md phase 2 (no dead touch: shell ripple js/core/touch-feedback.js, tap-to-carry in js/core/grab.js, 88 px targets, the xylophone and animal-sounds 0/12) and phase 3 (a picture home, at most 24 cards per world); node tests/cold.mjs must stay green",
-  "Try phase 1 with the children: does the hand on the first round make them start alone? Is the picture bubble noticed with the sound off (parent page: voice off)? Then hold 🐥/🦁 for 2 s and read the quick exits",
+  "Build docs/plans/play-first.md phase 3: a picture home (rows of big cards, a Continue row, at most 24 cards per world, the two Play rows led by each world's favourites); node tests/cold.mjs must stay green",
+  "Try phases 1-2 with the children: does the hand make them start alone, do they discover tap-then-tap on shadows/puzzle/sorting, do empty touches still feel answered? Then hold 🐥/🦁 for 2 s and read the quick exits",
+  "Still under 88 px (5-year-old world only): the month grids of b-calendar and b-mycalendar (64 px tall cells); decide whether to drop a week row or accept them",
   "Then phases 4 to 6 of the same plan: one find-it game and surprise bags instead of quiz tiles, deeper kart/fox/town/kitchen/stories, sticker album and the trip, music and scenes",
   "Open the app once on wifi on the iPad mini so it downloads the update, then check the audio bug is gone: play the drums song / ballet / a sports game, leave with the house button, open another game — nothing from the first may keep playing or talking",
   "Watch frame rate of the kart, jump game and car town on the real iPad mini; simplify drawing if they stutter",

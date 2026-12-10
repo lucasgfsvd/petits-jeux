@@ -6,7 +6,7 @@ import { hitTarget } from '../../core/drag.js';
 import { useStyle } from '../../core/style.js';
 
 useStyle('chores-kit', `
-.ch-it { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; line-height: 1;
+.ch-it { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; line-height: 1; min-width: 88px; min-height: 88px;
   font-size: var(--s, 10vmin); user-select: none; -webkit-user-select: none; }
 .ch-it.gone { opacity: 0; pointer-events: none; transition: opacity .35s; }
 .ch-it.ghost { border: 5px dashed rgba(0,0,0,.25); border-radius: 22px; }
@@ -22,7 +22,8 @@ export function put(room, content, x, y, { size, cls = '' } = {}) {
 
 /**
  * The child carries el onto one of `targets`; drop(target, point) returns
- * true to keep it there (otherwise it slides home). A tap says `say`.
+ * true to keep it there (otherwise it slides home). A tap says `say` and
+ * lifts it: the next tap is where it goes (core/lift.js).
  * With no targets el is a tool: onMove follows the finger, onEnd on release.
  */
 export function carry(ctx, el, room, { targets = [], drop, say, onPick, onMove, onEnd, pad = 34 } = {}) {
@@ -41,6 +42,8 @@ export function carry(ctx, el, room, { targets = [], drop, say, onPick, onMove, 
       const t = hitTarget(pt, typeof targets === 'function' ? targets() : targets, pad);
       return t && drop ? !!(await drop(t, pt)) : false;
     },
+    lift: true, // a tap lifts it (and says its word); the next tap is where it goes
+    places: targets,
   });
   return el;
 }

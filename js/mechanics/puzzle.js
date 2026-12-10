@@ -78,6 +78,7 @@ export async function round(ctx) {
   await new Promise((resolve) => {
     pieces.forEach((p, i) => {
       draggable(p, {
+        places: slots,
         onDrop: async (pt, el) => {
           if (!hits(pt, slots[i], Math.min(pw, ph) * 0.35)) {
             if (hits(pt, board, 0)) ctx.wrong(null);

@@ -9,8 +9,13 @@ export const audioContext = () => ac;
 // included, so nothing leaks into the next game.
 let bus = null;
 
+let started = 0;
+/** How many sounds were started so far (core/touch-feedback.js: did a touch get an answer?). */
+export const soundCount = () => started;
+
 /** Where a sound connects instead of ac.destination. */
 export function soundOut() {
+  started += 1;
   if (!ac) return null;
   if (!bus) { bus = ac.createGain(); bus.connect(ac.destination); }
   return bus;
@@ -31,7 +36,8 @@ export function unlockAudio() {
 }
 
 function tone(freq, { dur = 0.15, type = 'sine', at = 0, vol = 0.18, slide = 0 } = {}) {
-  if (!ac) return;
+  const out = soundOut();
+  if (!out) return;
   const t = ac.currentTime + at;
   const osc = ac.createOscillator();
   const g = ac.createGain();
@@ -41,7 +47,7 @@ function tone(freq, { dur = 0.15, type = 'sine', at = 0, vol = 0.18, slide = 0 }
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  osc.connect(g).connect(soundOut());
+  osc.connect(g).connect(out);
   osc.start(t);
   osc.stop(t + dur + 0.02);
 }
@@ -63,6 +69,8 @@ export const sfx = {
       tone(f, { dur: i === 5 ? 0.5 : 0.14, type: 'triangle', at: i * 0.12, vol: 0.16 }));
   },
   note: (freq, dur = 0.5) => tone(freq, { dur, type: 'triangle', vol: 0.2 }),
+  /** The answer to a touch nothing else answered: a soft, low drop. */
+  soft: () => tone(520, { dur: 0.09, type: 'sine', vol: 0.07, slide: -140 }),
 };
 
 /** Do-re-mi… frequencies for the xylophone. */

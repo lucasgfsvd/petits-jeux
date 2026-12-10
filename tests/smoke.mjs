@@ -73,4 +73,5 @@ if (!filter && logged < 10) errors.push(`parent page lists ${logged} played game
 else console.log(`parent page lists ${logged} played game rows`);
 await browser.close();
 console.log(`${opened} game openings, ${errors.length} errors`);
+for (const e of errors) console.log(`  · ${String(e).slice(0, 300)}`);
 process.exit(errors.length ? 1 : 0);

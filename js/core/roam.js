@@ -5,7 +5,7 @@ import { h, flash } from './ui.js';
 import { useStyle } from './style.js';
 
 useStyle('roam', `
-.roam { position: absolute; transform: translate(-50%, -50%); touch-action: none; padding: 6px; }
+.roam { position: absolute; transform: translate(-50%, -50%); touch-action: none; padding: 6px; min-width: 88px; min-height: 88px; display: grid; place-items: center; }
 .roam span { display: block; font-size: clamp(50px, 9.5vmin, 88px); line-height: 1; transition: transform .15s; }
 .roam.flip span { transform: scaleX(-1); }
 .roam.moving span { animation: roam-rumble .18s infinite; }

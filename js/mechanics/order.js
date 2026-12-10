@@ -17,7 +17,7 @@ useStyle('order', `
 }
 .ord-bubble.done, .ord-size.done { opacity: .35; transform: scale(.85); }
 .ord-row { flex: 1; align-self: stretch; display: flex; justify-content: center; align-items: center; gap: 14px; }
-.ord-size { line-height: 1; transition: transform .2s, opacity .3s; padding: 6px; }
+.ord-size { line-height: 1; transition: transform .2s, opacity .3s; padding: 6px; min-width: 88px; min-height: 88px; display: grid; place-items: center; }
 `);
 
 const HUES = ['#ef5350', '#42a5f5', '#ffa726', '#66bb6a', '#ab47bc', '#ec407a', '#26a69a', '#8d6e63', '#5c6bc0', '#d4e157'];

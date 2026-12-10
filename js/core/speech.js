@@ -25,11 +25,16 @@ function voiceFor(tag) {
 /** The parent turned the voice off (parent page): games must still show what is asked. */
 export const voiceOff = () => get('voice') === false || !synth;
 
+let said = 0;
+/** How many sentences were asked for so far (core/touch-feedback.js). */
+export const speechCount = () => said;
+
 let token = 0;
 let closed = 0; // bumped only when a game is closed (stopSpeech)
 
 /** Speak text in the current language; resolves when done (or on a timeout). */
 export function speak(text, { rate } = {}) {
+  if (text) said += 1;
   return new Promise((resolve) => {
     if (!text || voiceOff()) { setTimeout(resolve, text ? 600 : 0); return; }
     const my = ++token;

@@ -32,7 +32,7 @@ useStyle('kitchen', `
 .k-bell { font-size: 70px; width: 120px; height: 120px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); justify-self: center; }
 .k-bell.ready { animation: hint 1.2s ease-in-out infinite; }
 .k-bowls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.k-bowl { width: 86px; height: 78px; border-radius: 14px 14px 40px 40px; background: linear-gradient(#e3f2fd, #90caf9); box-shadow: var(--shadow);
+.k-bowl { width: 96px; height: 90px; border-radius: 14px 14px 40px 40px; background: linear-gradient(#e3f2fd, #90caf9); box-shadow: var(--shadow);
   display: grid; place-items: center; }
 .k-ico { font-size: 46px; line-height: 1; }
 .k-swatch { display: block; width: 46px; height: 34px; border-radius: 50%; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); }
@@ -67,12 +67,11 @@ export async function round(ctx) {
 
   const bowls = dish.ingredients.map((ing) => {
     const bowl = h('div', { class: 'k-bowl', 'data-tap': '' }, iconOf(ing));
-    let down = null;
-    bowl.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
     draggable(bowl, {
+      // a tap puts one on the plate; a carry puts it where it is dropped
+      onTap: () => { const r = bowl.getBoundingClientRect(); put(ing, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, true); },
       onDrop: (pt) => {
-        const tapped = down && Math.hypot(pt.x - down.x, pt.y - down.y) < 12;
-        if (tapped || hits(pt, plate.el, 30)) put(ing, pt, tapped);
+        if (hits(pt, plate.el, 30)) put(ing, pt, false);
         return false; // the bowl always goes back: it never runs out
       },
     });

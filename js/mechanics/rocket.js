@@ -16,7 +16,7 @@ useStyle('rocket', `
 .rk-tower { position: absolute; left: calc(50% + 80px); bottom: 15%; width: 22px; height: 46%; background: repeating-linear-gradient(45deg, #ef6c00 0 10px, #ffb74d 10px 20px); border-radius: 4px; }
 .rk-rocket { position: absolute; left: 50%; bottom: 15%; transform: translateX(-50%); display: flex; flex-direction: column; width: clamp(84px, 12vmin, 120px); z-index: 2; }
 .rk-slot { opacity: .18; filter: grayscale(1); } .rk-slot svg, .rk-part svg { width: 100%; height: auto; display: block; }
-.rk-part.loose { position: absolute; translate: -50% -50%; width: clamp(84px, 12vmin, 120px); z-index: 3; }
+.rk-part.loose { position: absolute; translate: -50% -50%; width: clamp(110px, 15vmin, 140px); min-height: 92px; display: grid; place-items: center; z-index: 3; }
 .rk-part.loose:not(.busy) { animation: rk-glow 1.6s ease-in-out infinite; }
 @keyframes rk-glow { 50% { scale: 1.12; filter: drop-shadow(0 0 12px #fff59d); } }
 .rk-astro { position: absolute; left: 18%; bottom: 16%; font-size: clamp(60px, 10vmin, 96px); line-height: 1; transition: left 1.1s, bottom 1.1s, opacity 1.1s; }

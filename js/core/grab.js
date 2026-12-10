@@ -18,7 +18,14 @@
 //   onDrop(point, el)     let go after carrying; return true to accept
 //                         (float mode: false/undefined slides it home)
 //   enabled()             optional: return false to ignore touches
+//   lift                  TAP TO CARRY (core/lift.js): a tap lifts it, the
+//                         next tap on a place drops it there (onPick, onMove,
+//                         onDrop as for a carry). Default: on when there is an
+//                         onDrop and no onTap.
+//   places                the elements (or a function → them) that pulse
+//                         while it is lifted: where it can go
 import { useStyle } from './style.js';
+import { lift as liftUp, putDown, isLifted } from './lift.js';
 
 useStyle('grab', `
 .grab-carried { z-index: 40 !important; filter: drop-shadow(0 10px 8px rgba(0,0,0,.25)); }
@@ -30,19 +37,20 @@ const THRESHOLD = 12;
 const TAP_MS = 650;
 let z = 20;
 
-export function makeDraggable(el, { area, mode = 'position', scroller, onTap, onPick, onMove, onDrop, enabled } = {}) {
+export function makeDraggable(el, { area, mode = 'position', scroller, onTap, onPick, onMove, onDrop, enabled, lift = !!onDrop && !onTap, places } = {}) {
   let d = null;
   el.style.touchAction = 'none';
+  el.dataset.grab = '';
 
-  const place = (ev) => {
+  const place = (ev, g = d) => {
     if (mode === 'none') return;
     if (mode === 'float') {
-      el.style.translate = `${ev.clientX - d.sx}px ${ev.clientY - d.sy}px`;
+      el.style.translate = `${ev.clientX - g.sx}px ${ev.clientY - g.sy}px`;
       return;
     }
     const r = (area || el.offsetParent || el.parentElement).getBoundingClientRect();
-    const px = Math.min(Math.max(ev.clientX - r.left - d.ox, 16), r.width - 16);
-    const py = Math.min(Math.max(ev.clientY - r.top - d.oy, 16), r.height - 16);
+    const px = Math.min(Math.max(ev.clientX - r.left - g.ox, 16), r.width - 16);
+    const py = Math.min(Math.max(ev.clientY - r.top - g.oy, 16), r.height - 16);
     el.style.left = `${(px / r.width) * 100}%`;
     el.style.top = `${(py / r.height) * 100}%`;
   };
@@ -68,6 +76,7 @@ export function makeDraggable(el, { area, mode = 'position', scroller, onTap, on
         if (inside) { d.scrolled = true; scroller.scrollTop = d.st - (ev.clientY - d.sy); return; }
       }
       d.picked = true;
+      if (isLifted(el)) putDown(); // lifted by a tap, then carried after all
       if (mode !== 'none') { el.classList.add('grab-carried'); el.style.zIndex = ++z; }
       onPick?.(el);
     }
@@ -82,14 +91,30 @@ export function makeDraggable(el, { area, mode = 'position', scroller, onTap, on
     el.classList.remove('grab-carried');
     const point = { x: ev.clientX, y: ev.clientY };
     if (!was.picked) {
-      if (!was.scrolled && (Date.now() - was.t < TAP_MS || ev.type === 'pointerup')) onTap?.(el, point);
+      if (was.scrolled || !(Date.now() - was.t < TAP_MS || ev.type === 'pointerup')) return;
+      if (isLifted(el)) { putDown(); return; } // tapped again: put it back down
+      onTap?.(el, point);
+      if (lift) liftUp(el, { places, drop: dropAt });
       return;
     }
-    const ok = await onDrop?.(point, el);
-    if (mode === 'float' && !ok) {
-      el.animate([{ translate: el.style.translate || '0 0' }, { translate: '0 0' }], { duration: 250, easing: 'ease-out' });
-      el.style.translate = '';
-    }
+    settle(await onDrop?.(point, el));
+  };
+
+  // float mode: a refused drop slides it home
+  const settle = (ok) => {
+    if (mode !== 'float' || ok) return;
+    el.animate([{ translate: el.style.translate || '0 0' }, { translate: '0 0' }], { duration: 250, easing: 'ease-out' });
+    el.style.translate = '';
+  };
+
+  // the second tap of a tap-to-carry: it lands there as if carried
+  const dropAt = async (point) => {
+    if (enabled && !enabled()) return;
+    const b = el.getBoundingClientRect();
+    place({ clientX: point.x, clientY: point.y }, { sx: b.left + b.width / 2, sy: b.top + b.height / 2, ox: 0, oy: 0 });
+    onPick?.(el);
+    onMove?.(el, point);
+    settle(await onDrop?.(point, el));
   };
   el.addEventListener('pointerup', end);
   el.addEventListener('pointercancel', (ev) => { if (d && ev.pointerId === d.id) { d.picked = true; end(ev); } });

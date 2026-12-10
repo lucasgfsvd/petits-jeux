@@ -26,12 +26,12 @@ useStyle('cars-town', `
 .t-runway::after { content: ''; position: absolute; left: 6%; right: 6%; top: 50%; border-top: 4px dashed #fff; }
 .t-track { left: 0; right: 0; height: 3.5%; background: repeating-linear-gradient(90deg, #6d4c41 0 6px, transparent 6px 18px), linear-gradient(#9e9e9e 0 15%, transparent 15% 85%, #9e9e9e 85%); }
 .t-bld, .t-deco, .t-train, .t-plane { transform: translate(-50%, -50%); line-height: 1; }
-.t-bld { font-size: clamp(40px, 8vmin, 72px); padding: 2px; }
+.t-bld { font-size: clamp(40px, 8vmin, 72px); padding: 2px; min-width: 88px; min-height: 88px; display: grid; place-items: center; }
 .t-bld .bd, .roam .bd { position: absolute; right: -6px; bottom: -4px; font-size: .45em; }
 .t-deco { font-size: clamp(28px, 5.5vmin, 52px); pointer-events: none; }
-.t-train { font-size: clamp(34px, 6.5vmin, 60px); white-space: nowrap; animation: t-train 18s linear infinite; z-index: 3; }
+.t-train { font-size: clamp(34px, 6.5vmin, 60px); white-space: nowrap; min-height: 88px; display: grid; place-items: center; animation: t-train 18s linear infinite; z-index: 3; }
 @keyframes t-train { from { left: 115%; } to { left: -20%; } }
-.t-plane { font-size: clamp(44px, 8vmin, 76px); z-index: 4; }
+.t-plane { font-size: clamp(44px, 8vmin, 76px); z-index: 4; min-width: 88px; min-height: 88px; display: grid; place-items: center; }
 .t-plane span { display: block; transform: rotate(45deg); }
 .t-bld.pulse, .town .pulse { animation: t-pulse 1s ease-in-out infinite; }
 @keyframes t-pulse { 50% { filter: drop-shadow(0 0 14px #ffeb3b) drop-shadow(0 0 6px #ff9800); transform: translate(-50%, -50%) scale(1.15); } }

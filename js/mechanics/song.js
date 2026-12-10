@@ -22,7 +22,7 @@ useStyle('song', `
 .song-it.next { animation: hint .9s ease-in-out infinite; background: #fff8c4; }
 .song-it.done { background: #c8e6c9; }
 .song-bar { display: flex; gap: 18px; justify-content: center; }
-.song-btn { font-size: 46px; width: 110px; height: 84px; border-radius: 26px; background: #fff; box-shadow: var(--shadow); }
+.song-btn { font-size: 50px; width: 120px; height: 96px; border-radius: 26px; background: #fff; box-shadow: var(--shadow); }
 .song-btn.on { background: var(--accent); }
 `);
 

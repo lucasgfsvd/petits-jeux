@@ -1,7 +1,8 @@
 // Shared by the drag-it-into-place games (shadow, puzzle, feed, sort,
 // seasonsort): carry the piece the game would make glow (ctx.hintTarget)
 // onto each candidate place in turn until one accepts it — what a child
-// does when unsure — trying the likely match first.
+// does when unsure — trying the likely match first, by tapping the piece
+// then the place (tap to carry, core/lift.js), then by dragging.
 
 const isPlaced = (piece) => piece.evaluate((p) => !p.isConnected || p.classList.contains('done') || window.__pj.ctx.hintTarget !== p);
 
@@ -17,6 +18,13 @@ export async function placeHint(hand, zonesSel, match = null) {
   if (match) {
     const scored = await Promise.all(zones.map((z) => piece.evaluate(match, z)));
     zones = [...zones.filter((_, i) => scored[i]), ...zones.filter((_, i) => !scored[i])];
+  }
+  // like a child who does not drag yet: tap the piece (it lifts), tap the place
+  if (zones.length && (await hand.tap(piece))) {
+    await hand.sleep(150);
+    await hand.tap(zones[0]);
+    await hand.sleep(300);
+    if (await isPlaced(piece)) return;
   }
   for (const zone of zones) {
     if (!(await hand.drag(piece, zone))) return;

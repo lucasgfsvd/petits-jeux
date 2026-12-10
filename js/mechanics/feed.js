@@ -39,6 +39,7 @@ export async function round(ctx) {
   await new Promise((resolve) => {
     items.forEach((f, i) => {
       draggable(cards[i], {
+        places: [mouth],
         onDrop: async (pt, el) => {
           if (!hits(pt, mouth, 40)) return false;
           if (f !== food) {

@@ -13,6 +13,7 @@ import { stopAllSound } from './sfx.js';
 import { logOpen, logRound, logClose } from './playlog.js';
 import { makeCoach } from './coach.js';
 import { makeBubble } from './bubble.js';
+import { watchDeadTouches } from './touch-feedback.js';
 
 const ROUNDS_PER_STAR = 5;
 
@@ -55,6 +56,7 @@ export async function openGame(game, root, onExit, start = {}) {
       h('button', { class: 'hbtn', 'aria-label': 'repeat', onpointerdown: (e) => { e.preventDefault(); ctx.repeat(); } }, '🔊')));
   const screen = h('div', { class: `game ${game.mech}` }, bar, stage);
   root.replaceChildren(screen);
+  watchDeadTouches(screen, stage, () => ctx.alive); // no touch goes unanswered
 
   // Any label marked with speakable() says itself when touched.
   screen.addEventListener('pointerdown', (e) => {
