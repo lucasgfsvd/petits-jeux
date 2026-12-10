@@ -1,6 +1,5 @@
-// Confetti, sparkles and the big "you won a star" moment.
-import { h, sleep, pickOne } from './ui.js';
-import { sfx } from './sfx.js';
+// Confetti and sparkles (the star celebrations live in core/celebrations/).
+import { h, pickOne } from './ui.js';
 
 const BITS = ['⭐', '✨', '🎉', '🌟', '💫', '🎈', '❤️', '🍬'];
 
@@ -39,14 +38,4 @@ export function confetti(count = 36) {
     ], { duration: 1600 + Math.random() * 1200, delay: Math.random() * 500, easing: 'ease-in' })
       .onfinish = () => s.remove();
   }
-}
-
-/** Five rounds done: giant star + fanfare. */
-export async function bigWin(root) {
-  sfx.fanfare();
-  confetti(48);
-  const star = h('div', { class: 'big-star' }, '⭐');
-  root.append(star);
-  await sleep(2200);
-  star.remove();
 }
