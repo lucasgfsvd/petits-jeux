@@ -16,7 +16,8 @@ useStyle('touch-feedback', `
 
 const WAIT_MS = 160;
 const TOUCHABLE = '[data-grab], .draggable, [data-tap], .card, button, [data-say]';
-const SKIP = 'canvas, .bar, [data-no-ripple]';
+// things carried with grab.js answer themselves (a tap lifts, a drag carries)
+const SKIP = 'canvas, .bar, [data-no-ripple], [data-grab]';
 
 function nearest(stage, p) {
   let best = null;
@@ -44,6 +45,7 @@ export function watchDeadTouches(screen, stage, alive) {
   let muts = 0;
   const mo = new MutationObserver((list) => { muts += list.length; });
   mo.observe(stage, { subtree: true, childList: true, attributes: true, characterData: true });
+  // capture phase: the counters are read BEFORE the game's own handler answers
   stage.addEventListener('pointerdown', (e) => {
     if (e.target.closest?.(SKIP)) return;
     const before = { m: muts, s: soundCount(), v: speechCount() };
@@ -60,6 +62,6 @@ export function watchDeadTouches(screen, stage, alive) {
         setTimeout(() => el.classList.remove('tf-hop'), 600);
       }
     }, WAIT_MS);
-  });
+  }, true);
   return () => mo.disconnect();
 }
