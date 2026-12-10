@@ -21,6 +21,10 @@ useStyle('calendar', `
 .cal-cell { height: calc(var(--cell) * .82); border-radius: 14px; background: #fff3e0; font-weight: 800;
   font-size: clamp(22px, 4.4vmin, 36px); position: relative; }
 .cal-page.small .cal-cell { font-size: clamp(16px, 3vmin, 24px); }
+/* a page whose days are tapped fills the stage's height: rows as tall as the screen allows (≈88 px) */
+.cal-page:not(.small) { flex: 1; min-height: 0; width: min(100%, 760px); display: flex; flex-direction: column; }
+.cal-page:not(.small) .cal-grid { flex: 1; min-height: 0; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; grid-template-rows: auto; }
+.cal-page:not(.small) .cal-cell { height: auto; min-height: 60px; }
 .cal-cell.we { background: #ffe0b2; }
 .cal-cell.right { background: #c8e6c9; transform: scale(1.1); }
 .cal-cell.counted { background: #c8e6c9; }

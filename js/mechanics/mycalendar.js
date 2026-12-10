@@ -10,21 +10,24 @@ import { days, months, seasons, dateWord } from '../data/calendar.js';
 import { calPhrase } from '../data/phrases-calendar.js';
 
 useStyle('mycalendar', `
-.mcal { background: #fff; border-radius: 28px; box-shadow: var(--shadow); padding: 12px 16px 16px; width: min(900px, 100%); display: flex; flex-direction: column; gap: 8px; }
-.mcal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.mcal-title { font-size: clamp(30px, 5.4vmin, 48px); font-weight: 800; display: flex; align-items: center; gap: 12px; }
+.mcal { background: #fff; border-radius: 28px; box-shadow: var(--shadow); padding: 10px 12px 12px; width: min(1000px, 100%); display: flex; flex-direction: column; gap: 8px;
+  flex: 1; min-height: 0; } /* fills the stage: day rows as tall as the screen allows */
+.mcal-head { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.mcal-title { font-size: clamp(28px, 5vmin, 42px); font-weight: 800; display: flex; align-items: center; gap: 12px; }
 .mcal-title .e { font-size: 1.3em; }
-.mcal-arrow { font-size: 44px; width: 96px; height: 88px; border-radius: 22px; background: #fff3e0; box-shadow: var(--shadow); }
-.mcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-.mcal-wd { font-size: clamp(20px, 3.6vmin, 30px); font-weight: 800; color: #8d6e63; text-align: center; padding: 4px 0; border-radius: 12px; }
+.mcal-arrow { font-size: 44px; width: 92px; height: 120px; flex: none; border-radius: 22px; background: #fff3e0; box-shadow: var(--shadow); }
+.mcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto; grid-auto-rows: 1fr; gap: 4px; flex: 1; min-height: 0; }
+.mcal-wd { font-size: clamp(20px, 3.6vmin, 30px); font-weight: 800; color: #8d6e63; text-align: center; padding: 0; border-radius: 12px; }
 .mcal-wd.we, .mcal-day.we { color: #c62828; }
-.mcal-day { font-size: clamp(22px, 4.4vmin, 38px); font-weight: 800; height: clamp(46px, 8.6vmin, 76px); border-radius: 14px; background: #fff8e1; position: relative; }
+.mcal-day { font-size: clamp(22px, 4.4vmin, 38px); font-weight: 800; min-height: 60px; border-radius: 14px; background: #fff8e1; position: relative; }
 .mcal-day.today { background: #fff176; outline: 4px solid var(--accent); }
 .mcal-day.today::after { content: '⭐'; position: absolute; top: -10px; right: -6px; font-size: 22px; }
 .mcal-day.week { background: #b3e5fc; }
 .mcal-day.picked { background: #81c784; color: #fff; }
-.mcal-foot { display: flex; justify-content: center; gap: 14px; }
-.mcal-btn { font-size: 40px; height: 72px; min-width: 96px; border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+.mcal-body { flex: 1; min-height: 0; display: flex; align-items: center; gap: 10px; }
+.mcal-body .mcal-grid { flex: 1; align-self: stretch; }
+.mcal-side { display: flex; flex-direction: column; gap: 12px; }
+.mcal-btn { font-size: 40px; height: 88px; min-width: 96px; border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
 `);
 
 const idxOf = (date) => (date.getDay() + 6) % 7; // Monday = 0
@@ -52,8 +55,11 @@ export function round(ctx) {
     const month = months[m];
     const title = speakable(h('div', { class: 'mcal-title' }, h('span', { class: 'e' }, month.e), `${label(month)} ${y}`),
       () => calPhrase('monthIsIn', word(month), word(seasonOf(m))));
-    const head = h('div', { class: 'mcal-head' },
-      btn('mcal-arrow', '◀', () => turn(-1)), title, btn('mcal-arrow', '▶', () => turn(1)));
+    const here = btn('mcal-btn', '📍', () => {
+      if (y !== today.getFullYear() || m !== today.getMonth()) { y = today.getFullYear(); m = today.getMonth(); draw(); }
+      ctx.say(calPhrase('todayIs', fullDate(today)));
+    });
+    const head = h('div', { class: 'mcal-head' }, title);
     const grid = h('div', { class: 'mcal-grid' }, ...days.map((d, i) =>
       speakable(h('div', { class: `mcal-wd${i >= 5 ? ' we' : ''}` }, d.short[lang()]), label(d))));
     const first = new Date(y, m, 1);
@@ -79,11 +85,9 @@ export function round(ctx) {
       cells.push(cell);
       grid.append(cell);
     }
-    const foot = h('div', { class: 'mcal-foot' }, btn('mcal-btn', '📍', () => {
-      if (y !== today.getFullYear() || m !== today.getMonth()) { y = today.getFullYear(); m = today.getMonth(); draw(); }
-      ctx.say(calPhrase('todayIs', fullDate(today)));
-    }));
-    box.replaceChildren(head, grid, foot);
+    // the arrows sit beside the month, so its rows get the screen's height
+    const body = h('div', { class: 'mcal-body' }, btn('mcal-arrow', '◀', () => turn(-1)), grid, h('div', { class: 'mcal-side' }, btn('mcal-arrow', '▶', () => turn(1)), here));
+    box.replaceChildren(head, body);
   }
 
   function turn(d) {
