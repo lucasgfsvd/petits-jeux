@@ -63,7 +63,22 @@ export function round(ctx) {
 
   const spoken = o.kind === 'number' ? word(item) : phrase('letter', ch);
   const how = o.kind === 'number' ? toyPhrase('traceNumber') : phrase('trace');
-  ctx.ask(() => `${spoken}. ${how}`);
+  ctx.ask(() => `${spoken}. ${how}`, { picture: ch });
+  // the showing hand runs down the glyph: in each band, the inked point nearest the last one
+  ctx.how = () => {
+    const r = box.getBoundingClientRect();
+    const pts = [];
+    let lx = px / 2;
+    for (let k = 1; k <= 6; k++) {
+      const y = Math.round((px * k) / 7);
+      let best = null;
+      for (let x = 0; x < px; x += STEP) if (inGlyph(x, y) && (best === null || Math.abs(x - lx) < Math.abs(best - lx))) best = x;
+      if (best === null) continue;
+      lx = best;
+      pts.push({ x: r.left + (best / px) * r.width, y: r.top + (y / px) * r.height });
+    }
+    return pts.length > 1 ? { move: 'swipe', points: pts } : null;
+  };
 
   return new Promise((resolve) => {
     let done = false;

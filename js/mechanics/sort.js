@@ -68,6 +68,10 @@ export async function round(ctx) {
   };
   nextHint();
   ctx.ask(() => phrase('sortIt'));
+  ctx.how = () => {
+    const t = chosen[pieces.indexOf(ctx.hintTarget)];
+    return t && { move: 'drag', from: ctx.hintTarget, to: baskets.find((b) => b.dataset.key === String(t.key)) };
+  };
 
   await new Promise((resolve) => {
     chosen.forEach((t, i) => {

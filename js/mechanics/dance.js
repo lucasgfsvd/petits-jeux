@@ -1,4 +1,5 @@
-// La danse: pick a dancer, music plays, and the voice gives directions —
+// La danse: the next dancer starts at once (🎭 changes it), music plays,
+// and the voice gives directions —
 // jump, duck, spin, clap, both hands up… The child presses the big PICTURE
 // of the move under the stage (dance/bar.js) and the dancer does it; the
 // 5-year-old also gets left/right directions done by tapping the dancer's own
@@ -20,6 +21,8 @@ import { nextMove, completes, hintOf, MOVES, BUTTONS } from './dance/moves.js';
 import { perform, toggleLimb } from './dance/actions.js';
 import { makeBar } from './dance/bar.js';
 import { makeStage, pickDancer, SONGS } from './dance/stage.js';
+import { dancers } from './dance/dancers.js';
+import { nextOf } from '../core/modes.js';
 
 const PER_ROUND = 5;
 const HINT_MS = { small: 1200, big: 3000 };
@@ -27,14 +30,12 @@ const PART_WORD = { handR: 'partHandR', handL: 'partHandL', kneeR: 'partKneeR', 
 
 export async function round(ctx) {
   const world = ctx.game.id.startsWith('b-') ? 'big' : 'small';
-  if (!ctx.dancer) {
-    ctx.ask(() => dancePhrase('pickDancer'));
-    ctx.dancer = await pickDancer(ctx);
-  }
+  // no menu: the next dancer at once (🎭 changes it)
+  ctx.dancer ??= nextOf(ctx, dancers, 'dancer');
   if (!ctx.music) {
     const song = SONGS[Math.floor(Math.random() * SONGS.length)];
     ctx.music = { stop: startMusic(ctx, song), start: performance.now(), beatMs: stepSeconds(song) * 2000 };
-    ctx.ask(() => dancePhrase(world === 'big' ? 'letsDanceBig' : 'letsDance'));
+    ctx.ask(() => dancePhrase(world === 'big' ? 'letsDanceBig' : 'letsDance'), { picture: '💃' });
     await sleep(world === 'big' ? 4200 : 3000);
   }
 

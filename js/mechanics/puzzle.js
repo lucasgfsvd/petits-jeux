@@ -72,6 +72,7 @@ export async function round(ctx) {
   ctx.stage.append(h('div', { class: 'pz-wrap' }, board, tray));
   ctx.hintTarget = pieces[0];
   ctx.ask(() => phrase('puzzle'));
+  ctx.how = () => ctx.hintTarget && { move: 'drag', from: ctx.hintTarget, to: slots[pieces.indexOf(ctx.hintTarget)] };
 
   let left = pieces.length;
   await new Promise((resolve) => {

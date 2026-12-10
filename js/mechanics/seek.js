@@ -19,8 +19,6 @@ useStyle('seek', `
 .sk-star { position: fixed; z-index: 60; font-size: 44px; pointer-events: none; transform: translate(-50%, -50%); }
 `);
 
-const HINT_MS = 8000;
-
 function flyStar(fromEl, toEl) {
   const a = fromEl.getBoundingClientRect();
   const b = toEl.getBoundingClientRect();
@@ -53,7 +51,6 @@ export async function round(ctx) {
       current = null;
       obj.found = true;
       obj.el.classList.add('done');
-      clearTimeout(done.timer);
       sfx.good();
       sparkle(obj.el);
       flash(obj.hop, 'found', 1000);
@@ -78,10 +75,8 @@ export async function round(ctx) {
     ctx.hintTarget = target?.hop || null;
     ctx.misses = 0;
     await new Promise((resolve) => {
-      current = { s, resolve, timer: null };
-      const hint = () => { if (current?.s === s) { ctx.showHint(); current.timer = setTimeout(hint, HINT_MS); } };
-      current.timer = setTimeout(hint, HINT_MS);
-      ctx.ask(s.ask);
+      current = { s, resolve }; // the hint (glow + hand) comes from core/coach.js
+      ctx.ask(s.ask, { picture: s.picture });
     });
     scene.setCount(i + 1, finds);
     await sleep(500);

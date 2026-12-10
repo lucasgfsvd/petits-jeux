@@ -1,15 +1,16 @@
-// Cooking: pick a dish, drag (or tap) ingredients onto the plate — each says
+// Cooking: the next dish starts at once (corner button: all dishes), drag (or tap) ingredients onto the plate — each says
 // its name — then ring the bell: an animal customer eats it. In the
 // 5-year-old's world the customer shows an order ticket to count (opts.orders).
 import { h, pickOne, sleep, flash } from '../core/ui.js';
 import { useStyle } from '../core/style.js';
 import { sfx } from '../core/sfx.js';
-import { word, label } from '../core/i18n.js';
+import { word } from '../core/i18n.js';
 import { draggable, hits } from '../core/drag.js';
 import { speakable } from '../core/spoken.js';
 import { confetti, sparkle } from '../core/celebrate.js';
 import { dishes, customers } from '../data/kitchen.js';
 import { makePhrase } from '../data/phrases-make.js';
+import { playWay } from '../core/modes.js';
 import { makePlate } from './kitchen/plate.js';
 import { kitchenSfx } from './kitchen/sounds.js';
 import { iconOf } from './kitchen/icon.js';
@@ -17,11 +18,6 @@ import { makeOrder, orderMatches, orderText, ticket } from './kitchen/order.js';
 
 useStyle('kitchen', `
 .game.kitchen .stage { padding-top: 0; gap: 10px; }
-.k-dishes { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-.k-dish { width: clamp(130px, 22vmin, 190px); aspect-ratio: 1; border-radius: 30px; background: #fff; box-shadow: var(--shadow);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.k-dish .big { font-size: clamp(64px, 12vmin, 104px); line-height: 1; }
-.k-dish .nm { font-size: 20px; font-weight: 800; }
 .k-room { flex: 1; align-self: stretch; display: grid; grid-template-columns: minmax(150px, 22%) 1fr 130px; align-items: center; gap: 8px;
   border-radius: 28px; background: linear-gradient(#fff3e0 0 62%, #bcaaa4 62% 64%, #d7ccc8 64%); box-shadow: var(--shadow); padding: 10px; min-height: 0; }
 .k-guest { display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -46,23 +42,9 @@ useStyle('kitchen', `
 }
 `);
 
-function pickDish(ctx) {
-  return new Promise((resolve) => {
-    const btns = dishes.map((d) => {
-      const b = h('button', { class: 'k-dish' }, h('span', { class: 'big' }, d.e), h('span', { class: 'nm' }, label(d)));
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); ctx.say(word(d)); resolve(d); });
-      return b;
-    });
-    ctx.stage.replaceChildren(h('div', { class: 'k-dishes' }, ...btns));
-    ctx.hintTarget = btns[0];
-    ctx.ask(() => makePhrase('pickDish'));
-  });
-}
-
 export async function round(ctx) {
-  const dish = await pickDish(ctx);
-  if (!ctx.alive) return;
-  await sleep(500);
+  // no menu: the next dish at once; the corner button shows them all
+  const dish = playWay(ctx, dishes, { key: 'dish', pic: (d) => d.e, tile: (d) => d.e, say: (d) => word(d) });
   const order = ctx.opts.orders ? makeOrder(dish) : null;
   const plate = makePlate(dish);
   const who = speakable(h('div', { class: 'who' }, pickOne(customers)), () => makePhrase('hungry'));
@@ -99,7 +81,9 @@ export async function round(ctx) {
 
   ctx.stage.replaceChildren(room, h('div', { class: 'k-bowls' }, ...bowls));
   ctx.hintTarget = bowls[0];
-  ctx.ask(() => (order ? `${makePhrase('cook')} ${makePhrase('myOrder')} ${orderText(order)}.` : makePhrase('cook')));
+  // one short instruction; the order (big world) is said after it and shown in the bubble
+  ctx.ask(() => makePhrase('cook'), { picture: () => (order ? ticket(order) : dish.e) })
+    .then(() => order && ctx.alive && !serving && ctx.say(`${makePhrase('myOrder')} ${orderText(order)}.`));
 
   await new Promise((resolve) => {
     bell.addEventListener('pointerdown', async (e) => {

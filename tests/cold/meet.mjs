@@ -41,13 +41,17 @@ export async function meet(page, t, shots) {
   await sleep(2500);
   if (shots) await page.screenshot({ path: `${shots}/${t.id}.png` });
   const r = { ...t, said: await page.evaluate(() => window.__said.slice(0, 3)) };
-  await sleep(4000); // the child waits and watches
-  Object.assign(r, await page.evaluate(() => {
-    const names = document.getAnimations().filter((a) => a.playState === 'running')
-      .map((a) => String(a.effect?.target?.className?.baseVal ?? a.effect?.target?.className ?? ''));
-    return { mech: window.__pj.ctx?.game.mech, anims: names, canvas: document.querySelectorAll('.stage canvas').length };
-  }));
-  r.points = r.anims.some((n) => !n.split(' ').some((c) => DECOR.test(c)));
+  // the child waits and watches (looked at three times: a hand between two showings is not gone)
+  r.points = false;
+  for (const ms of [3000, 500, 500]) {
+    await sleep(ms);
+    Object.assign(r, await page.evaluate(() => {
+      const names = document.getAnimations().filter((a) => a.playState === 'running')
+        .map((a) => String(a.effect?.target?.className?.baseVal ?? a.effect?.target?.className ?? ''));
+      return { mech: window.__pj.ctx?.game.mech, anims: names, canvas: document.querySelectorAll('.stage canvas').length };
+    }));
+    r.points ||= r.anims.some((n) => !n.split(' ').some((c) => DECOR.test(c)));
+  }
   r.first = r.said[1] || r.said[0] || '';
   r.smallOnes = await smallOnes(page, SMALL_PX);
   await watchScreen(page);

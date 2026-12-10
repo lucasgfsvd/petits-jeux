@@ -57,6 +57,10 @@ export async function round(ctx) {
   };
   nextHint();
   ctx.ask(() => calPhrase('whichSeason'));
+  ctx.how = () => {
+    const m = chosen[pieces.indexOf(ctx.hintTarget)];
+    return m && { move: 'drag', from: ctx.hintTarget, to: baskets.find((b) => b.dataset.key === String(m.season)) };
+  };
 
   await new Promise((resolve) => {
     chosen.forEach((m, i) => {

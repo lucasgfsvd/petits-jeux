@@ -37,7 +37,9 @@ export async function round(ctx) {
   const L = buildLevel(theme, { len: ctx.lv(o.len || [40]), gap: ctx.lv(o.gap || [2]), foes: ctx.lv(o.foes || [2]) });
   const wrap = h('div', { class: 'jr-wrap' });
   ctx.stage.replaceChildren(wrap);
-  ctx.ask(() => `${jumpPhrase('theme', theme.id)} ${jumpPhrase(o.auto ? 'howSmall' : 'howBig')}`);
+  ctx.ask(() => jumpPhrase(o.auto ? 'howSmall' : 'howBig'));
+  // the showing hand: tap to jump (small world), hold ▶ to walk (big)
+  ctx.how = () => ({ move: o.auto ? 'tap' : 'hold', from: wrap.querySelector(o.auto ? '.jr-btn.jump' : '.jr-btn.right') });
   const res = await playLevel(ctx, wrap, L, !!o.auto);
   if (!res || !ctx.alive) return;
   sfx.fanfare();

@@ -93,5 +93,11 @@ export function digFossil(ctx) {
     }
 
     ctx.ask(() => funPhrase('dig'));
+    // the showing hand rubs the sand away
+    ctx.how = () => {
+      const r = fossil.getBoundingClientRect();
+      const at = (fx, fy) => ({ x: r.left + r.width * fx, y: r.top + r.height * fy });
+      return { move: 'swipe', points: [at(0.2, 0.3), at(0.8, 0.4), at(0.2, 0.55), at(0.8, 0.7)] };
+    };
   });
 }

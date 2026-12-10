@@ -70,6 +70,8 @@ export async function buildRocket(ctx, scene) {
         onPick: () => ctx.say(word(p)),
         onDrop: (pt) => { if (hits(pt, rocket, 40)) attach(); else sfx.drop(); return true; },
       });
+      // the showing hand carries a loose part onto the rocket
+      ctx.how = () => { const part = scene.querySelector('.rk-part.loose:not(.busy)'); return part && { move: 'drag', from: part, to: rocket }; };
     });
   });
 
@@ -77,6 +79,7 @@ export async function buildRocket(ctx, scene) {
   await sleep(500);
   const astro = h('div', { class: 'rk-astro', 'data-tap': '' }, '🧑‍🚀');
   scene.append(astro);
+  ctx.how = null;
   ctx.hintTarget = astro;
   ctx.ask(() => funPhrase('board'));
   await new Promise((done) => {

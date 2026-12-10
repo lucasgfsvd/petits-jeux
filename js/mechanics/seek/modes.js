@@ -1,6 +1,6 @@
 // What a find-it scene asks for. Each mode returns step(i) for the i-th find:
 // { objects (new set, or null to keep the scene), show (Node or null),
-//   ask() → instruction, hits(obj) → is it right, name(obj) → its word }.
+//   ask() → instruction, picture (what is asked, for the bubble), hits(obj) → is it right, name(obj) → its word }.
 import { h, sample, shuffle, pickOne } from '../../core/ui.js';
 import { word, label } from '../../core/i18n.js';
 import { speakable } from '../../core/spoken.js';
@@ -8,6 +8,8 @@ import { phrase } from '../../data/phrases.js';
 import { seekPhrase } from '../../data/phrases-seek.js';
 import { colors } from '../../data/basics.js';
 import { objectFace } from './scene.js';
+import { visual } from '../../core/render.js';
+import { swatch } from '../../core/bubble.js';
 
 const asObjects = (items, kind) => items.map((item, i) => ({ item, face: objectFace(item, kind, i) }));
 
@@ -31,6 +33,7 @@ function wordMode(ctx, finds) {
   return (i) => ({
     objects: i === 0 ? objects : null,
     ask: () => phrase(o.prompt || 'whereIs', say(targets[i])),
+    picture: () => visual(targets[i], o.kind === 'shape' || o.kind === 'number' || o.kind === 'letter' ? o.kind : 'emoji'),
     hits: (obj) => obj.data.item === targets[i],
     name: (obj) => say(obj.data.item),
   });
@@ -56,6 +59,7 @@ function colorMode(ctx, finds) {
       ctx.last = target;
     },
     ask: () => seekPhrase('findColor', colorWord(target)),
+    picture: () => swatch(target.hex),
     hits: (obj) => obj.data.color === target,
     name: (obj) => seekPhrase('colorOf', colorWord(obj.data.color)),
   });
@@ -72,6 +76,7 @@ function twinMode(ctx) {
       objects: asObjects(items),
       show: speakable(h('div', { class: 'show sk-show' }, h('span', { class: 'emo' }, target.e)), word(target)),
       ask: () => seekPhrase('twinShown'),
+      picture: target.e,
       hits: (obj) => obj.data.item === target,
       name: (obj) => word(obj.data.item),
     };

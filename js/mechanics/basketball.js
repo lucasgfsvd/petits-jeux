@@ -21,6 +21,12 @@ export async function round(ctx) {
   const mode = basketballModes[ctx.played % basketballModes.length];
   if (ctx.played) await ctx.say(word(mode.name)); // the first round: the game's name was just said
   if (!ctx.alive) return;
+  // the showing hand: the ball pushed up to the hoop (or the hippo's mouth)
+  ctx.how = () => {
+    const ball = ctx.stage.querySelector('.bb-ball');
+    const to = ctx.stage.querySelector('.hp-mouth') || ctx.stage.querySelector('.bb-hoop');
+    return ball && to && { move: 'drag', from: ball, to };
+  };
   await PLAY[mode.id](ctx, ctx.team);
   ctx.played += 1;
   if (ctx.alive && ctx.played % 3 === 0) await givePrize(ctx, 'basketball', ctx.team);

@@ -30,7 +30,7 @@ export async function round(ctx) {
   const row = h('div', { class: 'show missing-row' }, ...cells);
   ctx.stage.append(row);
 
-  await ctx.ask(() => phrase('lookCarefully'));
+  await ctx.ask(() => phrase('lookCarefully'), { picture: '👀' });
   await ctx.wait(1500 + n * 500);
   if (!ctx.alive) return;
   const curtain = h('div', { class: 'curtain' }, '🙈');
@@ -41,7 +41,7 @@ export async function round(ctx) {
   curtain.remove();
 
   const others = sample(pool, 2, shown);
-  ctx.ask(() => phrase('whatsMissing'));
+  ctx.ask(() => phrase('whatsMissing'), { picture: '❓' });
   await choose(ctx, {
     items: shuffle([gone, ...others]),
     correct: gone,

@@ -12,12 +12,8 @@ const list = {
 };
 
 const S = {
-  theme: {
-    fr: (id) => ({ meadow: 'La prairie !', beach: 'La plage !', snow: 'La montagne de neige !', forest: 'La forêt !', night: 'Le château de la nuit !' })[id],
-    ja: (id) => ({ meadow: 'のはら だよ！', beach: 'うみ だよ！', snow: 'ゆきやま だよ！', forest: 'もり だよ！', night: 'よる の おしろ だよ！' })[id],
-  },
   howSmall: { fr: 'Touche l’écran pour sauter !', ja: 'がめん を タッチ して ジャンプ！' },
-  howBig: { fr: 'Les flèches pour marcher, le gros bouton pour sauter !', ja: 'やじるし で あるいて、 まるい ボタン で ジャンプ！' },
+  howBig: { fr: 'Touche les flèches pour marcher !', ja: 'やじるし を おして あるこう！' },
   goalHint: { fr: 'Va jusqu’aux ballons !', ja: 'ふうせん の ところ まで いこう！' },
   jumpHint: { fr: 'Saute !', ja: 'ジャンプ！' },
   count: { fr: (k) => n(k), ja: (k) => n(k) },
@@ -37,7 +33,7 @@ const S = {
   },
 };
 
-/** jumpPhrase('theme', 'beach') — lists give a random variant. */
+/** jumpPhrase('howSmall') — lists give a random variant. */
 export function jumpPhrase(key, ...args) {
   const p = S[key][lang()];
   if (typeof p === 'function') return p(...args);

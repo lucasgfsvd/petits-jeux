@@ -39,6 +39,12 @@ export function round(ctx) {
     sea.el.append(bucket);
     ctx.stage.append(sea.el);
 
+    // the showing hand: the hook carried down to something in the water
+    ctx.how = () => {
+      const hook = sea.el.querySelector('.fish-hook');
+      const crit = sea.el.querySelector('.fish-crit');
+      return hook && crit && { move: 'drag', from: hook, to: crit };
+    };
     // Fill the sea: mostly fish, some creatures and one or two surprises.
     const pool = [...shuffle(FISH).slice(0, 4), ...shuffle(catches.filter((c) => !c.fish)).slice(0, 4)];
     pool.forEach((it) => sea.add(it));

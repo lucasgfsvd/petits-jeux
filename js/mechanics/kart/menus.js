@@ -1,5 +1,5 @@
-// The screens around a race: choose a track by its picture, choose a kart by
-// its colour, and the podium with its celebration.
+// The pictures around a race: a track card (its map), a kart card (its
+// colour), and the podium with its celebration.
 import { h, sleep } from '../../core/ui.js';
 import { sfx } from '../../core/sfx.js';
 import { word, label } from '../../core/i18n.js';
@@ -37,29 +37,14 @@ function preview(theme) {
   return c;
 }
 
-export function pickTrack(ctx) {
-  return new Promise((resolve) => {
-    const cards = THEMES.map((th) => {
-      const b = h('button', { class: 'kart-track', style: { background: th.ground } }, preview(th), h('span', { class: 'icon' }, th.icon));
-      tap(b, () => { ctx.say(kartPhrase('trackIs', word(th.name))); resolve(th); });
-      return b;
-    });
-    ctx.stage.replaceChildren(h('div', { class: 'kart-tracks' }, ...cards));
-    ctx.ask(() => kartPhrase('pickTrack'));
-  });
-}
+/** A track's card for the choice (its map, its picture). */
+export const trackTile = (th) => h('span', { class: 'kart-track', style: { background: th.ground } }, preview(th), h('span', { class: 'icon' }, th.icon));
 
-export function pickKart(ctx) {
-  return new Promise((resolve) => {
-    const btns = KARTS.map((k) => {
-      const b = h('button', { class: 'kart-driver', style: { background: k.hex } }, k.e);
-      tap(b, () => { sports.boost(); ctx.say(kartPhrase('kartIs', label(k.color))); resolve(k); });
-      return b;
-    });
-    ctx.stage.replaceChildren(h('div', { class: 'kart-pick' }, ...btns));
-    ctx.ask(() => kartPhrase('pickKart'));
-  });
-}
+/** A kart's card for the choice (its colour, its driver). */
+export const kartTile = (k) => h('span', { class: 'kart-driver', style: { background: k.hex } }, k.e);
+
+export const sayTrack = (th) => kartPhrase('trackIs', word(th.name));
+export const sayKart = (k) => kartPhrase('kartIs', label(k.color));
 
 const STEPS = [{ h: '46%', bg: '#ffb300', n: '1' }, { h: '34%', bg: '#90a4ae', n: '2' }, { h: '24%', bg: '#a1887f', n: '3' }];
 

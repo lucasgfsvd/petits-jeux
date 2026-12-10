@@ -1,13 +1,14 @@
 // The object every mechanic receives. A mechanic exports `round(ctx)`, which
 // draws one round into ctx.stage and resolves when the child solves it.
 // Toys (paint, piano…) simply never resolve.
+// The shell (core/shell.js) adds: ctx.start (choices made before opening,
+// e.g. { mode }), ctx.restart(start), ctx.setCorner(picture, onTap), and the
+// hooks onAsk / onWrong / onStop that drive the coach and the picture bubble.
 import { speak, stopSpeech } from './speech.js';
 import { sfx, stopAllSound } from './sfx.js';
 import { sparkle } from './celebrate.js';
 import { flash, sleep } from './ui.js';
 import { phrase } from '../data/phrases.js';
-
-const IDLE_MS = 14000;
 
 export function makeContext(game, stage) {
   const ctx = {
@@ -17,9 +18,9 @@ export function makeContext(game, stage) {
     level: 0, // 0…2, rises after each star
     alive: true,
     misses: 0,
-    hintTarget: null,
+    hintTarget: null, // the element that answers now (glows as a hint; the hand taps it)
+    how: null, // optional () => { move, from, to, points }: the gesture that answers now (core/guide.js)
     last: null, // previous target, so it is not repeated
-    lastTouch: Date.now(),
     _prompt: null,
     intro: null, // the game's name being said; the first ask() waits for it
 
@@ -31,9 +32,15 @@ export function makeContext(game, stage) {
 
     say: (text) => (ctx.alive ? speak(text) : Promise.resolve()),
 
-    /** Set this round's instruction and say it. fn returns the text. */
-    ask(fn) {
+    /**
+     * Set this round's instruction and say it. fn returns the text.
+     * picture: what is asked, shown in the bubble next to 🔊 (a Node, an
+     * emoji/text, or a function returning one) — the game stays playable
+     * with the sound off.
+     */
+    ask(fn, { picture } = {}) {
       ctx._prompt = fn;
+      ctx.onAsk?.(picture);
       const intro = ctx.intro;
       ctx.intro = null;
       return intro ? intro.then(() => ctx.say(fn())) : ctx.say(fn());
@@ -53,7 +60,7 @@ export function makeContext(game, stage) {
       sfx.bad();
       if (el) flash(el, 'wiggle');
       ctx.misses += 1;
-      if (ctx.misses >= 2) ctx.showHint();
+      ctx.onWrong?.(); // the shell's coach shows the answer (core/coach.js)
     },
 
     showHint() {
@@ -64,22 +71,11 @@ export function makeContext(game, stage) {
 
     stop() {
       ctx.alive = false;
+      ctx.onStop?.();
       stopSpeech();
       stopAllSound();
     },
   };
-
-  // If the child does nothing for a while, say the instruction again and show the answer.
-  stage.addEventListener('pointerdown', () => { ctx.lastTouch = Date.now(); }, true);
-  const idle = setInterval(() => {
-    if (!ctx.alive) { clearInterval(idle); return; }
-    if (game.toy || !ctx._prompt) return;
-    if (Date.now() - ctx.lastTouch > IDLE_MS) {
-      ctx.lastTouch = Date.now();
-      ctx.repeat();
-      ctx.showHint();
-    }
-  }, 1000);
 
   return ctx;
 }

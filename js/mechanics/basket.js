@@ -7,6 +7,7 @@ import { lang, word } from '../core/i18n.js';
 import { useStyle } from '../core/style.js';
 import { speakable } from '../core/spoken.js';
 import { hits } from '../core/drag.js';
+import { dotsOf } from '../core/bubble.js';
 import { numbers } from '../data/basics.js';
 import { countables } from '../data/countables.js';
 import { seekPhrase, jaCount } from '../data/phrases-seek.js';
@@ -96,6 +97,8 @@ export async function round(ctx) {
   })), { y0: 8, y1: 60 });
   for (const obj of objs) obj.home = { left: obj.el.style.left, top: obj.el.style.top }; // where it goes back to
 
-  ctx.ask(() => instruction(thing, n));
+  ctx.ask(() => instruction(thing, n), { picture: () => dotsOf(n, thing.e) });
+  // the showing hand puts one in (a tap does it, as does a drop on the basket)
+  ctx.how = () => { const o = objs.find((x) => x.el.style.visibility !== 'hidden'); return o && { move: 'drag', from: o.el, to: basket }; };
   await done;
 }

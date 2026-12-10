@@ -59,7 +59,7 @@ export async function round(ctx) {
     sign.classList.remove('turn');
     sign.textContent = floor ? '👀' : '👂';
     ctx.hintTarget = null;
-    const intro = first ? ctx.ask(() => simonPhrase(floor ? 'watch' : 'listen')) : ctx.say(simonPhrase(floor ? 'watch' : 'listen'));
+    const intro = first ? ctx.ask(() => simonPhrase(floor ? 'watch' : 'listen'), { picture: floor ? '👀' : '👂' }) : ctx.say(simonPhrase(floor ? 'watch' : 'listen'));
     await intro;
     await sleep(300);
     for (const i of seq) {

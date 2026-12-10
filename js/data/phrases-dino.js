@@ -9,7 +9,6 @@ const bare = (s) => s.replace(/^(le |la |l’)/, '');
 const JA_HIKI = ['', 'いっぴき', 'にひき', 'さんびき', 'よんひき', 'ごひき'];
 
 const D = {
-  pickGame: { fr: 'Qu’est-ce qu’on fait avec les dinosaures ? Touche une image !', ja: 'きょうりゅう と なに して あそぶ？ え を タッチ して ね！' },
   // eggs
   eggsAsk: { fr: 'Tape sur les œufs pour les faire éclore !', ja: 'たまご を トントン して、 あかちゃん を だして あげよう！' },
   hatched: { fr: (c, w) => `L’œuf ${c} : un bébé ${bare(w)} !`, ja: (c, w) => `${c} の たまご から、 あかちゃん ${w}！` },
@@ -22,7 +21,7 @@ const D = {
   fish: { fr: (w) => `Oui ! ${w} attrape des poissons !`, ja: (w) => `そう！ ${w}、 さかな を つかまえて たべる よ！` },
   yuck: { fr: ['Beurk ! Pas ça !', 'Non merci ! Bleuh !'], ja: ['うえー！ それ じゃない！', 'いらない！ べー！'] },
   // stomping race
-  stompAsk: { fr: 'Tape vite sur les pieds pour faire courir ton dinosaure !', ja: 'あし を はやく タッチ して、 きょうりゅう を はしらせよう！' },
+  stompAsk: { fr: 'Tape sur les pieds pour courir !', ja: 'あし を たたいて はしろう！' },
   stompWin: { fr: (w) => `Arrivé ! Bravo ${w} !`, ja: (w) => `ゴール！ ${w}、 やったね！` },
   trip: { fr: 'Oh ! L’autre dinosaure a trébuché ! Badaboum !', ja: 'あっ！ もう いっぴき、 ころんだ！ どてーん！' },
   // surprises

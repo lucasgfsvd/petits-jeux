@@ -2,7 +2,7 @@
 // then give the crown 👑 to the tray with more (tap a crown, or drag a crown
 // onto a tray).
 // opts: max [per level], digits (also show each tray's number, for the 5-year-old)
-import { h, randInt, pickOne, sleep, flash } from '../core/ui.js';
+import { h, randInt, pickOne, sleep } from '../core/ui.js';
 import { sfx } from '../core/sfx.js';
 import { lang, word } from '../core/i18n.js';
 import { useStyle } from '../core/style.js';
@@ -80,9 +80,7 @@ export async function round(ctx) {
         resolve();
         return true;
       }
-      flash(crown, 'wiggle');
-      ctx.misses += 1;
-      if (ctx.misses >= 2) ctx.showHint();
+      ctx.wrong(crown);
       await ctx.say(seekPhrase('thereAre', word(numbers[c.n]) || c.n));
       if (!done) ctx.repeat();
       return false;

@@ -30,13 +30,13 @@ export const sizeWords = [
 ];
 
 const T = {
-  clearAsk: { fr: 'On efface tout ? Touche la grande coche verte !', ja: 'ぜんぶ けす？ みどり の チェック を タッチ して ね！' },
+  clearAsk: { fr: 'On efface tout ? Touche la coche !', ja: 'ぜんぶ けす？ チェック を タッチ！' },
   cleared: { fr: 'Une page toute blanche !', ja: 'まっしろ な かみ！' },
   keep: { fr: 'D’accord, on garde le dessin !', ja: 'じゃあ、 この え を のこそう！' },
   alreadyBlank: { fr: 'La page est déjà toute blanche !', ja: 'もう まっしろ だよ！' },
   saved: { fr: 'Clic ! Ton dessin est rangé dans la galerie.', ja: 'パシャ！ え を ギャラリー に しまった よ。' },
   emptySave: { fr: 'Dessine d’abord quelque chose !', ja: 'さき に なにか かいて ね！' },
-  galleryEmpty: { fr: 'La galerie est vide. Dessine, puis touche l’appareil photo !', ja: 'ギャラリー が からっぽ。 かいたら、 カメラ を タッチ して ね！' },
+  galleryEmpty: { fr: 'Dessine, puis touche l’appareil photo !', ja: 'かいたら、カメラ を タッチ して ね！' },
   galleryOpen: { fr: 'Tes dessins ! Touche-en un pour le continuer.', ja: 'あなた の え だよ！ タッチ して、 つづき を かこう。' },
   loaded: { fr: 'Voilà ton dessin ! Tu peux continuer.', ja: 'あなた の え だよ！ つづき を かこう。' },
   bigger: { fr: 'Plus grand !', ja: 'おおきく！' },

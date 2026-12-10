@@ -60,6 +60,7 @@ export async function runRace(ctx, wrap, { theme, me, rivals, world }) {
   };
   const colour = (k) => label(k.color);
   const wheel = steering(canvas, wrap, (side) => talk(kartPhrase(side < 0 ? 'left' : 'right'), 3));
+  ctx.how = () => ({ move: 'hold', from: wrap.querySelector('.kart-pad.left') }); // the showing hand turns left
 
   const words = kartCountdown();
   for (let i = 0; i < words.length && ctx.alive; i++) {

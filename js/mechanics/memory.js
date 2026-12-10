@@ -47,6 +47,7 @@ export function round(ctx) {
   grid.style.setProperty('--s', `${s}px`);
   field.append(grid);
   ctx.ask(() => phrase('memory'));
+  ctx.how = () => ({ move: 'tap', from: grid.querySelector('.mem-card:not(.open):not(.matched)') });
 
   return new Promise((resolve) => {
     let open = [];

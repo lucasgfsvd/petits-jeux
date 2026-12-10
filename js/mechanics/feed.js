@@ -33,7 +33,8 @@ export async function round(ctx) {
   const cards = items.map((f) => speakable(h('div', { class: 'fd-food' }, f.e), word(f)));
   ctx.stage.append(mouth, h('div', { class: 'fd-foods' }, ...cards));
   ctx.hintTarget = cards[items.indexOf(food)];
-  ctx.ask(() => phrase('hungry', word(food)));
+  ctx.ask(() => phrase('hungry', word(food)), { picture: food.e });
+  ctx.how = () => ({ move: 'drag', from: ctx.hintTarget, to: mouth });
 
   await new Promise((resolve) => {
     items.forEach((f, i) => {

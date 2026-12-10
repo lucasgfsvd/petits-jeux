@@ -17,7 +17,7 @@ export async function round(ctx) {
   const spoken = (it) => (o.say ? o.say(it) : word(it));
   const kind = o.caption && (o.kind || 'emoji') === 'emoji' ? 'emoji-label' : (o.kind || 'emoji');
 
-  ctx.ask(() => phrase(o.prompt || 'whereIs', spoken(target)));
+  ctx.ask(() => phrase(o.prompt || 'whereIs', spoken(target)), { picture: () => visual(target, o.kind || 'emoji') });
   await choose(ctx, {
     items,
     correct: target,

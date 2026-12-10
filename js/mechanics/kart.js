@@ -1,5 +1,6 @@
-// Toy: the kart race. Choose a track by its picture (beach, snow, town,
-// space), choose a kart by its colour, then drive: the kart goes by itself,
+// Toy: the kart race. It starts at once on the next track (beach, snow, town,
+// space) with the next kart; the corner button shows the tracks and karts to
+// choose (core/modes.js). Drive: the kart goes by itself,
 // holding the left or right half of the screen turns it. Laps and places are
 // said aloud, then a podium. Again and again. opts.world: 'small' | 'big'
 // (how much the steering helps, how many laps). Pieces in ./kart/.
@@ -8,7 +9,9 @@ import { useStyle } from '../core/style.js';
 import { kartPhrase } from '../data/phrases-kart.js';
 import { sports } from './sports/sounds.js';
 import { runRace } from './kart/race.js';
-import { pickTrack, pickKart, podium, KARTS } from './kart/menus.js';
+import { podium, KARTS, trackTile, kartTile, sayTrack, sayKart } from './kart/menus.js';
+import { THEMES } from './kart/themes.js';
+import { nextOf, choiceOver } from '../core/modes.js';
 
 useStyle('kart', `
 .kart-wrap { position: relative; flex: 1; align-self: stretch; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); background: #333; }
@@ -22,12 +25,10 @@ useStyle('kart', `
   border-radius: 32px; background: rgba(255,255,255,.22); border: 5px solid rgba(255,255,255,.55); pointer-events: none; transition: transform .1s, background .1s; }
 .kart-pad.left { left: 16px; } .kart-pad.right { right: 16px; }
 .kart-pad.on { background: rgba(255,235,59,.6); transform: scale(1.08); }
-.kart-tracks { display: grid; grid-template-columns: repeat(2, minmax(200px, 330px)); gap: 22px; justify-content: center; align-content: center; flex: 1; }
-.kart-track { position: relative; aspect-ratio: 10 / 7; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); padding: 0; }
+.kart-track { position: relative; display: block; width: 100%; aspect-ratio: 10 / 7; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); padding: 0; }
 .kart-track .kart-map { width: 100%; height: 100%; display: block; }
 .kart-track .icon { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(60px, 11vmin, 100px); }
-.kart-pick { display: grid; grid-template-columns: repeat(3, minmax(110px, 180px)); gap: 20px; justify-content: center; align-content: center; flex: 1; }
-.kart-driver { aspect-ratio: 1; border-radius: 32px; font-size: clamp(60px, 11vmin, 100px); box-shadow: var(--shadow); border: 6px solid #fff; }
+.kart-driver { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 32px; font-size: clamp(60px, 11vmin, 100px); box-shadow: var(--shadow); border: 6px solid #fff; }
 .kart-podium { display: flex; align-items: flex-end; justify-content: center; gap: 12px; height: 62%; width: 100%; }
 .kart-step { width: clamp(110px, 20vmin, 170px); border-radius: 18px 18px 0 0; display: flex; flex-direction: column; align-items: center;
   justify-content: space-between; padding-bottom: 8px; font-size: 44px; font-weight: 800; color: #fff; }
@@ -39,9 +40,16 @@ useStyle('kart', `
 
 export async function round(ctx) {
   const world = ctx.opts.world || 'small';
-  let theme = await pickTrack(ctx);
-  if (!ctx.alive) return;
-  const me = await pickKart(ctx);
+  let theme = nextOf(ctx, THEMES, 'track');
+  const me = nextOf(ctx, KARTS, 'kart');
+  ctx.setCorner(`${theme.icon}${me.e}`, async () => {
+    const th = await choiceOver(ctx, THEMES, trackTile, [], theme);
+    ctx.say(sayTrack(th));
+    const k = await choiceOver(ctx, KARTS, kartTile, [], me);
+    await ctx.say(sayKart(k));
+    ctx.restart({ track: th.id, kart: k.id });
+  });
+  ctx.say(sayTrack(theme));
   for (;;) {
     if (!ctx.alive) return;
     const wrap = h('div', { class: 'kart-wrap' });
@@ -54,7 +62,9 @@ export async function round(ctx) {
     if (!ctx.alive) return;
     const next = await podium(ctx, res.order.find((k) => k.id === me.id), res);
     if (!ctx.alive) return;
-    if (next === 'track') theme = await pickTrack(ctx);
-    else ctx.say(kartPhrase('again'));
+    if (next === 'track') {
+      theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+      ctx.say(sayTrack(theme));
+    } else ctx.say(kartPhrase('again'));
   }
 }

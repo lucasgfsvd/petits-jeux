@@ -5,12 +5,8 @@
 import { lang } from '../core/i18n.js';
 
 const D = {
-  pickDancer: { fr: 'Choisis ton danseur !', ja: 'ダンサー を えらんで ね！' },
-  letsDance: { fr: 'On danse ! Écoute bien, et appuie sur la bonne image !', ja: 'おどろう！ よく きいて、おなじ え を おして ね！' },
-  letsDanceBig: {
-    fr: 'On danse ! Appuie sur les images, ou touche ses mains et ses genoux !',
-    ja: 'おどろう！ え を おしたり、て や ひざ を さわったり して ね！',
-  },
+  letsDance: { fr: 'On danse ! Touche la bonne image !', ja: 'おどろう！ おなじ え を おして ね！' },
+  letsDanceBig: { fr: 'On danse ! Touche les images !', ja: 'おどろう！ え を おして ね！' },
   roundEnd: { fr: 'Quelle belle danse ! Bravo !', ja: 'すてき な ダンス！ すごい！' },
   changeDancer: { fr: 'Un autre danseur ?', ja: 'ほか の ダンサー？' },
   // instructions

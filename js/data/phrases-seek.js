@@ -14,14 +14,8 @@ const S = {
   tooMany: { fr: 'Oh, il y en a trop ! Enlève-en un.', ja: 'おおすぎる よ！ ひとつ だして ね。' },
   basketDone: { fr: (n) => `Bravo, il y en a ${n} !`, ja: (n) => `やったね、${n}！` },
   // trays
-  trayAsk: {
-    fr: 'Où il y en a le plus ? Touche pour compter, puis donne la couronne !',
-    ja: 'どっち が おおい？ さわって かぞえて、おうかん を あげて ね！',
-  },
-  trayAskNumber: {
-    fr: 'Quel est le plus grand nombre ? Touche pour compter, puis donne la couronne !',
-    ja: 'どっち の かず が おおきい？ さわって かぞえて、おうかん を あげて ね！',
-  },
+  trayAsk: { fr: 'Donne la couronne au plus grand tas !', ja: 'おおい ほう に おうかん を あげて ね！' },
+  trayAskNumber: { fr: 'La couronne au plus grand nombre !', ja: 'おおきい かず に おうかん を あげて ね！' },
   crown: { fr: 'la couronne', ja: 'おうかん' },
   thereAre: { fr: (n) => `Il y en a ${n} !`, ja: (n) => `${n}！` },
 };

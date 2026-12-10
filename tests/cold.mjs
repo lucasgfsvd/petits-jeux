@@ -5,6 +5,7 @@
 // tests/cold/ratchet.mjs).
 //
 // Run: node tests/cold.mjs [gameIdFilter] [--update] [--shots=dir] [--json=file]
+// --update also writes the baseline, when no game got worse.
 // No server needed (files are served from the repo, tests/play/browser.mjs).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { BASE, launch, newPage } from './play/browser.mjs';
@@ -58,11 +59,6 @@ console.log(`  games with touchable things under ${SMALL_PX} px: ${ok.filter((r)
 if (opt('json')) writeFileSync(opt('json'), JSON.stringify(results, null, 1));
 
 const base = loadBaseline();
-if (args.includes('--update')) {
-  saveBaseline(results, base);
-  console.log('\nbaseline updated: tests/cold-baseline.json');
-  process.exit(results.some((r) => r.fail) ? 1 : 0);
-}
 // Games are random (targets, balloons, first tasks): a game that looks worse
 // is met up to twice more, and only counts as worse when every meeting says so.
 let worse = ok.map((r) => [r, regressions(r, base[r.id])]).filter(([, b]) => b.length);
@@ -86,4 +82,9 @@ if (worse.length) {
 for (const [r, b] of worse) console.log(`✗ ${r.id}: ${b.join('; ')}`);
 const failed = results.filter((r) => r.fail).length;
 console.log(worse.length || failed ? `\ncold ratchet: ${worse.length} game(s) got worse, ${failed} failed to open` : '\ncold ratchet ok');
+// --update: lock the gains in, only when nothing got worse
+if (args.includes('--update') && !worse.length && !failed) {
+  saveBaseline(results, base);
+  console.log('baseline updated: tests/cold-baseline.json');
+}
 process.exit(worse.length || failed ? 1 : 0);

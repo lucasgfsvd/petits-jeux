@@ -4,6 +4,7 @@
 // opts.pool: the targets (colours, numbers, letters); opts.goal: pops per round [per level].
 import { h, pickOne, freshTarget, randInt } from '../core/ui.js';
 import { useStyle } from '../core/style.js';
+import { swatch } from '../core/bubble.js';
 import { lang, word, label } from '../core/i18n.js';
 import { colors } from '../data/basics.js';
 import { phrase } from '../data/phrases.js';
@@ -36,6 +37,9 @@ function promptFor(mode, t) {
   return phrase('popAll');
 }
 
+/** What is asked, for the picture bubble. */
+const pictureOf = (mode, t) => (mode === 'color' ? swatch(t.hex) : mode === 'letter' ? t.ch : mode === 'number' ? String(t.n) : '🎈');
+
 const nameOf = (mode, item) => (mode === 'letter' ? phrase('letter', item.ch) : label(item));
 
 export function round(ctx) {
@@ -47,7 +51,7 @@ export function round(ctx) {
   const others = pool.filter((p) => p !== target);
   const field = h('div', { class: 'pop-field' });
   ctx.stage.append(field);
-  ctx.ask(() => promptFor(mode, target));
+  ctx.ask(() => promptFor(mode, target), { picture: () => pictureOf(mode, target) });
 
   return new Promise((resolve) => {
     let popped = 0;

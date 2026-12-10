@@ -36,6 +36,7 @@ export async function round(ctx) {
   const nextHint = () => { ctx.hintTarget = pieces.find((p) => !p.classList.contains('done')) || null; };
   nextHint();
   ctx.ask(() => phrase('dragShadow'));
+  ctx.how = () => ctx.hintTarget && { move: 'drag', from: ctx.hintTarget, to: slots[pieces.indexOf(ctx.hintTarget)] };
 
   await new Promise((resolve) => {
     items.forEach((it, i) => {

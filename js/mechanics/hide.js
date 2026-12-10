@@ -55,7 +55,7 @@ export async function round(ctx) {
   sfx.flip();
   spots.forEach((s) => s.classList.add('hidden'));
   await sleep(500);
-  ctx.ask(() => phrase('whereIs', word(target)));
+  ctx.ask(() => phrase('whereIs', word(target)), { picture: target.e });
 
   await new Promise((resolve) => {
     let done = false;
