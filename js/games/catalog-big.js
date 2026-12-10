@@ -93,4 +93,5 @@ export const bigGames = [
   // Build a tower up to the star; lead an animal through a maze
   G('blocks', '🧱', 'Les cubes', 'つみき', 'blocks', { goal: [5, 5, 6, 6, 7, 7] }),
   G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'big' }),
+  G('lava', '🌋', 'Le sol est de la lave', 'ゆか が マグマ', 'lava', { big: true, hops: [2, 3, 3, 4, 4, 5], sink: [6, 5.5, 5, 4.5, 4, 3.5], drift: [0, 0, 1, 1, 1, 2] }),
 ];

@@ -82,4 +82,5 @@ export const smallGames = [
   // Build a tower up to the star; lead an animal through a maze
   G('blocks', '🧱', 'Les cubes', 'つみき', 'blocks', { goal: [3, 3, 4, 4, 5, 5] }),
   G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'small' }),
+  G('lava', '🌋', 'Le sol est de la lave', 'ゆか が マグマ', 'lava', { big: false, n: [1, 1, 2, 2, 2, 3] }),
 ];
