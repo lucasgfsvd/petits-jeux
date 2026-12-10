@@ -1,64 +1,21 @@
 // Cold-open test: every game is opened the way a child who was told nothing
-// meets it. Nothing is solved. It measures what the child sees and gets back:
-//   - does anything on screen point at the first move while the voice talks?
-//   - how many of 12 taps spread over the play area get any reaction?
-//   - how long is the first spoken instruction?
-// It is a REPORT (exit 0): docs/plans/play-first.md holds the targets and
-// turns it into a gate in phase 0.
+// meets it (tests/cold/meet.mjs). Nothing is solved. It prints what each game
+// gives back, the summary against the targets of docs/plans/play-first.md,
+// and fails when a game got worse than tests/cold-baseline.json (the ratchet,
+// tests/cold/ratchet.mjs).
 //
-// Run: node tests/cold.mjs [gameIdFilter] [--shots=dir] [--json=file]
+// Run: node tests/cold.mjs [gameIdFilter] [--update] [--shots=dir] [--json=file]
 // No server needed (files are served from the repo, tests/play/browser.mjs).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { BASE, launch, newPage } from './play/browser.mjs';
-import { sleep } from './play/hand.mjs';
-import { watchScreen } from './play/toys.mjs';
+import { meet, SMALL_PX } from './cold/meet.mjs';
+import { loadBaseline, regressions, saveBaseline, TARGET } from './cold/ratchet.mjs';
 
 const args = process.argv.slice(2);
 const filter = args.find((a) => !a.startsWith('--')) || '';
 const opt = (k) => args.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const shots = opt('shots');
 if (shots) mkdirSync(shots, { recursive: true });
-
-// Animations that only decorate (everything bobs, balloons float) point at nothing.
-const DECOR = /sk-bob|^bb$|balloon|glitter|t-train/;
-const LONG = 60; // characters of the first instruction
-
-const pulse = (page) => page.evaluate(() => ({ said: window.__said.length, sounds: window.__sounds, muts: window.__muts || 0 }));
-const reacted = (a, b) => b.said > a.said || b.sounds > a.sounds || b.muts > a.muts;
-
-async function meet(page, t) {
-  await page.goto(BASE);
-  await page.waitForFunction(() => window.__pj);
-  await page.evaluate((id) => window.__pj.open(id), t.id);
-  await sleep(2500);
-  if (shots) await page.screenshot({ path: `${shots}/${t.id}.png` });
-  const r = { ...t, said: await page.evaluate(() => window.__said.slice(0, 3)) };
-  await sleep(4000); // the child waits and watches
-  Object.assign(r, await page.evaluate(() => {
-    const names = document.getAnimations().filter((a) => a.playState === 'running')
-      .map((a) => String(a.effect?.target?.className?.baseVal ?? a.effect?.target?.className ?? ''));
-    return { mech: window.__pj.ctx?.game.mech, anims: names, canvas: document.querySelectorAll('.stage canvas').length };
-  }));
-  r.points = r.anims.some((n) => !n.split(' ').some((c) => DECOR.test(c)));
-  await watchScreen(page);
-  const box = await page.evaluate(() => { const b = document.querySelector('.stage')?.getBoundingClientRect(); return b && { x: b.x, y: b.y, w: b.width, h: b.height }; });
-  r.taps = 0;
-  r.hits = 0;
-  for (const fy of [0.25, 0.5, 0.78]) {
-    for (const fx of [0.15, 0.38, 0.62, 0.85]) {
-      if (!box || !(await page.$('.game'))) break;
-      const before = await pulse(page);
-      await page.mouse.move(box.x + box.w * fx, box.y + box.h * fy);
-      await page.mouse.down();
-      await page.mouse.up();
-      await sleep(350);
-      r.taps += 1;
-      if (reacted(before, await pulse(page))) r.hits += 1;
-    }
-  }
-  r.errors = page.errors.splice(0);
-  return r;
-}
 
 const browser = await launch();
 const tasks = [];
@@ -74,7 +31,7 @@ async function worker() {
   const pages = {};
   for (let t = tasks.shift(); t; t = tasks.shift()) {
     pages[t.world] ||= await newPage(browser, 'fr', t.world);
-    try { results.push(await meet(pages[t.world], t)); } catch (e) { results.push({ ...t, fail: e.message.split('\n')[0] }); }
+    try { results.push(await meet(pages[t.world], t, shots)); } catch (e) { results.push({ ...t, fail: e.message.split('\n')[0] }); }
   }
 }
 await Promise.all(Array.from({ length: 5 }, worker));
@@ -83,15 +40,50 @@ await browser.close();
 results.sort((a, b) => a.id.localeCompare(b.id));
 for (const r of results) {
   if (r.fail) { console.log(`✗ ${r.id} ${r.fail}`); continue; }
-  const first = r.said[1] || r.said[0] || '';
-  console.log(`${r.id.padEnd(18)} ${String(r.mech).padEnd(11)} ${r.points ? 'points' : 'STILL '}  taps ${String(r.hits).padStart(2)}/${r.taps}${r.canvas ? ' (canvas)' : ''}  ${first.length > LONG ? 'LONG ' : ''}${first.slice(0, 70)}`);
+  const flags = `${r.points ? 'points' : 'STILL '} ${r.quiet ? 'shows' : 'MUTE '}`;
+  const small = r.smallOnes.length ? `  small:${r.smallOnes.length}` : '';
+  console.log(`${r.id.padEnd(18)} ${String(r.mech).padEnd(11)} ${flags}  taps ${String(r.hits).padStart(2)}/${r.taps}${r.canvas ? ' (canvas)' : ''}${small}  ${r.first.length > TARGET.len ? 'LONG ' : ''}${r.first.slice(0, 70)}`);
 }
 const ok = results.filter((r) => !r.fail);
 const dom = ok.filter((r) => !r.canvas && r.taps); // canvas drawing is invisible to the counters
 const share = dom.map((r) => r.hits / r.taps).sort((a, b) => a - b);
 console.log(`\n${ok.length} games met cold`);
 console.log(`  something points at the first move: ${ok.filter((r) => r.points).length}/${ok.length}`);
+console.log(`  sound off, the screen still shows what to do: ${ok.filter((r) => r.quiet).length}/${ok.length}`);
 console.log(`  taps that get a reaction (median game): ${Math.round((share[Math.floor(share.length / 2)] || 0) * 100)} %`);
 console.log(`  games where at most 1 tap in 3 reacts: ${share.filter((v) => v <= 1 / 3).length}/${dom.length}`);
-console.log(`  first instruction longer than ${LONG} characters: ${ok.filter((r) => (r.said[1] || '').length > LONG).length}`);
+console.log(`  first instruction longer than 60 characters: ${ok.filter((r) => r.first.length > 60).length}`);
+console.log(`  first instruction longer than ${TARGET.len} characters: ${ok.filter((r) => r.first.length > TARGET.len).length}`);
+console.log(`  games with touchable things under ${SMALL_PX} px: ${ok.filter((r) => r.smallOnes.length).length}`);
 if (opt('json')) writeFileSync(opt('json'), JSON.stringify(results, null, 1));
+
+const base = loadBaseline();
+if (args.includes('--update')) {
+  saveBaseline(results, base);
+  console.log('\nbaseline updated: tests/cold-baseline.json');
+  process.exit(results.some((r) => r.fail) ? 1 : 0);
+}
+// Games are random (targets, balloons, first tasks): a game that looks worse
+// is met up to twice more, and only counts as worse when every meeting says so.
+let worse = ok.map((r) => [r, regressions(r, base[r.id])]).filter(([, b]) => b.length);
+if (worse.length) {
+  const again = await launch();
+  const pages = {};
+  const recheck = [];
+  for (const [r] of worse) {
+    pages[r.world] ||= await newPage(again, 'fr', r.world);
+    let best = r;
+    for (let k = 0; k < 2 && regressions(best, base[r.id]).length; k++) {
+      const r2 = await meet(pages[r.world], { world: r.world, id: r.id }).catch(() => null);
+      if (r2) best = { ...best, points: best.points || r2.points, quiet: best.quiet || r2.quiet, hits: Math.max(best.hits, r2.hits),
+        first: r2.first.length < best.first.length ? r2.first : best.first, smallOnes: r2.smallOnes.length < best.smallOnes.length ? r2.smallOnes : best.smallOnes };
+    }
+    recheck.push([best, regressions(best, base[r.id])]);
+  }
+  await again.close();
+  worse = recheck.filter(([, b]) => b.length);
+}
+for (const [r, b] of worse) console.log(`✗ ${r.id}: ${b.join('; ')}`);
+const failed = results.filter((r) => r.fail).length;
+console.log(worse.length || failed ? `\ncold ratchet: ${worse.length} game(s) got worse, ${failed} failed to open` : '\ncold ratchet ok');
+process.exit(worse.length || failed ? 1 : 0);

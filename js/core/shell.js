@@ -8,6 +8,7 @@ import { phrase } from '../data/phrases.js';
 import { tr } from './i18n.js';
 import { sayTextOf } from './spoken.js';
 import { stopAllSound } from './sfx.js';
+import { logOpen, logRound, logClose } from './playlog.js';
 
 const ROUNDS_PER_STAR = 5;
 
@@ -18,11 +19,13 @@ export async function openGame(game, root, onExit) {
   const dots = h('div', { class: 'dots' },
     ...Array.from({ length: ROUNDS_PER_STAR }, () => h('span', { class: 'dot' })));
   const ctx = makeContext(game, stage);
+  logOpen(game.id);
   if (window.__pj) window.__pj.ctx = ctx; // tests only: tests/play.mjs reads hintTarget and the prompt
 
   const exit = (e) => {
     e?.preventDefault();
     ctx.stop();
+    logClose();
     onExit();
   };
   const bar = h('div', { class: 'bar' },
@@ -57,6 +60,7 @@ export async function openGame(game, root, onExit) {
     }
     if (!ctx.alive) return;
     done += 1;
+    logRound(game.id);
     [...dots.children].forEach((d, i) => d.classList.toggle('on', i < done));
     if (done === ROUNDS_PER_STAR) {
       addStar(game.id);

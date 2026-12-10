@@ -4,6 +4,7 @@ import { reachableIds } from './home-grid.js';
 import { openGame } from './core/shell.js';
 import { lang } from './core/i18n.js';
 import { startUpdates, onHomeShown } from './core/updates.js';
+import { renderParent, watchParentHold } from './parent.js';
 
 const root = document.getElementById('app');
 document.documentElement.lang = lang();
@@ -19,6 +20,9 @@ document.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => {
   if (!e.target.closest('.tiles, .shelves, .studio-grid, .studio-tabs')) e.preventDefault();
 }, { passive: false });
+
+// Parents: hold 🐥 or 🦁 for 2 s to see what was played (js/parent.js).
+watchParentHold(() => renderParent(root, [...WORLDS.small.games, ...WORLDS.big.games], home));
 
 startUpdates(() => !!root.querySelector('.home'));
 

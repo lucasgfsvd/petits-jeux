@@ -20,9 +20,9 @@ updated = 2026-12-10
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
-  "Build docs/plans/play-first.md phases 0 to 3 (measuring ratchet + play log, the showing hand and picture bubble, no dead touch, picture home); the prompt to start from is docs/plans/play-first-next-session.md",
-  "Then phases 4 to 6 of the same plan: one find-it game and surprise bags instead of quiz tiles, deeper kart/fox/town/kitchen/stories, sticker album and the trip, music and scenes",
-  "After each phase: ten minutes with one child, parent silent, then fix the games left within 30 seconds before going on",
+  "Build docs/plans/play-first.md phase 1 (the showing hand js/core/guide.js, guided first round, 4 s / 9 s hints, picture bubble, short first sentences, no menu before play); phase 0's ratchet (node tests/cold.mjs) must stay green",
+  "Then phases 2 and 3 of the same plan (no dead touch: ripple + tap-to-carry in grab.js, 88 px targets; a picture home with at most 24 cards per world)",
+  "After each phase: ten minutes with one child, parent silent, then hold 🐥/🦁 for 2 s and read the parent page: fix the games left within 30 seconds before going on",
   "Open the app once on wifi on the iPad mini so it downloads the update, then check the audio bug is gone: play the drums song / ballet / a sports game, leave with the house button, open another game — nothing from the first may keep playing or talking",
   "Watch frame rate of the kart, jump game and car town on the real iPad mini; simplify drawing if they stutter",
   "Have a native speaker skim the Japanese of the stories, chores words and music lines",

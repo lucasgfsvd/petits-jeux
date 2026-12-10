@@ -1,5 +1,6 @@
 // Offline text-to-speech with the iPad's built-in voices.
 import { lang, LANGS } from './i18n.js';
+import { get } from './store.js';
 
 const synth = window.speechSynthesis;
 let voices = [];
@@ -21,13 +22,16 @@ function voiceFor(tag) {
   return better || pool.find((v) => v.localService) || pool[0] || null;
 }
 
+/** The parent turned the voice off (parent page): games must still show what is asked. */
+export const voiceOff = () => get('voice') === false || !synth;
+
 let token = 0;
 let closed = 0; // bumped only when a game is closed (stopSpeech)
 
 /** Speak text in the current language; resolves when done (or on a timeout). */
 export function speak(text, { rate } = {}) {
   return new Promise((resolve) => {
-    if (!synth || !text) { resolve(); return; }
+    if (!text || voiceOff()) { setTimeout(resolve, text ? 600 : 0); return; }
     const my = ++token;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);

@@ -59,6 +59,18 @@ for (const langCode of ['fr', 'ja']) {
     }
   }
 }
+// The parent page (hold a world button 2 s) lists what was just played.
+const world = await page.$('.home .world');
+const wb = world && await world.boundingBox();
+if (wb) {
+  await page.mouse.move(wb.x + wb.width / 2, wb.y + wb.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(2300);
+  await page.mouse.up();
+}
+const logged = await page.$$eval('.parent .prow', (rows) => rows.length).catch(() => 0);
+if (!filter && logged < 10) errors.push(`parent page lists ${logged} played games`);
+else console.log(`parent page lists ${logged} played game rows`);
 await browser.close();
 console.log(`${opened} game openings, ${errors.length} errors`);
 process.exit(errors.length ? 1 : 0);
