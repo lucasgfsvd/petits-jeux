@@ -30,11 +30,16 @@ export const BACKDROPS = {
   party: 'linear-gradient(#fce4ec 0 68%, #f48fb1 68%)',
   laundry: 'linear-gradient(#e0f7fa 0 68%, #80cbc4 68%)',
   socks: 'linear-gradient(#f8bbd0, #e1bee7 40%, #b3e5fc 40% 70%, #fff59d 70%)',
+  pond: 'linear-gradient(#c8e6c9 0 35%, #81c784 35% 55%, #4fc3f7 55% 90%, #81c784 90%)',
+  bakery: 'linear-gradient(#ffe0b2 0 64%, #a1887f 64%)',
+  space: 'radial-gradient(circle at 30% 25%, #3949ab, #1a1a40 55%, #05050f)',
+  mars: 'linear-gradient(#1a1a40 0 45%, #d84315 45%, #8d2a0b)',
 };
 
 useStyle('story-scene', `
 .st-scene { position: relative; flex: 1; align-self: stretch; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); min-height: 0; }
-.st-prop { position: absolute; transform: translate(-50%, -50%); line-height: 1; padding: 6px; }
+.st-prop { position: absolute; transform: translate(-50%, -50%); line-height: 1; padding: 6px;
+  min-width: 88px; min-height: 88px; display: flex; align-items: center; justify-content: center; }
 .st-prop .fl { display: block; }
 .st-prop.flip .fl { transform: scaleX(-1); }
 .st-prop .em { display: block; font-size: calc(clamp(54px, 11vmin, 104px) * var(--s, 1)); }
