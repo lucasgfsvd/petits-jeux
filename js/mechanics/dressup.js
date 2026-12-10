@@ -12,13 +12,14 @@ import { sfx } from '../core/sfx.js';
 import { word, lang } from '../core/i18n.js';
 import { get, set } from '../core/store.js';
 import { sparkle } from '../core/celebrate.js';
-import { items, tabs, outfits } from '../data/dressup.js';
+import { tabs } from '../data/dressup.js';
 import { makePhrase } from '../data/phrases-make.js';
 import { makeFigure, defaultLook } from './dressup/figure.js';
 import { drawer, applyOutfit } from './dressup/drawer.js';
 import { showStage } from './dressup/stage.js';
 import { dragOnto, dragOff } from './dressup/dragwear.js';
 import { fitThumbs } from './dressup/thumb.js';
+import { wardrobe } from './dressup/prizes.js';
 
 useStyle('dressup', `
 .game.dressup .stage { flex-direction: row; align-items: stretch; gap: 12px; padding-top: 0; }
@@ -59,6 +60,7 @@ export async function round(ctx) {
 }
 
 function dressingRoom(ctx, start, startTab, save) {
+  const { items, outfits } = wardrobe(); // with the outfits won in the album
   return new Promise((resolve) => {
     let look = structuredClone(start);
     let tab = startTab;

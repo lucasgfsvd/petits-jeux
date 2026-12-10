@@ -11,12 +11,20 @@ import { brushKinds } from '../../data/phrases-studio.js';
 import { brushPreview } from './brushes.js';
 import { stickerFace } from './stickers.js';
 import { listDrawings } from './gallery-store.js';
+import { wonStickers } from '../../album/store.js';
+import { albumWord } from '../../data/phrases-album.js';
 
-// Picture packs first (their tab says the pack's name), then the emoji sheets.
-const SHEETS = [
+// The stickers won in the album first (newest first, a 📒 tab), then the
+// picture packs (their tab says the pack's name), then the emoji sheets.
+const PACKS = [
   ...stickerPacks.map((p) => ({ icon: () => stickerFace(p.icon), items: p.items, word: p })),
   ...stickerSheets.map((s) => ({ icon: () => s.icon, items: s.items })),
 ];
+const MINE = { icon: () => '📒', mine: true, word: albumWord('myStickers') };
+const sheetsNow = () => {
+  MINE.items = wonStickers().reverse();
+  return MINE.items.length ? [MINE, ...PACKS] : PACKS;
+};
 
 // In a scrolling drawer, pick on click: a finger that scrolls never picks.
 const tapBtn = (cls, kids, on) => {
@@ -32,7 +40,7 @@ const grid = (cls, kids) => h('div', { class: `studio-grid ${cls}` }, ...kids);
  */
 export function makeDrawer(state, cb) {
   const el = h('div', { class: 'studio-drawer', hidden: true, 'data-no-ripple': '' }); // its buttons answer on click (it scrolls)
-  let sheet = SHEETS[0];
+  let sheet = sheetsNow()[0];
   let urls = [];
 
   const close = () => { el.hidden = true; };
@@ -40,7 +48,7 @@ export function makeDrawer(state, cb) {
 
   function stickers(s) {
     sheet = s;
-    const tabs = h('div', { class: 'studio-tabs' }, ...SHEETS.map((sh) =>
+    const tabs = h('div', { class: 'studio-tabs' }, ...sheetsNow().map((sh) =>
       tapBtn(`studio-tab${sh === s ? ' on' : ''}`, sh.icon(), () => { stickers(sh); if (sh.word) cb.say(sh.word); })));
     el.replaceChildren(tabs, grid(s.items[0].img ? 'pics' : '', s.items.map((it) =>
       tapBtn('', stickerFace(it), () => pick(cb.onSticker)(it)))));

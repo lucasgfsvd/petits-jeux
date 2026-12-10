@@ -45,15 +45,20 @@ export async function launch() {
   return chromium.launch({ executablePath: exe, args: ['--autoplay-policy=no-user-gesture-required'] });
 }
 
-/** A fresh context + page for one language and world. */
-export async function newPage(browser, lang, world) {
+/**
+ * A fresh context + page for one language and world. The stored state is reset
+ * on every load, unless keep: then `seed` (extra state) is written once and
+ * the app's own storage survives reloads (tests/album.mjs).
+ */
+export async function newPage(browser, lang, world, { keep = false, seed = {} } = {}) {
   const context = await browser.newContext({ viewport: { width: 1133, height: 744 }, hasTouch: true, serviceWorkers: 'block' });
   await context.addInitScript(fakeVoice);
-  await context.addInitScript(([l, w]) => {
+  await context.addInitScript(([l, w, k, sd]) => {
+    try { if (k && localStorage.getItem('petits-jeux-v1')) return; } catch { return; }
     // wayStart: games with several ways to play start on a different one per language/world (core/modes.js)
     const wayStart = l === 'ja' ? (w === 'big' ? 2 : 1) : 0;
-    try { localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {}, wayStart })); } catch { /* ignore */ }
-  }, [lang, world]);
+    try { localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {}, wayStart, ...sd })); } catch { /* ignore */ }
+  }, [lang, world, keep, seed]);
   // Files come straight from the repo: python's http.server resets connections
   // when several pages load their ~100 modules at once. Set SERVE=http to use BASE.
   if (process.env.SERVE !== 'http') {

@@ -20,6 +20,9 @@ const state = () => get('album') || { got: [] };
 /** The ids won so far, oldest first. */
 export const wonIds = () => state().got;
 
+/** The stickers won, oldest first. */
+export const wonStickers = () => state().got.map((id) => ORDER.find((s) => s.id === id)).filter(Boolean);
+
 /** The next sticker to give (or null when the album is full). */
 export const nextSticker = () => ORDER.find((s) => !state().got.includes(s.id)) || null;
 

@@ -10,7 +10,8 @@ import { useStyle } from '../core/style.js';
 import { kartPhrase } from '../data/phrases-kart.js';
 import { sports } from './sports/sounds.js';
 import { runRace } from './kart/race.js';
-import { podium, KARTS, trackTile, kartTile, sayTrack, sayKart } from './kart/menus.js';
+import { podium, trackTile, sayTrack, sayKart } from './kart/menus.js';
+import { allKarts, choiceTile } from './kart/prize-karts.js';
 import { THEMES } from './kart/themes.js';
 import { nextOf, choiceOver } from '../core/modes.js';
 
@@ -42,11 +43,12 @@ useStyle('kart', `
 export async function round(ctx) {
   const world = ctx.opts.world || 'small';
   let theme = nextOf(ctx, THEMES, 'track');
-  const me = nextOf(ctx, KARTS, 'kart');
+  const karts = allKarts(); // with the karts won in the album
+  const me = nextOf(ctx, karts, 'kart');
   ctx.setCorner(`${theme.icon}${me.e}`, async () => {
     const th = await choiceOver(ctx, THEMES, trackTile, [], theme);
     ctx.say(sayTrack(th));
-    const k = await choiceOver(ctx, KARTS, kartTile, [], me);
+    const k = await choiceOver(ctx, karts, choiceTile, [], me);
     await ctx.say(sayKart(k));
     ctx.restart({ track: th.id, kart: k.id });
   });
@@ -55,7 +57,7 @@ export async function round(ctx) {
     if (!ctx.alive) return;
     const wrap = h('div', { class: 'kart-wrap' });
     ctx.stage.replaceChildren(wrap);
-    const rivals = shuffle(KARTS.filter((k) => k !== me)).slice(0, 3);
+    const rivals = shuffle(karts.filter((k) => k !== me)).slice(0, 3);
     const res = await runRace(ctx, wrap, { theme, me, rivals, world });
     if (!res || !ctx.alive) return;
     sports.whistle();
