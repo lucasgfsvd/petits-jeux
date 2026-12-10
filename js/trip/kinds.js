@@ -13,6 +13,7 @@ const BY_KIND = {
   vehicles: ['kart', 'cars', 'rocket', 'train'],
   make: ['studio', 'kitchen', 'dressup', 'blocks', 'paint', 'colorin', 'chores', 'trace'],
   story: ['stories', 'story'],
+  learn: ['geo'],
 };
 
 const KIND_OF = new Map(Object.entries(BY_KIND).flatMap(([kind, mechs]) => mechs.map((m) => [m, kind])));

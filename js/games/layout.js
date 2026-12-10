@@ -39,7 +39,7 @@ export const LAYOUT = {
     play: ['kart', 'football', 'basketball', 'rocket', 'money', 'jump', 'cars', 'fishing', 'dino', 'dance', 'train',
       F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['pet', 'maze', 'memory', 'simon-floor', 'simon-music', 'chores',
         'balloon-numbers', 'balloon-letters', 'farm', 'zoo', 'puzzle', 'drums', 'color-in', 'shadows', 'missing', 'myclock',
-        'mycalendar', 'days-song', 'months-song'])],
+        'mycalendar', 'days-song', 'months-song', 'geo'])],
     stories: ['stories'],
     create: ['studio', 'kitchen', 'dressup', 'blocks'],
     learn: ['find', 'bag-numbers', 'bag-letters', 'bag-time'],

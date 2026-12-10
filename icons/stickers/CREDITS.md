@@ -12,6 +12,7 @@ gems, castles…).
 | `icons/stickers/kpop/lightstick-heart.svg`, `lightstick-star.svg` | Light sticks | Drawn for Petits Jeux | Original to this repository |
 | `icons/coloring/*.svg` | Colouring-page line art (only `width`/`height` attributes added) | OpenMoji, https://openmoji.org (files from https://github.com/hfg-gmuend/openmoji, `black/svg/`) | CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ |
 | `icons/scenes/*.svg` | Background scenes (studio, and behind the plain games: `paddock`, `garden`, `seasons`, `theatre`, `picnic`, `stairs`, `room`) | Drawn for Petits Jeux | Original to this repository |
+| `js/data/maps/europe.js`, `js/data/maps/us.js` | Map outlines of the geography game ("Les pays"): European countries and the land around them; US states, Canada and Mexico. Projected (Europe: Lambert azimuthal equal-area at 10°E 52°N; US: Albers, Alaska and Hawaii as insets), simplified and rounded by `scripts/make-maps.mjs`; Crimea drawn with Ukraine | Natural Earth 1:50m, https://www.naturalearthdata.com (GeoJSON from https://github.com/nvkelso/natural-earth-vector: `ne_50m_admin_0_countries`, `ne_50m_admin_0_countries_lakes`, `ne_50m_admin_1_states_provinces`) | Public domain (Natural Earth terms of use: "All versions of Natural Earth raster + vector map data found on this website are in the public domain") |
 
 ## Fluent Emoji MIT licence
 
