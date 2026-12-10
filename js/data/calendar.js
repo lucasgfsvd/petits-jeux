@@ -47,7 +47,7 @@ const A = (id, e, when, fr, ja) => ({ id, e, when, fr, ja });
 export const dayActivities = [
   A('breakfast', '🥣', 'morning', 'Quand est-ce qu’on prend le petit-déjeuner ?', 'あさごはん、いつ たべる？'),
   A('sunrise', '🌄', 'morning', 'Quand est-ce que le soleil se lève ?', 'おひさま が のぼる の、いつ？'),
-  A('park', '🛝', 'afternoon', 'Quand est-ce qu’on joue au parc après l’école ?', 'がっこう の あと、こうえん で あそぶ の、いつ？'),
+  A('park', '🛝', 'afternoon', 'Quand est-ce qu’on joue au parc ?', 'こうえん で あそぶ の、いつ？'),
   A('snack', '🍪', 'afternoon', 'Quand est-ce qu’on prend le goûter ?', 'おやつ、いつ たべる？'),
   A('dinner', '🍲', 'evening', 'Quand est-ce qu’on dîne ?', 'ばんごはん、いつ たべる？'),
   A('sunset', '🌇', 'evening', 'Quand est-ce que le soleil se couche ?', 'おひさま が しずむ の、いつ？'),
