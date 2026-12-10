@@ -15,7 +15,7 @@ export function makeContext(game, stage) {
     game,
     stage,
     opts: game.opts || {},
-    level: 0, // 0…2, rises after each star
+    level: 0, // 0…5, rises after each star (option arrays: one value per level)
     alive: true,
     misses: 0,
     hintTarget: null, // the element that answers now (glows as a hint; the hand taps it)

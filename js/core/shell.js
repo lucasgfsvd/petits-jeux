@@ -16,6 +16,7 @@ import { makeBubble } from './bubble.js';
 import { watchDeadTouches } from './touch-feedback.js';
 
 const ROUNDS_PER_STAR = 5;
+const MAX_LEVEL = 5; // option arrays [per level] have up to 6 steps: harder for 30 rounds
 
 /** start: optional choices made before opening (e.g. { mode } from the corner button). */
 export async function openGame(game, root, onExit, start = {}) {
@@ -95,7 +96,7 @@ export async function openGame(game, root, onExit, start = {}) {
       await bigWin(screen);
       done = 0;
       [...dots.children].forEach((d) => d.classList.remove('on'));
-      ctx.level = Math.min(ctx.level + 1, 2);
+      ctx.level = Math.min(ctx.level + 1, MAX_LEVEL);
     } else {
       await sleep(700);
     }

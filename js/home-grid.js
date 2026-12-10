@@ -66,8 +66,10 @@ export function homeContent({ world, games, folder, tap, go }) {
     ...SHELVES.flatMap((s) => row(s, (LAYOUT[world][s.id] || []).map(entryCard).filter(Boolean))));
 }
 
-/** Every game id reachable from a world's home (for tests). */
-export function reachableIds(world) {
+/** Every game id reachable from a world's home, the members of its bags included (for tests). */
+export function reachableIds(world, games = []) {
   const prefix = world === 'big' ? 'b-' : 's-';
-  return entriesOf(world).flatMap((e) => (e.folder ? e.games : [e])).map((id) => prefix + id);
+  const ids = entriesOf(world).flatMap((e) => (e.folder ? e.games : [e]));
+  const bags = ids.flatMap((id) => games.find((g) => g.id === prefix + id && g.opts?.mix)?.opts.mix || []);
+  return [...new Set([...ids, ...bags])].map((id) => prefix + id);
 }

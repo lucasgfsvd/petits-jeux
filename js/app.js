@@ -28,10 +28,10 @@ startUpdates(() => !!root.querySelector('.home'));
 
 // Test hook: open any game directly, list the games each world shows.
 window.__pj = {
-  ids: (world) => reachableIds(world),
+  ids: (world) => reachableIds(world, WORLDS[world].games),
   open: (id) => {
     const g = [...WORLDS.small.games, ...WORLDS.big.games].find((x) => x.id === id);
-    if (g) openGame(g, root, home);
+    if (g) { window.__pj.game = g; openGame(g, root, home); } // tests read the opened game (a bag's ctx.game changes per round)
     return !!g;
   },
 };

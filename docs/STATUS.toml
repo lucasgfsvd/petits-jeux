@@ -20,8 +20,8 @@ updated = 2026-12-10
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
-  "Try phases 0-3 with the children on the iPad (ten minutes, one child, parent silent): do they start alone with the hand, find tap-then-tap on shadows/puzzle/sorting, use the Continue row? Then hold 🐥/🦁 for 2 s and fix the games left within 30 s first",
-  "docs/plans/play-first.md phase 4: seek gets a tour option (one find-it game per world instead of 24 tiles), surprise bags (mix: [ids]) for Words/Numbers/Letters/Time, ctx.level up to 5, deeper kart/fox/town/kitchen/stories, four new toys; each with a solver in tests/play/solvers/",
+  "Land the rest of docs/plans/play-first.md phase 4 (content built in parallel worktrees: kart 8 tracks, fox 10 worlds, car town 18 missions + night, kitchen 10 dishes + customer reactions, 10 new stories, a new way each for fishing/dinosaurs/rocket, four new toys pet/train/blocks/maze): merge, place the new toys on the home, run all gates",
+  "Try phases 0-4 with the children on the iPad (ten minutes, one child, parent silent), then hold 🐥/🦁 for 2 s and fix the games left within 30 s first",
   "Phase 5 (sticker album, the trip strip, five celebrations, the fox as guide) and phase 6 (code-made music, scenes for the plain cream games, softer sfx)",
   "Still under 88 px (5-year-old world only): the month grids of b-calendar and b-mycalendar (64 px tall cells); decide whether to drop a week row or accept them",
   "Open the app once on wifi on the iPad mini so it downloads the update, then check the audio bug is gone: play the drums song / ballet / a sports game, leave with the house button, open another game — nothing from the first may keep playing or talking",

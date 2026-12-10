@@ -47,6 +47,16 @@ for (const langCode of ['fr', 'ja']) {
     // the home keeps its card budget (js/games/layout.js CARD_BUDGET), Continue row included
     const cards = await page.$$eval('.shelves .tiles.row > .tile', (els) => els.length);
     if (cards > 24) errors.push(`${world} home shows ${cards} cards (budget 24)`);
+    // and fewer than a quarter of them are "listen, pick the right one" quizzes
+    const quiz = await page.evaluate(async (w) => {
+      const { QUIZ_MECHS } = await import('./js/games/layout.js');
+      const cat = await import(`./js/games/catalog-${w}.js`);
+      const games = cat.smallGames || cat.bigGames;
+      return [...document.querySelectorAll('.shelves .tiles.row > .tile[data-id]')]
+        .filter((el) => QUIZ_MECHS.has(games.find((g) => g.id === el.dataset.id)?.mech)).length;
+    }, world);
+    if (quiz / cards >= 0.25) errors.push(`${world} home: ${quiz} of ${cards} cards are quizzes (must be under 25 %)`);
+    else console.log(`${world} home: ${cards} cards, ${quiz} quiz cards (${Math.round((100 * quiz) / cards)} %)`);
     for (const id of ids) {
       if (filter && !id.includes(filter)) continue;
       const before = errors.length;

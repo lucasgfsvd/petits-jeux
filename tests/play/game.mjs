@@ -25,7 +25,7 @@ async function open(page, id) {
   await page.evaluate(() => import('./js/core/sfx.js').then((m) => m.unlockAudio()));
   await page.evaluate((x) => window.__pj.open(x), id);
   await page.waitForFunction(() => window.__pj.ctx && document.querySelector('.game .stage'), null, { polling: 100, timeout: 20000 }).catch(() => { throw new Error(`the game did not open: ${page.errors.join(' | ')}`); });
-  return page.evaluate(() => ({ mech: window.__pj.ctx.game.mech, toy: !!window.__pj.ctx.game.toy }));
+  return page.evaluate(() => ({ mech: window.__pj.game.mech, toy: !!window.__pj.game.toy }));
 }
 
 async function solveRound(hand, solver, n) {
