@@ -17,7 +17,7 @@ const KINDS = {
   // making things and looking after: studio, painting, kitchen, dressing up, the pet
   gentle: ['studio', 'paint', 'colorin', 'kitchen', 'dressup', 'pet', 'chores'],
   // toys to play with
-  playful: ['cars', 'playground', 'train', 'pop', 'blocks', 'dino', 'fishing'],
+  playful: ['cars', 'playground', 'train', 'pop', 'blocks', 'dino', 'fishing', 'hotcold'],
   // music games and the kart engine: no background music at all
   none: ['drums', 'piano', 'song', 'dance', 'ballet', 'simon', 'kart'],
 };

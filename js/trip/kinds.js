@@ -8,7 +8,7 @@ export const KINDS = ['sport', 'animals', 'puzzle', 'music', 'vehicles', 'make',
 const BY_KIND = {
   sport: ['jump', 'football', 'basketball', 'pop', 'lava'],
   animals: ['fishing', 'dino', 'pet', 'feed', 'playground', 'sounds'],
-  puzzle: ['memory', 'maze', 'puzzle', 'shadow', 'missing', 'pattern', 'odd', 'same', 'order', 'inorder', 'nextitem', 'hide', 'trays'],
+  puzzle: ['memory', 'maze', 'puzzle', 'shadow', 'missing', 'pattern', 'odd', 'same', 'order', 'inorder', 'nextitem', 'hide', 'trays', 'hotcold'],
   music: ['dance', 'ballet', 'piano', 'drums', 'song', 'simon'],
   vehicles: ['kart', 'cars', 'rocket', 'train'],
   make: ['studio', 'kitchen', 'dressup', 'blocks', 'paint', 'colorin', 'chores', 'trace'],

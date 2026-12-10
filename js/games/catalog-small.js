@@ -83,4 +83,5 @@ export const smallGames = [
   G('blocks', '🧱', 'Les cubes', 'つみき', 'blocks', { goal: [3, 3, 4, 4, 5, 5] }),
   G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'small' }),
   G('lava', '🌋', 'Le sol est de la lave', 'ゆか が マグマ', 'lava', { big: false, n: [1, 1, 2, 2, 2, 3] }),
+  G('hotcold', '🌡️', 'Chaud ou froid', 'あつい？ つめたい？', 'hotcold', { world: 'small', places: [3, 3, 4, 4, 4, 4], decoys: [0], scenes: [1, 2, 3, 3, 3, 3] }),
 ];
