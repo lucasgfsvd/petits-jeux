@@ -11,15 +11,16 @@ const b = await chromium.launch({ executablePath: exe });
 const ctx = await b.newContext({ viewport: { width: 1133, height: 744 }, hasTouch: true });
 const p = await ctx.newPage();
 await p.goto(process.env.BASE || 'http://127.0.0.1:8765/');
-await p.evaluate(() => navigator.serviceWorker.ready);
+await p.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready, null, { timeout: 30000 });
 // wait until the whole precache list is in the cache (sw.js installs it)
-const cached = () => p.evaluate(async () => {
+const cached = () => Promise.race([new Promise((r) => setTimeout(() => r(false), 5000)), p.evaluate(async () => {
   const want = (await (await fetch('precache.js')).text()).match(/"[^"]+"/g)?.length || 0;
   let have = 0;
   for (const k of await caches.keys()) have += (await (await caches.open(k)).keys()).length;
   return want > 0 && have >= want;
-});
+}).catch(() => false)]);
 for (let i = 0; i < 120 && !(await cached()); i++) await p.waitForTimeout(500);
+console.log('cached; going offline');
 await ctx.setOffline(true);
 await p.reload();
 let ok = 0;
