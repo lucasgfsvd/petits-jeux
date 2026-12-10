@@ -95,4 +95,6 @@ export const bigGames = [
   G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'big' }),
   G('lava', '🌋', 'Le sol est de la lave', 'ゆか が マグマ', 'lava', { big: true, hops: [2, 3, 3, 4, 4, 5], sink: [6, 5.5, 5, 4.5, 4, 3.5], drift: [0, 0, 1, 1, 1, 2] }),
   G('hotcold', '🌡️', 'Chaud ou froid', 'あつい？ つめたい？', 'hotcold', { world: 'big', places: [5, 6, 6, 7, 8, 8], decoys: [1, 1, 2, 2, 2, 2], scenes: [2, 3, 3, 3, 3, 3] }),
+  // My trip by plane: fly to a place on the map, a stamp in the passport
+  G('flytrip', '🧳', 'Mon voyage en avion', 'ひこうき の たび', 'flytrip', { big: true }),
 ];
