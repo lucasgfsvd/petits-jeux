@@ -1,6 +1,8 @@
 // Dress-up wardrobe: every item has a slot, a drawer icon, its word, and a
 // `look` that js/mechanics/dressup/parts-*.js knows how to draw.
 // Slots: top, bottom, dress (replaces top + bottom), shoes, hat, glasses, hand, back.
+// byId also knows the clothes won in the album (data/dressup-prizes.js).
+import { prizeItems } from './dressup-prizes.js';
 
 const D = (id, slot, icon, fr, ja, look) => ({ id, slot, icon, fr, ja, look });
 
@@ -71,7 +73,7 @@ export const items = [
   D('wings', 'back', '🧚', 'les ailes de fée', 'ようせい の はね', { kind: 'wings', color: '#b3e5fc' }),
 ];
 
-export const byId = new Map(items.map((i) => [i.id, i]));
+export const byId = new Map([...items, ...prizeItems].map((i) => [i.id, i]));
 
 // Drawer tabs, by picture. 'hair' and 'sets' are special drawers. Clothes come
 // first so the children dress the character piece by piece; ready-made outfits last.

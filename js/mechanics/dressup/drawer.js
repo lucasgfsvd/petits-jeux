@@ -42,7 +42,7 @@ export function drawer(tab, look, api, items, outfits) {
     return outfits.map((o) => button(
       h('span', { html: figureSvg(applyOutfit(look, o)) }),
       () => api.setLook(applyOutfit(api.look(), o), word(o)),
-      { cls: 'outfit' },
+      { cls: o.prize ? 'outfit prize' : 'outfit' },
     )).map((b, i) => { b.append(h('span', { class: 'badge' }, outfits[i].icon)); return b; });
   }
   if (tab === 'hair') {
@@ -55,6 +55,6 @@ export function drawer(tab, look, api, items, outfits) {
     return [...styles, h('div', { class: 'dz-sep' }), ...cols, h('div', { class: 'dz-sep' }), ...sk];
   }
   return items.filter((it) => it.slot === tab).map((it) => button(h('span', { html: itemThumb(it) }), () => api.wear(it), {
-    cls: look.wear[it.slot] === it.id ? 'on' : '',
+    cls: `${look.wear[it.slot] === it.id ? 'on' : ''}${it.prize ? ' prize' : ''}`,
   }));
 }

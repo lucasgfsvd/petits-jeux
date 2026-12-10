@@ -5,7 +5,7 @@ import { useStyle } from '../core/style.js';
 import { wonIds } from './store.js';
 
 useStyle('album-button', `
-.album-btn { position: relative; font-size: 52px; line-height: 1; padding: 8px 14px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+.album-btn { position: relative; min-width: 92px; min-height: 88px; font-size: 52px; line-height: 1; padding: 8px 14px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
 .album-btn .n { position: absolute; right: -6px; bottom: -6px; font-size: 18px; font-weight: 800; background: var(--accent); border-radius: 12px; padding: 2px 7px; }
 `);
 

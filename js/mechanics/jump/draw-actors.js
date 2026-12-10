@@ -1,6 +1,7 @@
 // Draws what moves: stars, friendly creatures, surprises popping out of the
 // boxes, the little cloud, and the hero (a fox drawn with plain shapes).
 // Emoji and stars are drawn once into small canvases and then only copied.
+import { drawFoxHat } from './fox-hat.js';
 const sprites = new Map();
 
 function sprite(key, px, paint) {
@@ -79,7 +80,8 @@ function cloud(g, X, Y, T) {
 }
 
 // The hero: a small orange fox with a white-tipped tail and a blue scarf
-// (also the dancer of a star celebration, core/celebrations/fox-dance.js).
+// (also the dancer of a star celebration, core/celebrations/fox-dance.js,
+// and it wears the hat won in the album, jump/fox-hat.js).
 export function fox(g, X, Y, T, hr, t) {
   const air = !hr.on && hr.state === 'play';
   const step = air ? 0.6 : Math.sin(hr.walk * 4.2);
@@ -117,5 +119,6 @@ export function fox(g, X, Y, T, hr, t) {
   g.fillStyle = '#3e2723';
   g.beginPath(); g.arc(0.42, -0.72, 0.035, 0, 7); g.fill();
   g.beginPath(); g.arc(0.24, -0.8, 0.035, 0, 7); g.fill();
+  drawFoxHat(g, hr.hat); // hr.hat: a given hat (album pictures), else the newest won
   g.restore();
 }
