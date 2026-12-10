@@ -30,6 +30,7 @@ export async function landing(ctx, screen, stop) {
   box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
   place.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.08)', offset: 0.7 }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
   // from high on the left, down onto the place, a little bounce on the ground
+  sfx.whoosh(1);
   await plane.animate([
     { transform: 'translate(-60vw, -50vh) rotate(18deg) scale(1.4)' },
     { transform: 'translate(-8vw, -14vh) rotate(10deg) scale(1.1)', offset: 0.7 },

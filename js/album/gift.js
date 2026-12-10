@@ -57,7 +57,7 @@ export async function openGift(ctx, screen) {
   glow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' });
   const rise = out.animate([{ transform: 'translateY(20%) scale(.2)', opacity: 0 }, { transform: 'translateY(-22%) scale(1.15)', opacity: 1, offset: 0.7 },
     { transform: 'translateY(-15%) scale(1)', opacity: 1 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
-  sfx.good();
+  sfx.chime(); // a soft bell for the reward
   ctx.say(s ? word(s) : albumPhrase('albumFull'));
   await wait(450, rise);
   if (!alive()) return got;
@@ -74,6 +74,7 @@ export async function openGift(ctx, screen) {
   const fly = out.animate([{ transform: 'translateY(-15%) scale(1)' },
     { transform: `translate(${dx}px, calc(${dy}px - 15%)) scale(.22) rotate(20deg)`, opacity: 0.9 }],
   { duration: 500, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' });
+  sfx.whoosh(0.45);
   await wait(500, fly);
   out.remove();
   if (s) book.count.textContent = String(wonIds().length);
