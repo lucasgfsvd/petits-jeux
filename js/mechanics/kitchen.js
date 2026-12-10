@@ -1,20 +1,21 @@
 // Cooking: the next dish starts at once (corner button: all dishes), drag (or tap) ingredients onto the plate — each says
-// its name — then ring the bell: an animal customer eats it. In the
-// 5-year-old's world the customer shows an order ticket to count (opts.orders).
+// its name — then ring the bell: an animal customer eats it and reacts to what
+// was served (kitchen/react.js). A pink bowl holds something silly to try. In
+// the 5-year-old's world the customer shows an order ticket to count (opts.orders).
 import { h, pickOne, sleep, flash } from '../core/ui.js';
 import { useStyle } from '../core/style.js';
 import { sfx } from '../core/sfx.js';
 import { word } from '../core/i18n.js';
 import { draggable, hits } from '../core/drag.js';
 import { speakable } from '../core/spoken.js';
-import { confetti, sparkle } from '../core/celebrate.js';
-import { dishes, customers } from '../data/kitchen.js';
+import { dishes, customers, oddities } from '../data/kitchen.js';
 import { makePhrase } from '../data/phrases-make.js';
 import { playWay } from '../core/modes.js';
 import { makePlate } from './kitchen/plate.js';
 import { kitchenSfx } from './kitchen/sounds.js';
 import { iconOf } from './kitchen/icon.js';
-import { makeOrder, orderMatches, orderText, ticket } from './kitchen/order.js';
+import { makeOrder, orderText, ticket } from './kitchen/order.js';
+import { judge, react } from './kitchen/react.js';
 
 useStyle('kitchen', `
 .game.kitchen .stage { padding-top: 0; gap: 10px; }
@@ -53,6 +54,8 @@ export async function round(ctx) {
   const room = h('div', { class: 'k-room' },
     h('div', { class: 'k-guest' }, who, bubble), h('div', { class: 'k-center' }, plate.el), bell);
   const base = dish.ingredients.find((i) => i.base);
+  const odd = pickOne(oddities.filter((o) => !o.not.includes(dish.id)));
+  const ingredients = [...dish.ingredients, odd];
   let serving = false;
 
   const put = (ing, point, tapped) => {
@@ -65,8 +68,8 @@ export async function round(ctx) {
     ctx.hintTarget = bell;
   };
 
-  const bowls = dish.ingredients.map((ing) => {
-    const bowl = h('div', { class: 'k-bowl', 'data-tap': '' }, iconOf(ing));
+  const bowls = ingredients.map((ing) => {
+    const bowl = h('div', { class: `k-bowl${ing.odd ? ' odd' : ''}`, 'data-tap': '' }, iconOf(ing));
     draggable(bowl, {
       // a tap puts one on the plate; a carry puts it where it is dropped
       onTap: () => { const r = bowl.getBoundingClientRect(); put(ing, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, true); },
@@ -90,6 +93,7 @@ export async function round(ctx) {
       if (serving) return;
       if (plate.isEmpty()) { flash(bell, 'wiggle'); ctx.say(makePhrase('emptyPlate')); return; }
       serving = true;
+      ctx.hintTarget = null; // nothing to show while the customer eats
       bell.classList.remove('ready');
       kitchenSfx.bell();
       const a = plate.el.getBoundingClientRect();
@@ -103,9 +107,7 @@ export async function round(ctx) {
         plate.content.style.opacity = String(1 - (i + 1) * 0.3);
         await sleep(600);
       }
-      const great = order && orderMatches(order, plate.counts);
-      if (great) { sfx.fanfare(); confetti(40); } else { sfx.good(); sparkle(who, 12); }
-      await ctx.say(makePhrase(great ? 'orderDone' : 'yum'));
+      await react(ctx, { who, bubble }, judge(plate, order, ingredients));
       await sleep(600);
       resolve();
     });

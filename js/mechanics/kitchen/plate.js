@@ -1,8 +1,10 @@
-// The plate a dish is built on, in its three modes (see js/data/kitchen.js):
-// 'stack' piles layers up, 'flat' scatters toppings on a pizza where they
-// land, 'pieces' makes sushi pieces and tops them.
+// The plate a dish is built on, in its four modes (see js/data/kitchen.js):
+// 'stack' piles layers up, 'flat' scatters toppings on a pizza (or in a bowl)
+// where they land, 'pieces' makes sushi pieces and tops them, 'skewer' slides
+// fruit onto a stick. The newer looks are in looks.js.
 import { h, randInt } from '../../core/ui.js';
 import { useStyle } from '../../core/style.js';
+import './looks.js';
 
 useStyle('kitchen-plate', `
 .k-plate { position: relative; width: min(46vw, 420px); aspect-ratio: 1.15; display: flex; align-items: flex-end; justify-content: center; }
@@ -63,7 +65,9 @@ export function makePlate(dish) {
   let pieces = [];
 
   if (dish.mode === 'flat') {
-    content = h('div', { class: 'k-pizza' });
+    content = h('div', { class: `k-pizza${dish.base ? ` k-${dish.base}` : ''}` });
+  } else if (dish.mode === 'skewer') {
+    content = h('div', { class: 'k-skewer' });
   } else if (dish.mode === 'pieces') {
     content = h('div', { class: 'k-board' });
   } else {
@@ -127,7 +131,14 @@ export function makePlate(dish) {
       const d = Math.abs(r.left + r.width / 2 - point.x);
       return !best || d < best.d ? { p, d } : best;
     }, null).p;
-    near.insertBefore(h('div', { class: `k-slice k-${ing.layer}` }), near.firstChild);
+    const slice = ing.layer ? h('div', { class: `k-slice k-${ing.layer}` }) : h('div', { class: 'k-slice k-emoji' }, ing.icon);
+    near.insertBefore(slice, near.firstChild);
+    return true;
+  }
+
+  function addSkewer(ing) {
+    if (content.children.length >= 7) return false;
+    content.append(h('span', { class: 'k-fruit' }, ing.icon));
     return true;
   }
 
@@ -139,7 +150,8 @@ export function makePlate(dish) {
     /** Returns false (and changes nothing) when it can't go on. */
     add(ing, point, tapped = false) {
       const ok = dish.mode === 'flat' ? addFlat(ing, point, tapped)
-        : dish.mode === 'pieces' ? addPiece(ing, point) : addStack(ing);
+        : dish.mode === 'pieces' ? addPiece(ing, point)
+          : dish.mode === 'skewer' ? addSkewer(ing) : addStack(ing);
       if (ok) count(ing);
       return ok;
     },

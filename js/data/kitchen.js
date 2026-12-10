@@ -1,7 +1,8 @@
 // The kitchen: dishes and their ingredients.
 // mode: 'stack' (layers pile up: burger, cake, ice cream), 'flat' (toppings land
 // where dropped on a round base: pizza), 'pieces' (each base makes a new piece,
-// toppings go on the pieces: sushi).
+// toppings go on the pieces: sushi), 'skewer' (each piece slides onto a stick:
+// fruit skewer). A flat dish may name its base look: base 'saladbowl' / 'soupbowl'.
 // An ingredient: { id, icon (emoji, or swatch colour), fr, ja, f (feminine l'…),
 //   layer: CSS look of its layer (stack/flat), topping: true (sits on top),
 //   base: true (pieces mode: makes a new piece), order: true (can be in an order) }
@@ -71,7 +72,80 @@ export const dishes = [
       I('wafer', '🍪', 'le biscuit', 'クッキー', { topping: true }),
     ],
   },
+  {
+    id: 'salad', e: '🥗', fr: 'la salade', ja: 'サラダ', mode: 'flat', base: 'saladbowl',
+    ingredients: [
+      I('lettuce', '🥬', 'la laitue', 'レタス', { layer: 'leaves', f: true }),
+      I('tomato', '🍅', 'la tomate', 'トマト', { topping: true, order: true }),
+      I('cucumber', '🥒', 'le concombre', 'きゅうり', { topping: true, order: true }),
+      I('carrot', '🥕', 'la carotte', 'にんじん', { topping: true, order: true }),
+      I('egg', '🥚', 'l’œuf', 'たまご', { topping: true, order: true }),
+      I('corn', '🌽', 'le maïs', 'コーン', { topping: true }),
+      I('olive', '🫒', 'l’olive', 'オリーブ', { topping: true, f: true }),
+    ],
+  },
+  {
+    id: 'pancakes', e: '🥞', fr: 'les crêpes', ja: 'パンケーキ', mode: 'stack',
+    ingredients: [
+      I('pancake', { swatch: '#e9b25f' }, 'la crêpe', 'パンケーキ', { layer: 'pancake', order: true }),
+      I('honey', '🍯', 'le miel', 'はちみつ', { layer: 'syrup' }),
+      I('butter', '🧈', 'le beurre', 'バター', { topping: true }),
+      I('strawberry', '🍓', 'la fraise', 'いちご', { topping: true, order: true }),
+      I('banana', '🍌', 'la banane', 'バナナ', { topping: true, order: true }),
+      I('blueberry', '🫐', 'la myrtille', 'ブルーベリー', { topping: true, order: true }),
+    ],
+  },
+  {
+    id: 'sandwich', e: '🥪', fr: 'le sandwich', ja: 'サンドイッチ', mode: 'stack',
+    ingredients: [
+      I('bread', '🍞', 'le pain', 'パン', { layer: 'bread' }),
+      I('ham', { swatch: '#f8a5b5' }, 'le jambon', 'ハム', { layer: 'ham', order: true }),
+      I('cheese', '🧀', 'le fromage', 'チーズ', { layer: 'cheese', order: true }),
+      I('salad', '🥬', 'la salade', 'レタス', { layer: 'salad', order: true }),
+      I('tomato', '🍅', 'la tomate', 'トマト', { layer: 'tomato', order: true }),
+      I('egg', '🍳', 'l’œuf', 'たまご', { layer: 'egg' }),
+    ],
+  },
+  {
+    id: 'soup', e: '🍲', fr: 'la soupe', ja: 'スープ', mode: 'flat', base: 'soupbowl',
+    ingredients: [
+      I('broth', { swatch: '#f4a340' }, 'le bouillon', 'スープ', { layer: 'broth' }),
+      I('carrot', '🥕', 'la carotte', 'にんじん', { topping: true, order: true }),
+      I('potato', '🥔', 'la pomme de terre', 'じゃがいも', { topping: true }),
+      I('broccoli', '🥦', 'le brocoli', 'ブロッコリー', { topping: true, order: true }),
+      I('pea', '🫛', 'le petit pois', 'まめ', { topping: true }),
+      I('mushroom', '🍄', 'le champignon', 'きのこ', { topping: true, order: true }),
+      I('onion', '🧅', 'l’oignon', 'たまねぎ', { topping: true }),
+    ],
+  },
+  {
+    id: 'skewer', e: '🍡', fr: 'la brochette de fruits', ja: 'フルーツ の くし', mode: 'skewer',
+    ingredients: [
+      I('strawberry', '🍓', 'la fraise', 'いちご', { order: true }),
+      I('banana', '🍌', 'la banane', 'バナナ', { order: true }),
+      I('grape', '🍇', 'le raisin', 'ぶどう', { order: true }),
+      I('kiwi', '🥝', 'le kiwi', 'キウイ', { order: true }),
+      I('pineapple', '🍍', 'l’ananas', 'パイナップル', { order: true }),
+      I('melon', '🍈', 'le melon', 'メロン'),
+      I('cherry', '🍒', 'la cerise', 'さくらんぼ'),
+    ],
+  },
 ];
+
+/**
+ * Silly things for the odd bowl: one of them sits next to the real
+ * ingredients, and a plate with it makes the customer laugh (kitchen/react.js).
+ * not: the dishes where it would not be odd.
+ */
+export const oddities = [
+  I('icecream', '🍦', 'la glace', 'アイス', { f: true, not: ['icecream', 'cake', 'pancakes', 'skewer'] }),
+  I('fish', '🐟', 'le poisson', 'おさかな', { not: ['sushi', 'soup', 'salad'] }),
+  I('candy', '🍬', 'le bonbon', 'キャンディ', { not: ['cake', 'icecream'] }),
+  I('lollipop', '🍭', 'la sucette', 'ペロペロキャンディ', { not: ['cake', 'icecream'] }),
+  I('chili', '🌶️', 'le piment', 'とうがらし', { not: ['pizza', 'soup'] }),
+  I('cookie', '🍪', 'le cookie', 'クッキー', { not: ['icecream', 'cake', 'pancakes'] }),
+  I('popcorn', '🍿', 'le pop-corn', 'ポップコーン', { not: [] }),
+].map((o) => ({ ...o, odd: true, topping: true }));
 
 /** The hungry customers. */
 export const customers = ['🐻', '🐼', '🐰', '🐶', '🐱', '🦊', '🐸', '🐵', '🐯', '🐨'];

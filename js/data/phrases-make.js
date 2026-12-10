@@ -11,6 +11,13 @@ const M = {
   yum: { fr: ['Miam miam ! C’est délicieux !', 'Miam ! Merci, chef !'], ja: ['もぐもぐ… おいしい！', 'おいしい！ ありがとう、シェフ！'] },
   myOrder: { fr: 'Voici ma commande :', ja: 'ちゅうもん です。' },
   orderDone: { fr: 'Exactement ma commande ! Bravo, chef !', ja: 'ちゅうもん どおり！ すごい シェフ！' },
+  // the customer's reaction to the plate (mechanics/kitchen/react.js)
+  love: { fr: ['Mon plat préféré ! Merci, chef !', 'Waouh ! Le meilleur du monde !'], ja: ['だいすきな りょうり！ ありがとう、シェフ！', 'わあ！ せかいいち おいしい！'] },
+  funny: {
+    fr: (o) => `Oh ! ${cap(countOf(o, 1))} ? Rigolo ! Miam quand même !`,
+    ja: (o) => `えっ、${o.ja}？ おもしろい！ でも おいしい！`,
+  },
+  more: { fr: ['Miam ! Encore un peu, s’il te plaît ?', 'C’est bon ! Juste un peu plus ?'], ja: ['おいしい！ もう すこし ちょうだい？', 'おいしい！ もっと たべたいな？'] },
   emptyPlate: { fr: 'L’assiette est vide ! Ajoute quelque chose.', ja: 'おさら が からっぽ！ なにか のせて ね。' },
   // dress-up
   dressIntro: { fr: 'Glisse les vêtements sur lui !', ja: 'ふく を きせて あげて ね！' },
@@ -26,6 +33,7 @@ const M = {
   bow: { fr: 'La révérence ! Bravo !', ja: 'おじぎ！ はくしゅ！' },
 };
 
+const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const COUNT_JA = ['', 'ひとつ', 'ふたつ', 'みっつ', 'よっつ', 'いつつ'];
 const COUNT_FR = ['', 'un', 'deux', 'trois', 'quatre', 'cinq'];
 
