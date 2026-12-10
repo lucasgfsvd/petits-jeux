@@ -1,7 +1,8 @@
-// Dinosaurs (js/mechanics/dino.js): tap the bouncing mode tile, then play
-// whichever way it opened — scratch the sand off the fossil with a finger
-// (dig), tap the eggs until they hatch (eggs), tap the right meal (feed),
-// stomp the feet (stomp). Everything but the dig keeps ctx.hintTarget current.
+// Dinosaurs (js/mechanics/dino.js): play whichever way it opened — scratch
+// the sand off the fossil with a finger (dig), tap the eggs until they hatch
+// (eggs), tap the right meal (feed), stomp the feet (stomp), carry the sponge
+// onto the glowing mud splat or tap the splat, by turns (bath). Everything but
+// the dig keeps ctx.hintTarget current.
 export const timeout = 45000;
 
 /** Zigzag rows across the fossil's box, a finger's width apart. */
@@ -30,6 +31,15 @@ async function scratch(hand) {
 
 export async function step(hand) {
   if (await scratch(hand)) return;
+  const sponge = await hand.one('.db-sponge');
+  const mud = sponge && (await hand.hint());
+  if (mud) {
+    const n = (hand.state.scrubs = (hand.state.scrubs || 0) + 1);
+    if (n % 2) await hand.drag(sponge, mud, { steps: 12 });
+    else await hand.tap(mud);
+    await hand.sleep(600);
+    return;
+  }
   await hand.tap(await hand.hint()); // mode tile, egg, meal card or foot
 }
 

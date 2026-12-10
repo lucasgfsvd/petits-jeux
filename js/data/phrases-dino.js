@@ -1,5 +1,5 @@
 // Sentences and words for the dinosaur games (eggs, meals, stomping race,
-// surprises), in each language. The dig itself uses phrases-fun.js.
+// bath, surprises), in each language. The dig itself uses phrases-fun.js.
 // Japanese avoids the particle は so the voice never reads it "ha".
 import { lang } from '../core/i18n.js';
 import { numbers } from './basics.js';
@@ -24,6 +24,9 @@ const D = {
   stompAsk: { fr: 'Tape sur les pieds pour courir !', ja: 'あし を たたいて はしろう！' },
   stompWin: { fr: (w) => `Arrivé ! Bravo ${w} !`, ja: (w) => `ゴール！ ${w}、 やったね！` },
   trip: { fr: 'Oh ! L’autre dinosaure a trébuché ! Badaboum !', ja: 'あっ！ もう いっぴき、 ころんだ！ どてーん！' },
+  // bath time
+  bathAsk: { fr: 'Lave le dinosaure avec l’éponge !', ja: 'スポンジ で きょうりゅう を あらって あげよう！' },
+  bathDone: { fr: (w) => `Tout propre ! Merci pour le bain, dit ${w} !`, ja: (w) => `ぴかぴか！ ${w}、 おふろ ありがとう！` },
   // surprises
   sneeze: { fr: 'Atchoum ! Le dinosaure a éternué !', ja: 'はっくしょん！ きょうりゅう が くしゃみ した！' },
   ptero: { fr: 'Un ptérodactyle passe ! Coucou !', ja: 'プテラノドン が とんできた！ やっほー！' },
@@ -59,4 +62,5 @@ export const dinoModes = [
   { id: 'eggs', pic: '🥚🐣', name: { fr: 'Les œufs', ja: 'たまご' } },
   { id: 'feed', pic: '🦕🌿', name: { fr: 'Le repas des dinosaures', ja: 'きょうりゅう の ごはん' } },
   { id: 'stomp', pic: '🦖🏁', name: { fr: 'La course des dinosaures', ja: 'きょうりゅう レース' } },
+  { id: 'bath', pic: '🦕🧽', name: { fr: 'Le bain des dinosaures', ja: 'きょうりゅう の おふろ' } },
 ];

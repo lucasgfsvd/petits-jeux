@@ -1,11 +1,16 @@
-// 🚀 Rocket: build it (4 parts), the astronaut gets in, fill the tank, press
-// the big button, count down 10 → 0 out loud, fly through the clouds into
-// space, touch the planets and friends, fly home and land.
+// 🚀 Rocket, two ways to play (no menu: the next way starts at once, the
+// corner button changes it, core/modes.js). The trip: build it (4 parts), the
+// astronaut gets in, fill the tank, press the big button, count down 10 → 0
+// out loud, fly through the clouds into space, touch the planets and friends.
+// The stars (rocket/stars.js): fly the rocket onto drifting stars. Both end
+// flying home and landing.
 import { h } from '../core/ui.js';
 import { useStyle } from '../core/style.js';
-import { funPhrase } from '../data/phrases-fun.js';
+import { playWay } from '../core/modes.js';
+import { funPhrase, rocketWays } from '../data/phrases-fun.js';
 import { buildRocket } from './rocket/build.js';
 import { countdownAndLaunch, visitSpace, land } from './rocket/flight.js';
+import { catchStars } from './rocket/stars.js';
 
 useStyle('rocket', `
 .rk-scene { position: relative; flex: 1; align-self: stretch; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow);
@@ -46,16 +51,25 @@ useStyle('rocket', `
 .rk-home.ready { animation: hint 1.2s infinite; }
 `);
 
-export async function round(ctx) {
-  const scene = h('div', { class: 'rk-scene' });
-  ctx.stage.append(scene);
+/** Build, launch, visit space; resolves with the rocket to land (or nothing when closed). */
+async function trip(ctx, scene) {
   ctx.ask(() => funPhrase('build'));
   const rocket = await buildRocket(ctx, scene);
-  if (!ctx.alive) return;
+  if (!ctx.alive) return null;
   await countdownAndLaunch(ctx, scene, rocket);
-  if (!ctx.alive) return;
+  if (!ctx.alive) return null;
   await visitSpace(ctx, scene, rocket);
-  if (!ctx.alive) return;
+  return rocket;
+}
+
+const PLAY = { trip, stars: catchStars };
+
+export async function round(ctx) {
+  const way = playWay(ctx, rocketWays, { key: 'way', colors: ['#bbdefb', '#fff9c4'] });
+  const scene = h('div', { class: 'rk-scene' });
+  ctx.stage.append(scene);
+  const rocket = await PLAY[way.id](ctx, scene);
+  if (!ctx.alive || !rocket) return;
   await land(ctx, scene, rocket);
   await ctx.right(null);
 }

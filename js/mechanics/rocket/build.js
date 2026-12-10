@@ -11,7 +11,7 @@ import { makeDraggable } from '../../core/grab.js';
 import { hits } from '../../core/drag.js';
 
 const ST = 'stroke="#37474f" stroke-width="4" stroke-linejoin="round"';
-const PARTS = {
+export const PARTS = { // also the ship of rocket/stars.js
   nose: `<svg viewBox="0 0 120 90"><polygon points="30,90 90,90 60,4" fill="#e53935" ${ST}/></svg>`,
   window: `<svg viewBox="0 0 120 80"><rect x="30" y="0" width="60" height="80" fill="#eceff1" ${ST}/><circle cx="60" cy="40" r="18" fill="#4fc3f7" ${ST}/><circle cx="54" cy="34" r="5" fill="#fff"/></svg>`,
   tank: `<svg viewBox="0 0 120 90"><rect x="30" y="0" width="60" height="90" fill="#eceff1" ${ST}/><rect x="30" y="20" width="60" height="14" fill="#1e88e5"/><rect x="30" y="56" width="60" height="14" fill="#1e88e5"/></svg>`,

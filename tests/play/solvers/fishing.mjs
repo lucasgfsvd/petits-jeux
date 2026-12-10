@@ -13,7 +13,7 @@ function targets(ctx) {
     const keyOf = (it) => it.e || colors.find((c) => c.id === it.color)?.hex;
     const said = ctx._prompt ? ctx._prompt() : '';
     const named = catches.filter((it) => said.includes(word(it))).sort((a, b) => word(b).length - word(a).length)[0];
-    const order = ctx.opts.mode === 'order';
+    const order = ctx.opts.mode === 'order' || !!sea.querySelector('.fs-seal');
     const ok = (it) => (!order ? true : named ? it.id === named.id : it.fish);
     const s = sea.getBoundingClientRect();
     const hook = sea.querySelector('.fish-hook').getBoundingClientRect();
@@ -29,6 +29,8 @@ function targets(ctx) {
 }
 
 export async function step(hand) {
+  const seal = await hand.one('.fs-seal.ask');
+  if (seal) return hand.tap(seal);
   const list = await hand.ctx(targets);
   if (!list) return hand.sleep(200);
   if (!list.length) return hand.sleep(300); // wait for one to swim into view
