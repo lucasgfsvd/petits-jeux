@@ -1,6 +1,6 @@
 // The parent page: opened by holding a world button for 2 s. Lists the games
 // by time played and by quick exits (js/core/playlog.js), and has the voice
-// switch. Written for adults: text is fine here, the children never need it.
+// and music switches. Written for adults: text is fine here, the children never need it.
 import { h } from './core/ui.js';
 import { tr } from './core/i18n.js';
 import { get, set } from './core/store.js';
@@ -38,10 +38,12 @@ export function renderParent(root, games, back) {
   const log = playLog();
   const draw = () => renderParent(root, games, back);
   const voiceOn = get('voice') !== false;
+  const musicOn = get('music') !== false; // the background music (core/music.js)
   root.replaceChildren(h('div', { class: 'parent' },
     h('h1', {}, h('button', { class: 'pback', 'aria-label': 'back', onclick: back }, '⬅️'), T('title')),
     h('p', {},
       h('button', { class: 'pbtn pvoice', onclick: () => { set('voice', !voiceOn); draw(); } }, `🔊 ${T('voice')} : ${voiceOn ? T('on') : T('off')}`),
+      h('button', { class: 'pbtn pmusic', onclick: () => { set('music', !musicOn); draw(); } }, `🎵 ${T('music')} : ${musicOn ? T('on') : T('off')}`),
       h('button', { class: 'pbtn', onclick: () => { clearLog(); draw(); } }, T('clear'))),
     log.length ? [
       h('h2', {}, T('byTime')), table([...log].sort((a, b) => b.seconds - a.seconds), nameOf),

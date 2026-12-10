@@ -1,4 +1,5 @@
-// Small persistent store (language, stars per game). Survives offline;
+// Small persistent store (language, stars per game, the parent's voice and
+// music switches: 'voice' / 'music', on unless false). Survives offline;
 // falls back to memory when storage is blocked.
 const KEY = 'petits-jeux-v1';
 let state = { lang: 'fr', stars: {} };

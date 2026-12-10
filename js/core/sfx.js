@@ -21,6 +21,9 @@ export function soundOut() {
   return bus;
 }
 
+/** The bus now in use (null after stopAllSound), without counting a sound (core/music.js). */
+export const soundBus = () => bus;
+
 /** Silence everything playing or scheduled now (a game was closed). */
 export function stopAllSound() {
   if (!bus) return;

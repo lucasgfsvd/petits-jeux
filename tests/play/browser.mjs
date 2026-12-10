@@ -52,7 +52,8 @@ export async function newPage(browser, lang, world) {
   await context.addInitScript(([l, w]) => {
     // wayStart: games with several ways to play start on a different one per language/world (core/modes.js)
     const wayStart = l === 'ja' ? (w === 'big' ? 2 : 1) : 0;
-    try { localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {}, wayStart })); } catch { /* ignore */ }
+    // music: false — the background loop (core/music.js) would count as a reaction to every touch
+    try { localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {}, wayStart, music: false })); } catch { /* ignore */ }
   }, [lang, world]);
   // Files come straight from the repo: python's http.server resets connections
   // when several pages load their ~100 modules at once. Set SERVE=http to use BASE.
