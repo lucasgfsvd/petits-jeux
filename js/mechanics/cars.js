@@ -1,6 +1,7 @@
 // Toy: the car town. Drive any vehicle anywhere (several fingers at once);
 // a tap honks its own sound and says its name. Missions keep coming: a fire,
 // a thief, children waiting… drive the right vehicle there for a medal.
+// Day and night alternate on each opening; the corner button switches.
 import { h, flash } from '../core/ui.js';
 import { addRoamer } from '../core/roam.js';
 import { useStyle } from '../core/style.js';
@@ -13,6 +14,7 @@ import { numbers } from '../data/basics.js';
 import { VEHICLES } from '../data/town.js';
 import { drawTown } from './cars/town.js';
 import { startMissions } from './cars/missions.js';
+import { startDayNight } from './cars/night.js';
 
 useStyle('cars', `
 .town .roam span { font-size: clamp(42px, 8vmin, 74px); }
@@ -48,11 +50,13 @@ export function round(ctx) {
     });
     if (v.filter) el.firstChild.style.filter = v.filter;
     if (v.badge) el.append(h('div', { class: 'bd' }, v.badge));
+    if (!v.left) el.classList.add('face-r'); // headlights at night go in front
     el.dataset.vehicle = v.id;
     cars.set(v.id, el);
   }
 
   missions = startMissions(ctx, town, cars, reward);
+  startDayNight(ctx, town.el, (time) => missions.setTime(time));
   ctx.ask(() => toyPhrase('cars'));
   return new Promise(() => {});
 }

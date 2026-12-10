@@ -1,12 +1,14 @@
 // Draws the car town: grass, roads with a roundabout, the river and its
 // bridges, the railway (a train loops on it by itself), the runway (the
-// plane takes off when touched), buildings that say their name, scenery.
+// plane takes off when touched), buildings that say their name, scenery,
+// street lamps and the night sky (lit by the class .night, cars/night.js).
 import { h, flash } from '../../core/ui.js';
 import { useStyle } from '../../core/style.js';
 import { honk } from '../../core/horns.js';
 import { word } from '../../core/i18n.js';
 import { phrase } from '../../data/phrases.js';
 import { ROADS, BUILDINGS, DECOR, vehicleWord } from '../../data/town.js';
+import { drawNightThings } from './night.js';
 
 const ROAD = 7; // road width, % of the town's height (horizontal) / width (vertical)
 
@@ -87,6 +89,7 @@ function takeOff(el) {
 export function drawTown(ctx) {
   const town = h('div', { class: 'town' });
   roads(town);
+  drawNightThings(town);
   const buildings = new Map();
   for (const b of BUILDINGS) {
     const el = h('button', { class: 't-bld', 'data-tap': '', style: { left: pct(b.x), top: pct(b.y) } }, b.e,

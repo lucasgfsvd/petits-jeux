@@ -34,11 +34,15 @@ export function nextOf(ctx, items, key = 'mode') {
     const forced = !s && ctx.start?.[key] && items.find((m) => m.id === ctx.start[key]);
     const lastId = s ? s.item.id : remembered(ctx)?.[key];
     const i = items.findIndex((m) => m.id === lastId);
-    const item = forced || items[(i + 1) % items.length];
-    st[key] = { item, level: ctx.level };
-    remember(ctx, { ...(remembered(ctx) || {}), [key]: item.id });
+    setNow(ctx, forced || items[(i + 1) % items.length], key);
   }
   return st[key].item;
+}
+
+/** Switch to item in place (no restart); the next opening takes the one after it. */
+export function setNow(ctx, item, key = 'mode') {
+  (ctx._modes ||= {})[key] = { item, level: ctx.level };
+  remember(ctx, { ...(remembered(ctx) || {}), [key]: item.id });
 }
 
 /** Show the pictures over the stage; resolves with the touched item. */

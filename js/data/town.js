@@ -1,5 +1,6 @@
 // The car town's map, in percent of the town (so it fits landscape and
-// portrait): roads, river, buildings, vehicles and the mission list.
+// portrait): roads, river, buildings, vehicles, street lamps and the night
+// sky. The missions are in town-missions.js.
 import { vehicles as baseVehicles } from './words-things.js';
 
 const W = (fr, ja) => ({ fr, ja });
@@ -64,19 +65,8 @@ export const VEHICLES = [
   V('smallplane', '🛩️', 88, 22, false), V('helicopter', '🚁', 40, 6), V('rocket', '🚀', 96, 88, false),
 ];
 
-// The thief runs along the roads, round and round, until caught.
-export const THIEF_ROUTE = [[94, 46], [84, 46], [84, 74], [48, 74], [48, 30], [22, 30], [22, 74], [48, 74], [48, 30], [84, 30], [84, 46]];
+// Street lamps on the road sides [x, y]: posts by day, lit at night.
+export const LAMPS = [[15, 25], [31, 25], [41, 25], [76, 25], [96, 25], [14, 69], [38, 69], [56, 69], [78, 69], [96, 69], [26, 40], [52, 62]];
 
-// Missions. at: a building id (or [x, y]); marker: what appears there;
-// vehicle: who must come; to: where the vehicle then brings it (or null).
-const M = (id, vehicle, at, marker, to = null, extra = {}) => ({ id, vehicle, at, marker, to, ...extra });
-export const MISSIONS = [
-  M('fire', 'firetruck', ['house1', 'house2', 'shop1', 'shop2', 'house3', 'house4'], '🔥', null, { effect: 'spray' }),
-  M('thief', 'police', 'shop1', '🦹', 'police', { moving: true }),
-  M('hurt', 'ambulance', [[42, 54], [12, 54]], '🤕', 'hospital'),
-  M('breakdown', 'towtruck', [[36, 74], [75, 30]], '🚙', 'garage', { badge: '💥' }),
-  M('trash', 'garbage', ['shop2', 'house2', 'house4'], '🗑️', null, { effect: 'collect' }),
-  M('school', 'schoolbus', 'busstop', '🧒', 'school', { badge: '👧' }),
-  M('letters', 'postvan', ['house3', 'house1', 'house4'], '✉️', 'post'),
-  M('harbour', 'boat', 'harbour', '🧍‍♀️', null, { effect: 'board' }),
-];
+// The night sky's moon and stars (decor, night only): [emoji, x, y].
+export const NIGHT_SKY = [['🌙', 66, 7], ['✨', 18, 5], ['✨', 46, 18], ['✨', 60, 24], ['✨', 79, 36], ['✨', 4, 38], ['✨', 30, 52]];
