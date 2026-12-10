@@ -40,7 +40,7 @@ async function solveRound(hand, solver, n) {
     await sleep(150);
   }
   // a full star: wait for the big win to end and the dots to empty
-  if (start === 4 && !(await until(() => hand.dots().then((d) => d === 0), 6000))) throw new Error('dots did not reset after the star');
+  if (start === 4 && !(await until(() => hand.dots().then((d) => d === 0), 12000))) throw new Error('dots did not reset after the star'); // a star: celebration + gift (+ a landing or a full page: longer)
 }
 
 /** → { mech, status: 'ok'|'fail'|'none', why, rounds } */
