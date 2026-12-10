@@ -6,6 +6,7 @@ import { sparkle } from '../core/celebrate.js';
 import { useStyle } from '../core/style.js';
 import { word } from '../core/i18n.js';
 import { phrase } from '../data/phrases.js';
+import { backdrop } from './backdrop/backdrop.js';
 
 useStyle('memory', `
 .mem-field { flex: 1; align-self: stretch; display: grid; place-items: center; }
@@ -40,6 +41,7 @@ export function round(ctx) {
   const pairs = Math.min(ctx.lv(ctx.opts.pairs || [2, 3, 4]), pool.length);
   const deck = shuffle(sample(pool, pairs).flatMap((it) => [it, it]));
   const field = h('div', { class: 'mem-field' });
+  backdrop(ctx, 'picnic');
   ctx.stage.append(field);
   const r = field.getBoundingClientRect();
   const { cols, s } = layout(deck.length, r.width, r.height);

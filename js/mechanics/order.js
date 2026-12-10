@@ -6,6 +6,7 @@ import { useStyle } from '../core/style.js';
 import { word } from '../core/i18n.js';
 import { numbers } from '../data/basics.js';
 import { phrase } from '../data/phrases.js';
+import { backdrop } from './backdrop/backdrop.js';
 
 useStyle('order', `
 .ord-field { position: relative; flex: 1; align-self: stretch; }
@@ -16,7 +17,9 @@ useStyle('order', `
   box-shadow: var(--shadow); transition: transform .2s, opacity .3s;
 }
 .ord-bubble.done, .ord-size.done { opacity: .35; transform: scale(.85); }
-.ord-row { flex: 1; align-self: stretch; display: flex; justify-content: center; align-items: center; gap: 14px; }
+/* sizes: the pictures stand on a wooden shelf */
+.ord-row { align-self: stretch; margin: 0 5%; padding: 0 16px; display: flex; justify-content: center; align-items: flex-end; gap: 14px;
+  border-bottom: 16px solid #cfa775; border-radius: 0 0 6px 6px; box-shadow: 0 8px 0 rgba(93,64,55,.12); }
 .ord-size { line-height: 1; transition: transform .2s, opacity .3s; padding: 6px; min-width: 88px; min-height: 88px; display: grid; place-items: center; }
 `);
 
@@ -88,5 +91,7 @@ async function sizesRound(ctx, max) {
 
 export function round(ctx) {
   const max = ctx.lv(ctx.opts.max || [3, 4, 5]);
-  return ctx.opts.mode === 'sizes' ? sizesRound(ctx, max) : numbersRound(ctx, max);
+  const sizes = ctx.opts.mode === 'sizes';
+  backdrop(ctx, sizes ? 'room' : 'stairs');
+  return sizes ? sizesRound(ctx, max) : numbersRound(ctx, max);
 }

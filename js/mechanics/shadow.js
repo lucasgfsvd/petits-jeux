@@ -8,6 +8,7 @@ import { word } from '../core/i18n.js';
 import { phrase } from '../data/phrases.js';
 import { sfx } from '../core/sfx.js';
 import { useStyle } from '../core/style.js';
+import { backdrop } from './backdrop/backdrop.js';
 
 useStyle('shadow', `
 .sh-row { display: flex; justify-content: center; gap: clamp(14px, 3vw, 36px); flex-wrap: wrap; width: 100%; }
@@ -27,6 +28,7 @@ export async function round(ctx) {
   const items = sample(pool, n);
   const slots = items.map((it) => h('div', { class: 'sh-slot' }, visual(it)));
   const pieces = items.map((it) => speakable(h('div', { class: 'sh-piece' }, visual(it)), word(it)));
+  backdrop(ctx, 'theatre');
   ctx.stage.append(
     h('div', { class: 'sh-row' }, ...shuffle(slots)),
     h('div', { class: 'sh-row' }, ...shuffle(pieces)),

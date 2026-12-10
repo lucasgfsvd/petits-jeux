@@ -7,6 +7,7 @@ import { useStyle } from '../core/style.js';
 import { word } from '../core/i18n.js';
 import { phrase } from '../data/phrases.js';
 import { makeDraggable } from '../core/grab.js';
+import { backdrop } from './backdrop/backdrop.js';
 
 useStyle('hide', `
 .hide-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 20px; }
@@ -19,13 +20,18 @@ useStyle('hide', `
 .hide-spot.hidden .hide-animal { transform: translateY(0); }
 .hide-bush {
   position: absolute; left: -6%; right: -6%; bottom: 0; height: 56%; z-index: 1;
-  background: radial-gradient(circle at 30% 30%, #81c784, #43a047 60%, #2e7d32);
+  background: var(--leaves), radial-gradient(circle at 30% 30%, #81c784, #43a047 60%, #2e7d32);
   border-radius: 50% 50% 22% 22% / 62% 62% 22% 22%; box-shadow: inset 0 -12px 0 rgba(0,0,0,.15);
 }
 .hide-bush::before, .hide-bush::after {
   content: ''; position: absolute; top: -18%; width: 46%; height: 60%; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #81c784, #43a047 70%);
+  background: var(--leaves), radial-gradient(circle at 40% 35%, #81c784, #43a047 70%);
 }
+.hide-spot { /* leaf clumps: light tufts on top, shade between them */
+  --leaves: radial-gradient(circle at 24% 30%, rgba(200,230,201,.55), transparent 16%), radial-gradient(circle at 62% 22%, rgba(200,230,201,.5), transparent 14%),
+  radial-gradient(circle at 44% 52%, rgba(165,214,167,.45), transparent 15%), radial-gradient(circle at 80% 46%, rgba(165,214,167,.4), transparent 13%),
+  radial-gradient(circle at 34% 72%, rgba(27,94,32,.28), transparent 15%), radial-gradient(circle at 70% 76%, rgba(27,94,32,.25), transparent 14%); }
+.hide-spot::before { content: ''; position: absolute; left: -2%; right: -2%; bottom: -12px; height: 26px; border-radius: 50%; background: rgba(51,105,30,.22); }
 .hide-bush { transition: translate .3s ease-out; }
 .hide-spot.pushing .hide-bush { transition: none; }
 .hide-bush::before { left: 4%; }
@@ -38,6 +44,7 @@ export async function round(ctx) {
   const target = freshTarget(ctx, pool);
   const animals = shuffle([target, ...sample(pool, count - 1, [target])]);
   const row = h('div', { class: 'hide-row' });
+  backdrop(ctx, 'garden');
   ctx.stage.append(row);
 
   const spots = animals.map((a) => {

@@ -11,7 +11,7 @@ gems, castles…).
 | `icons/stickers/kpop/*.webp`, `game/`, `cute/`, `food/`, `cars/` | Sticker packs (3D style), resized to 192 px and converted to WebP | Microsoft Fluent Emoji, https://github.com/microsoft/fluentui-emoji (folder `assets/<name>/3D/`) | MIT License, Copyright (c) Microsoft Corporation |
 | `icons/stickers/kpop/lightstick-heart.svg`, `lightstick-star.svg` | Light sticks | Drawn for Petits Jeux | Original to this repository |
 | `icons/coloring/*.svg` | Colouring-page line art (only `width`/`height` attributes added) | OpenMoji, https://openmoji.org (files from https://github.com/hfg-gmuend/openmoji, `black/svg/`) | CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ |
-| `icons/scenes/*.svg` | Background scenes | Drawn for Petits Jeux | Original to this repository |
+| `icons/scenes/*.svg` | Background scenes (studio, and behind the plain games: `paddock`, `garden`, `seasons`, `theatre`, `picnic`, `stairs`, `room`) | Drawn for Petits Jeux | Original to this repository |
 
 ## Fluent Emoji MIT licence
 
