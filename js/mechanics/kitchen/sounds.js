@@ -10,7 +10,8 @@ function tone(f, at, dur, vol, type = 'sine') {
   const g = ac.createGain();
   o.type = type;
   o.frequency.setValueAtTime(f, t);
-  g.gain.setValueAtTime(vol, t);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.005); // a soft start, no click
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(soundOut());
   o.start(t);
@@ -26,7 +27,8 @@ function slide(f1, f2, at, dur, vol) {
   o.type = 'sine';
   o.frequency.setValueAtTime(f1, t);
   o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-  g.gain.setValueAtTime(vol, t);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.005); // a soft start, no click
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.05);
   o.connect(g).connect(soundOut());
   o.start(t);

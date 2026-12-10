@@ -46,7 +46,7 @@ export const trainSfx = {
     for (const at of [0, 0.5]) { tone(740, at, 0.42, 0.09, 'triangle'); tone(932, at, 0.42, 0.07, 'triangle'); }
   },
   chug() { noise(0, 0.12, 0.35, 700); },
-  clack() { tone(1200, 0, 0.05, 0.12, 'square'); tone(500, 0.04, 0.12, 0.12, 'triangle'); },
+  clack() { tone(1200, 0, 0.05, 0.09, 'triangle'); tone(500, 0.04, 0.12, 0.12, 'triangle'); },
   brake() { noise(0, 0.6, 0.25, 3000, 'highpass'); },
   hop() { tone(500, 0, 0.18, 0.12, 'sine', 500); },
 };

@@ -12,7 +12,8 @@ function tone(f, at, dur, vol, type = 'sine', slide = 0) {
   o.type = type;
   o.frequency.setValueAtTime(f, t);
   if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), t + dur);
-  g.gain.setValueAtTime(vol, t);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.005); // a soft start, no click
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(out);
   o.start(t);
@@ -50,5 +51,5 @@ export const choreSfx = {
   shake() { noise(0, 0.08, 0.3, 4000, 'highpass'); noise(0.1, 0.08, 0.3, 4000, 'highpass'); },
   bloom() { [784, 988, 1175].forEach((f, i) => tone(f, i * 0.07, 0.25, 0.1, 'triangle')); },
   ding() { tone(1568, 0, 0.9, 0.14); tone(2093, 0.12, 0.8, 0.1); },
-  door() { tone(220, 0, 0.12, 0.1, 'square', -80); },
+  door() { tone(220, 0, 0.12, 0.1, 'triangle', -80); },
 };

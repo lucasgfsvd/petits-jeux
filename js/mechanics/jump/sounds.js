@@ -21,9 +21,9 @@ function tone(freq, { at = 0, dur = 0.15, type = 'triangle', vol = 0.12, to = nu
 }
 
 export const jumpSfx = {
-  jump: () => tone(330, { dur: 0.16, type: 'square', vol: 0.05, to: 700 }),
+  jump: () => tone(330, { dur: 0.16, type: 'triangle', vol: 0.07, to: 700 }),
   star: () => { tone(1175, { dur: 0.08 }); tone(1568, { at: 0.06, dur: 0.16 }); },
-  box: () => tone(150, { dur: 0.12, type: 'square', vol: 0.08, to: 90 }),
+  box: () => tone(150, { dur: 0.12, type: 'triangle', vol: 0.09, to: 90 }),
   pop: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, { at: i * 0.06, dur: 0.14, vol: 0.1 })),
   boing: () => { tone(260, { dur: 0.12, type: 'sine', vol: 0.25, to: 520 }); tone(520, { at: 0.11, dur: 0.22, type: 'sine', vol: 0.2, to: 200 }); },
   bump: () => tone(300, { dur: 0.25, type: 'sine', vol: 0.15, to: 180 }),

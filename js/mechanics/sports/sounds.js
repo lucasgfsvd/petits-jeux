@@ -50,8 +50,8 @@ export const sports = {
   splash: () => noise({ dur: 0.5, vol: 0.35, from: 2500, to: 400, q: 0.8 }),
   boost: () => { tone(200, { dur: 0.6, type: 'sawtooth', to: 1200, vol: 0.08 }); noise({ dur: 0.6, from: 500, to: 4000, vol: 0.15 }); },
   ding: () => { tone(1318, { dur: 0.15, type: 'triangle' }); tone(1760, { at: 0.08, dur: 0.2, type: 'triangle' }); },
-  bump: () => { tone(120, { dur: 0.18, type: 'square', vol: 0.1, to: 60 }); },
-  beep: (go = false) => tone(go ? 880 : 440, { dur: go ? 0.6 : 0.25, type: 'square', vol: 0.08 }),
+  bump: () => { tone(120, { dur: 0.18, type: 'triangle', vol: 0.11, to: 60 }); },
+  beep: (go = false) => tone(go ? 880 : 440, { dur: go ? 0.6 : 0.25, type: 'triangle', vol: 0.09 }),
   kick: () => { tone(150, { dur: 0.12, type: 'sine', vol: 0.3, to: 50 }); noise({ dur: 0.08, vol: 0.15, from: 1500, to: 600 }); },
   cheer: () => {
     noise({ dur: 2.2, vol: 0.25, from: 600, to: 1400, q: 0.5 });
@@ -61,7 +61,7 @@ export const sports = {
   whistle: () => { tone(2100, { dur: 0.25, vol: 0.08 }); tone(2100, { at: 0.3, dur: 0.5, vol: 0.08 }); },
   bounce: () => tone(110, { dur: 0.15, type: 'sine', vol: 0.3, to: 70 }),
   swish: () => noise({ dur: 0.35, vol: 0.25, type: 'highpass', from: 2000, to: 6000 }),
-  clank: () => { tone(620, { dur: 0.3, type: 'square', vol: 0.06 }); tone(910, { dur: 0.25, type: 'square', vol: 0.04 }); },
+  clank: () => { tone(620, { dur: 0.3, type: 'triangle', vol: 0.07 }); tone(910, { dur: 0.25, type: 'triangle', vol: 0.045 }); },
 };
 
 /** A continuous kart engine. set(speed 0…1.5) changes its pitch; stop() ends it. */
