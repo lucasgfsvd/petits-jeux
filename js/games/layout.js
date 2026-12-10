@@ -18,7 +18,7 @@ export const SHELVES = [
 export const CONTINUE = { id: 'continue', icon: '⏯️', name: { fr: 'On continue', ja: 'つづき' }, size: 3 };
 
 /** "Listen, pick the right one" games (and bags of them): under a quarter of a home's cards (smoke checks it). */
-export const QUIZ_MECHS = new Set(['bag', 'seek', 'pick', 'arith', 'firstsound', 'read', 'pattern', 'missing', 'whenday', 'week',
+export const QUIZ_MECHS = new Set(['bag', 'geo', 'seek', 'pick', 'arith', 'firstsound', 'read', 'pattern', 'missing', 'whenday', 'week',
   'nextitem', 'inorder', 'calendar', 'clock', 'trays', 'order', 'basket', 'bigsmall', 'compare', 'same', 'odd', 'count']);
 
 /** At most this many cards on a world's home (the Continue row included). */
@@ -28,20 +28,20 @@ const F = (id, icon, fr, ja, games) => ({ folder: true, id, icon, name: { fr, ja
 
 export const LAYOUT = {
   small: {
-    play: ['jump', 'cars', 'fishing', 'dino', 'balloons', 'kart', 'football', 'basketball', 'dance', 'pet', 'memory',
-      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['train', 'maze', 'rocket', 'simon-floor', 'simon-music', 'chores',
-        'farm', 'zoo', 'xylophone', 'drums', 'sounds', 'stars', 'feed', 'puzzle', 'myclock', 'days-song', 'lava'])],
+    play: ['jump', 'cars', 'fishing', 'dino', 'balloons', 'lava', 'hotcold', 'flytrip', 'kart', 'football', 'pet',
+      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['basketball', 'dance', 'memory', 'train', 'maze', 'rocket', 'simon-floor',
+        'simon-music', 'chores', 'farm', 'zoo', 'xylophone', 'drums', 'sounds', 'stars', 'feed', 'puzzle', 'myclock', 'days-song'])],
     stories: ['stories'],
     create: ['studio', 'kitchen', 'dressup', 'blocks'],
     learn: ['find', 'bag-numbers', 'bag-think', 'bag-time'],
   },
   big: {
-    play: ['kart', 'football', 'basketball', 'rocket', 'money', 'jump', 'cars', 'fishing', 'dino', 'dance', 'train',
-      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['pet', 'maze', 'memory', 'simon-floor', 'simon-music', 'chores',
-        'balloon-numbers', 'balloon-letters', 'farm', 'zoo', 'puzzle', 'drums', 'color-in', 'shadows', 'missing', 'myclock',
-        'mycalendar', 'days-song', 'months-song', 'lava'])],
+    play: ['kart', 'football', 'basketball', 'rocket', 'money', 'lava', 'hotcold', 'flytrip', 'jump', 'cars', 'train',
+      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['dance', 'fishing', 'dino', 'dressup', 'pet', 'maze', 'memory', 'simon-floor',
+        'simon-music', 'chores', 'balloon-numbers', 'balloon-letters', 'farm', 'zoo', 'puzzle', 'drums', 'color-in', 'shadows',
+        'missing', 'myclock', 'mycalendar', 'days-song', 'months-song'])],
     stories: ['stories'],
-    create: ['studio', 'kitchen', 'dressup', 'blocks'],
-    learn: ['find', 'bag-numbers', 'bag-letters', 'bag-time'],
+    create: ['studio', 'kitchen', 'blocks'],
+    learn: ['geo', 'find', 'bag-numbers', 'bag-letters', 'bag-time'],
   },
 };

@@ -97,4 +97,5 @@ export const bigGames = [
   G('hotcold', '🌡️', 'Chaud ou froid', 'あつい？ つめたい？', 'hotcold', { world: 'big', places: [5, 6, 6, 7, 8, 8], decoys: [1, 1, 2, 2, 2, 2], scenes: [2, 3, 3, 3, 3, 3] }),
   // My trip by plane: fly to a place on the map, a stamp in the passport
   G('flytrip', '🧳', 'Mon voyage en avion', 'ひこうき の たび', 'flytrip', { big: true }),
+  G('geo', '🗺️', 'Les pays', 'せかい の くに', 'geo', {}),
 ];
