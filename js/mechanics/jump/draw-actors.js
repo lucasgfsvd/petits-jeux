@@ -78,8 +78,9 @@ function cloud(g, X, Y, T) {
   g.fill();
 }
 
-// The hero: a small orange fox with a white-tipped tail and a blue scarf.
-function fox(g, X, Y, T, hr, t) {
+// The hero: a small orange fox with a white-tipped tail and a blue scarf
+// (also the dancer of a star celebration, core/celebrations/fox-dance.js).
+export function fox(g, X, Y, T, hr, t) {
   const air = !hr.on && hr.state === 'play';
   const step = air ? 0.6 : Math.sin(hr.walk * 4.2);
   const hop = hr.state === 'goal' ? Math.abs(Math.sin(t * 6)) * T * 0.35 : 0;
