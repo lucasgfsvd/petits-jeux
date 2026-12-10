@@ -93,4 +93,5 @@ export const bigGames = [
   // Build a tower up to the star; lead an animal through a maze
   G('blocks', '🧱', 'Les cubes', 'つみき', 'blocks', { goal: [5, 5, 6, 6, 7, 7] }),
   G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'big' }),
+  G('hotcold', '🌡️', 'Chaud ou froid', 'あつい？ つめたい？', 'hotcold', { world: 'big', places: [5, 6, 6, 7, 8, 8], decoys: [1, 1, 2, 2, 2, 2], scenes: [2, 3, 3, 3, 3, 3] }),
 ];
