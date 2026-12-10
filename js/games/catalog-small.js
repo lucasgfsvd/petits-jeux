@@ -79,4 +79,7 @@ export const smallGames = [
   // A pet to look after (feed, wash, bed) and a train set (lay the track, the train runs)
   G('pet', '🐶', 'Mon animal', 'ペット', 'pet', { big: false }),
   G('train', '🚂', 'Le train', 'きしゃ', 'train', { big: false }),
+  // Build a tower up to the star; lead an animal through a maze
+  G('blocks', '🧱', 'Les cubes', 'つみき', 'blocks', { goal: [3, 3, 4, 4, 5, 5] }),
+  G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'small' }),
 ];

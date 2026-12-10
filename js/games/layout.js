@@ -28,19 +28,20 @@ const F = (id, icon, fr, ja, games) => ({ folder: true, id, icon, name: { fr, ja
 
 export const LAYOUT = {
   small: {
-    play: ['jump', 'cars', 'fishing', 'dino', 'balloons', 'kart', 'football', 'basketball', 'dance', 'memory',
-      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['rocket', 'simon-floor', 'simon-music', 'chores', 'farm', 'zoo',
-        'xylophone', 'sounds', 'stars', 'feed', 'puzzle', 'myclock', 'days-song'])],
+    play: ['jump', 'cars', 'fishing', 'dino', 'balloons', 'kart', 'football', 'basketball', 'dance', 'pet', 'memory',
+      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['train', 'maze', 'rocket', 'simon-floor', 'simon-music', 'chores',
+        'farm', 'zoo', 'xylophone', 'drums', 'sounds', 'stars', 'feed', 'puzzle', 'myclock', 'days-song'])],
     stories: ['stories'],
-    create: ['studio', 'kitchen', 'dressup', 'drums'],
+    create: ['studio', 'kitchen', 'dressup', 'blocks'],
     learn: ['find', 'bag-numbers', 'bag-think', 'bag-time'],
   },
   big: {
-    play: ['kart', 'football', 'basketball', 'rocket', 'money', 'jump', 'cars', 'fishing', 'dino', 'dance', 'memory',
-      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['simon-floor', 'simon-music', 'chores', 'balloon-numbers', 'balloon-letters',
-        'farm', 'zoo', 'puzzle', 'drums', 'shadows', 'missing', 'myclock', 'mycalendar', 'days-song', 'months-song'])],
+    play: ['kart', 'football', 'basketball', 'rocket', 'money', 'jump', 'cars', 'fishing', 'dino', 'dance', 'train',
+      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['pet', 'maze', 'memory', 'simon-floor', 'simon-music', 'chores',
+        'balloon-numbers', 'balloon-letters', 'farm', 'zoo', 'puzzle', 'drums', 'color-in', 'shadows', 'missing', 'myclock',
+        'mycalendar', 'days-song', 'months-song'])],
     stories: ['stories'],
-    create: ['studio', 'color-in', 'kitchen', 'dressup'],
+    create: ['studio', 'kitchen', 'dressup', 'blocks'],
     learn: ['find', 'bag-numbers', 'bag-letters', 'bag-time'],
   },
 };
