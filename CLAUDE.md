@@ -15,3 +15,4 @@ Offline PWA of learning games for two small children (3 and 5) on an iPad mini, 
 - **After any file change run `node scripts/build-precache.mjs`**: it stamps the version into `sw.js`, which is how installed iPads notice and download the update (`js/core/updates.js`; tested by `tests/update.mjs`).
 - Tests open games through `window.__pj.open(id)` / `__pj.ids(world)` (js/app.js), not by clicking tiles.
 - Gates: `node tests/smoke.mjs` (needs `python3 -m http.server 8765`) and `node scripts/check-file-sizes.mjs`; `node tests/play.mjs [id]` proves every game can be played (solves rounds with real taps/drags; a new mechanic needs `tests/play/solvers/<mech>.mjs` unless it keeps `ctx.hintTarget` on the answer).
+- `node tests/cold.mjs [id]` meets every game as an untold child (does anything point at the first move, do taps react, is the first sentence short); targets and the improvement plan are in `docs/plans/play-first.md`.

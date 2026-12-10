@@ -15,20 +15,18 @@ purpose = "Offline iPad web app (PWA) with about 65 French/Japanese learning and
 stage = "active"
 
 # The date this file was last made true (YYYY-MM-DD).
-updated = 2026-12-09
+updated = 2026-12-10
 
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
-  "Open the app once on wifi on the iPad mini so it downloads this update, then check the audio bug is gone: play the drums song / ballet / a sports game, leave with the house button, open another game — nothing from the first may keep playing or talking",
-  "Play-test on the iPad with the children: kart steering feel (kart/physics.js WORLD assist/kerb), jump game controls, dress-up dragging from the right-hand drawers; tune what they struggle with",
+  "Build docs/plans/play-first.md phases 0 to 3 (measuring ratchet + play log, the showing hand and picture bubble, no dead touch, picture home); the prompt to start from is docs/plans/play-first-next-session.md",
+  "Then phases 4 to 6 of the same plan: one find-it game and surprise bags instead of quiz tiles, deeper kart/fox/town/kitchen/stories, sticker album and the trip, music and scenes",
+  "After each phase: ten minutes with one child, parent silent, then fix the games left within 30 seconds before going on",
+  "Open the app once on wifi on the iPad mini so it downloads the update, then check the audio bug is gone: play the drums song / ballet / a sports game, leave with the house button, open another game — nothing from the first may keep playing or talking",
   "Watch frame rate of the kart, jump game and car town on the real iPad mini; simplify drawing if they stutter",
-  "Tune by feel on the iPad: chores rubbing amounts (dishes, sweep, plants), balloon surprise/special rates (pop/special.js), whether the sports/dino mode picker before every round is one tap too many",
-  "Studio on the iPad: paint pot speed on a full page, the gallery surviving an app restart, WebP stickers showing",
-  "Have a native speaker skim the Japanese of the new stories, chores words and music lines; listen to sound words (GLOUP, ヒック) on the iPad voice",
+  "Have a native speaker skim the Japanese of the stories, chores words and music lines",
   "Airplane-mode test on the real iPad: every game in both worlds and both languages",
-  "Play-test with the children on the iPad: the new one-tap dance (picture buttons; is 1.2 s hint too soon for the 3-year-old?) and the repeat-after-me games (dance mat, music) — pattern lengths in catalog-*.js simon pads/len",
-  "Big-world jump needs two fingers at once (hold ▶ + jump) — consider an auto-run option like the small world if the 5-year-old struggles",
 ]
 
 # Optional: what is actually in the way (max 5). A blocker is something outside
