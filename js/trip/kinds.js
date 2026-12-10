@@ -6,7 +6,7 @@
 export const KINDS = ['sport', 'animals', 'puzzle', 'music', 'vehicles', 'make', 'learn', 'story'];
 
 const BY_KIND = {
-  sport: ['jump', 'football', 'basketball', 'pop'],
+  sport: ['jump', 'football', 'basketball', 'pop', 'lava'],
   animals: ['fishing', 'dino', 'pet', 'feed', 'playground', 'sounds'],
   puzzle: ['memory', 'maze', 'puzzle', 'shadow', 'missing', 'pattern', 'odd', 'same', 'order', 'inorder', 'nextitem', 'hide', 'trays'],
   music: ['dance', 'ballet', 'piano', 'drums', 'song', 'simon'],

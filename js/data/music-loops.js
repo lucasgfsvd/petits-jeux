@@ -13,7 +13,7 @@ const KINDS = {
     'sort', 'shadow', 'hide', 'memory', 'odd', 'same', 'compare', 'read', 'firstsound', 'trace', 'maze',
     'puzzle', 'stars', 'stories', 'sounds', 'feed', 'bigsmall', 'count'],
   // sports, races and the fox
-  bouncy: ['football', 'basketball', 'jump', 'rocket'],
+  bouncy: ['football', 'basketball', 'jump', 'rocket', 'lava'],
   // making things and looking after: studio, painting, kitchen, dressing up, the pet
   gentle: ['studio', 'paint', 'colorin', 'kitchen', 'dressup', 'pet', 'chores'],
   // toys to play with
