@@ -34,7 +34,9 @@ export function nextOf(ctx, items, key = 'mode') {
     const forced = !s && ctx.start?.[key] && items.find((m) => m.id === ctx.start[key]);
     const lastId = s ? s.item.id : remembered(ctx)?.[key];
     const i = items.findIndex((m) => m.id === lastId);
-    setNow(ctx, forced || items[(i + 1) % items.length], key);
+    // never played: the first way (the play test sets 'wayStart' so its runs start on different ways)
+    const at = i >= 0 ? i + 1 : get('wayStart') || 0;
+    setNow(ctx, forced || items[at % items.length], key);
   }
   return st[key].item;
 }

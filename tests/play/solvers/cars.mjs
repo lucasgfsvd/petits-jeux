@@ -26,7 +26,8 @@ export async function toy(hand) {
   const car = await hand.one('.roam[data-vehicle]');
   const said = await hand.page.evaluate(() => window.__said.length);
   await hand.tap(car);
-  await hand.sleep(900);
+  // it honks first (a siren is long), then says its name
+  for (let i = 0; i < 30 && (await hand.page.evaluate(() => window.__said.length)) <= said; i++) await hand.sleep(100);
   if ((await hand.page.evaluate(() => window.__said.length)) <= said) return false;
   const why = await playMission(hand);
   if (why) { console.log(`  cars: ${why}`); return false; }

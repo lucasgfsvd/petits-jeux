@@ -50,7 +50,9 @@ export async function newPage(browser, lang, world) {
   const context = await browser.newContext({ viewport: { width: 1133, height: 744 }, hasTouch: true, serviceWorkers: 'block' });
   await context.addInitScript(fakeVoice);
   await context.addInitScript(([l, w]) => {
-    try { localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {} })); } catch { /* ignore */ }
+    // wayStart: games with several ways to play start on a different one per language/world (core/modes.js)
+    const wayStart = l === 'ja' ? (w === 'big' ? 2 : 1) : 0;
+    try { localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {}, wayStart })); } catch { /* ignore */ }
   }, [lang, world]);
   // Files come straight from the repo: python's http.server resets connections
   // when several pages load their ~100 modules at once. Set SERVE=http to use BASE.
