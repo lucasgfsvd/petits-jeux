@@ -29,7 +29,7 @@ export default {
       turtle(16, 76, step)]),
     page('meadow', T(
       'Et la petite tortue ? Elle avance tout doucement. Pas à pas, pas à pas.',
-      'カメ さん は？ ゆっくり ゆっくり。 いっぽ、いっぽ。',
+      'カメ さん、どう かな？ ゆっくり ゆっくり。 いっぽ、いっぽ。',
     ), [turtle(36, 70, step, { anim: 'hop', size: 1.4 }),
       prop('🐌', 70, 76, T('l’escargot', 'かたつむり'), { says: T('Vas-y, tortue !', 'がんばれ、カメ さん！'), flip: true }),
       S('🌼', 84, 60, 'la fleur', 'おはな', { size: 0.8 })]),

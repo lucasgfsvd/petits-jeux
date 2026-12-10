@@ -7,7 +7,7 @@ const extra = [
   { id: 'camel', e: '🐪', fr: 'le chameau', ja: 'らくだ', snd: null },
   { id: 'rhino', e: '🦏', fr: 'le rhinocéros', ja: 'さい', snd: null },
   { id: 'flamingo', e: '🦩', fr: 'le flamant rose', ja: 'フラミンゴ', snd: null },
-  { id: 'parrot', e: '🦜', fr: 'le perroquet', ja: 'オウム', snd: { fr: 'coucou', ja: 'こんにちは' } },
+  { id: 'parrot', e: '🦜', fr: 'le perroquet', ja: 'オウム', snd: { fr: 'coucou', ja: 'やっほー' } },
 ];
 const byId = new Map([...allAnimals, ...extra].map((a) => [a.id, a]));
 

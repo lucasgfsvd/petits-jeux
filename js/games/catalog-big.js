@@ -42,7 +42,7 @@ export const bigGames = [
   G('trace-numbers', '✏️', 'Écrire les chiffres', 'すうじ を かこう', 'trace', { pool: numberRange(0, 9), kind: 'number' }),
   G('clock', '🕒', 'L’heure', 'とけい', 'clock', { half: [false, false, true], n: [2, 3, 3] }),
   G('flags', '🎌', 'Drapeaux', 'こっき', 'seek', { scene: 'map', pool: countries, count: [8, 10, 12, 12, 13, 13] }),
-  G('pattern', '🔁', 'Suites', 'つぎ は なに？', 'pattern', { pool: [...fruits, ...farm, ...vehicles] }),
+  G('pattern', '🔁', 'Suites', 'つぎ、なにかな？', 'pattern', { pool: [...fruits, ...farm, ...vehicles] }),
   G('odd', '🙃', 'L’intrus', 'なかま はずれ', 'seek', { scene: 'playroom', mode: 'odd', groups: [farm, fruits, vehicles, clothes, sea, food, bugs], count: [5, 6, 7, 7, 8, 8] }),
   G('order', '🔟', 'Compter dans l’ordre', 'じゅんばん', 'order', { mode: 'numbers', max: [6, 8, 10] }),
   G('sizes', '📏', 'Du petit au grand', 'ちいさい じゅん', 'order', { mode: 'sizes', max: [3, 4, 5] }),
