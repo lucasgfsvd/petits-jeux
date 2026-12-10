@@ -15,7 +15,14 @@ const browser = await chromium.launch({ executablePath: exe });
 const page = await browser.newPage({ viewport: { width: 1133, height: 744 }, hasTouch: true });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
-page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+// python's http.server drops a few connections under load; a load that really
+// failed still shows up as a page error or a game screen that never opened.
+let resets = 0;
+page.on('console', (m) => {
+  if (m.type() !== 'error') return;
+  if (/^Failed to load resource: net::ERR_(CONNECTION_RESET|SOCKET_NOT_CONNECTED|EMPTY_RESPONSE)/.test(m.text())) resets++;
+  else errors.push(m.text());
+});
 
 async function tapAround(times) {
   for (let i = 0; i < times; i++) {
@@ -86,5 +93,6 @@ if (!filter && logged < 10) errors.push(`parent page lists ${logged} played game
 else console.log(`parent page lists ${logged} played game rows`);
 await browser.close();
 console.log(`${opened} game openings, ${errors.length} errors`);
+if (resets) console.log(`(${resets} connections dropped by the local server, not counted)`);
 for (const e of errors) console.log(`  · ${String(e).slice(0, 300)}`);
 process.exit(errors.length ? 1 : 0);

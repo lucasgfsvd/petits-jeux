@@ -20,13 +20,12 @@ updated = 2026-12-10
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
-  "Try phases 0-4 with the children on the iPad (ten minutes, one child, parent silent): the find-it tour and the surprise bags, the new toys (pet, train, blocks, maze), night town, the seal and the dinosaur bath; then hold 🐥/🦁 for 2 s and fix the games left within 30 s first",
-  "docs/plans/play-first.md phase 5: sticker album (a star opens a gift; js/album/, store 'album'), the trip strip on the home (40 stops, the next stop shows a game of another kind), five celebrations in js/core/celebrate.js, the fox as guide; karts and hats won on the trip",
-  "Phase 6: quiet code-made music per kind of game (soundOut, switch on the parent page), scenes for the plain cream games (feeding, hide and seek, seasons, shadows, memory, order), softer sfx",
-  "The play test covers only the start of the new stories (it opens the shelf); add a light walker that opens each story and turns its pages (the 2026-12-10 agent script is a starting point)",
+  "Try phases 0-5 with the children on the iPad (ten minutes, one child, parent silent): stickers after a star, the album, the plane on the trip and its next-stop picture, the fox on the home; then hold 🐥/🦁 for 2 s and fix the games left within 30 s first",
+  "Listen on the real iPad: the six celebrations' sounds, the softer effects and the background music (phase 6) — loudness and feel were only measured, never heard",
+  "The play test covers only the start of the new stories (it opens the shelf); add a light walker that opens each story and turns its pages",
   "Still under 88 px (5-year-old world only): the month grids of b-calendar and b-mycalendar (64 px tall cells); decide whether to drop a week row or accept them",
-  "Watch frame rate of the kart (8 tracks), jump game (10 worlds, lighter gravity under the sea and in space) and the night car town on the real iPad mini; simplify drawing if they stutter",
-  "Have a native speaker skim the Japanese: the ten new stories, pet/train/blocks/maze, car town missions, kitchen reactions and the short instructions",
+  "Watch frame rate on the real iPad mini: kart (8 tracks), jump (10 worlds), night car town, the fireworks and fox-dance celebrations",
+  "Have a native speaker skim the Japanese: the new stories, pet/train/blocks/maze, car town missions, kitchen reactions, album, trip and fox lines",
   "Open the app once on wifi so the iPad downloads the update, then an airplane-mode test: every game in both worlds and both languages",
 ]
 
