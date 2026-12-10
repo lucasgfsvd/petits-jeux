@@ -2,6 +2,8 @@
 // bottom-left corner. Gentle on purpose: forgiving jumps (coyote time and a
 // buffered tap), creatures only push you back, a hole calls a little cloud.
 // `ev(name, thing)` reports what happened so play.js can sound and speak it.
+// A theme's `float` (under the sea, in space) scales gravity down and every
+// upward push by its square root: jumps as high, slower, so further.
 export const P = { g: 40, run: 5.5, auto: 4, accel: 32, jump: 16, spring: 21.5, bounce: 11, w: 0.72, h: 0.92 };
 
 export function makeHero(L) {
@@ -55,6 +57,8 @@ export function stepHero(L, hr, inp, dt, ev) {
   hr.invuln = Math.max(0, hr.invuln - dt);
   if (hr.state === 'rescue') { rescueStep(L, hr, dt); return; }
   const goal = hr.state === 'goal'; // at the arch: no more running, just land and dance
+  const fl = L.theme.float || 1;
+  const up = Math.sqrt(fl);
 
   // run: the small world runs by itself, the big one follows the arrows
   const want = goal ? 0 : inp.auto ? P.auto : (inp.right - inp.left) * P.run;
@@ -67,13 +71,13 @@ export function stepHero(L, hr, inp, dt, ev) {
   if (inp.jump && !goal) { hr.jumpBuf = 0.18; inp.jump = false; } else hr.jumpBuf = Math.max(0, hr.jumpBuf - dt);
   hr.coyote = hr.on ? 0.1 : Math.max(0, hr.coyote - dt);
   if (hr.jumpBuf > 0 && hr.coyote > 0) {
-    hr.vy = P.jump; hr.on = null; hr.coyote = 0; hr.jumpBuf = 0;
+    hr.vy = P.jump * up; hr.on = null; hr.coyote = 0; hr.jumpBuf = 0;
     ev('jump');
   }
 
   // ride a moving platform
   if (hr.on && typeof hr.on === 'object') { hr.x += hr.on.dx; hr.y = hr.on.y; }
-  hr.vy = Math.max(-22, hr.vy - P.g * dt);
+  hr.vy = Math.max(-22 * up, hr.vy - P.g * fl * dt);
 
   // horizontal, then vertical, against the ground and the boxes
   hr.blocked = false;
@@ -101,7 +105,7 @@ export function stepHero(L, hr, inp, dt, ev) {
   }
   for (const s of L.springs) {
     if (hr.on !== 'g' || Math.abs(hr.y - s.y) > 0.01 || hr.x + hr.w < s.x + 0.2 || hr.x > s.x + 0.8) continue;
-    hr.vy = P.spring; hr.on = null; s.squash = 0.3;
+    hr.vy = P.spring * up; hr.on = null; s.squash = 0.3;
     ev('spring', s);
   }
   touchThings(L, hr, prevY, ev);
@@ -130,7 +134,7 @@ function touchThings(L, hr, prevY, ev) {
     if (f.state !== 'walk' || !hit(hr, f)) continue;
     if (hr.vy < 0 && prevY >= f.y + f.h * 0.4) {
       f.state = 'flee'; f.t = 0; f.vy = 7; f.vx = (f.x + 0.45 > cx ? 1 : -1) * 6;
-      hr.vy = P.bounce;
+      hr.vy = P.bounce * Math.sqrt(L.theme.float || 1);
       ev('stomp', f);
     } else if (hr.invuln <= 0) {
       const away = f.x + 0.45 > cx ? -1 : 1;

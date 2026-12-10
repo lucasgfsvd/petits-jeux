@@ -1,7 +1,9 @@
-// 🦊 Jump-and-run: a little fox walks through short levels (meadow, beach,
-// snowy mountain, forest, night castle), jumps on platforms, lifts and
-// springs, bounces friendly creatures away ("boing"), bumps boxes that pop
-// out an animal or a fruit said aloud, counts the stars, and ends under a
+// 🦊 Jump-and-run: a little fox walks through short levels (ten worlds in
+// turn: meadow, beach, snowy mountain, forest, night castle, desert, under
+// the sea, autumn wood, town at dusk, space — see jump/themes.js), jumps
+// on platforms, lifts and springs, bounces friendly creatures away
+// ("boing"), bumps boxes that pop out a word of the world's list (animal,
+// fruit, vehicle, job…) said aloud, counts the stars, and ends under a
 // balloon arch. No falling out, no game over: a cloud lifts the fox out of
 // holes, creatures only push it back. One level = one round.
 // opts: auto (runs by itself, tap to jump), len / gap / foes per difficulty.

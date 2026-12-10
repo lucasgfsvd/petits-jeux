@@ -1,9 +1,10 @@
-// Toy: the kart race. It starts at once on the next track (beach, snow, town,
-// space) with the next kart; the corner button shows the tracks and karts to
-// choose (core/modes.js). Drive: the kart goes by itself,
-// holding the left or right half of the screen turns it. Laps and places are
-// said aloud, then a podium. Again and again. opts.world: 'small' | 'big'
-// (how much the steering helps, how many laps). Pieces in ./kart/.
+// Toy: the kart race. It starts at once on the next of eight tracks (beach,
+// snow, town, space, jungle, volcano, candy, sea floor) with the next kart;
+// the corner button shows the tracks and karts to choose (core/modes.js).
+// Drive: the kart goes by itself, holding the left or right half of the
+// screen turns it. Laps and places are said aloud, then a podium. Again and
+// again. opts.world: 'small' | 'big' (how much the steering helps, how many
+// laps). Pieces in ./kart/.
 import { h, shuffle } from '../core/ui.js';
 import { useStyle } from '../core/style.js';
 import { kartPhrase } from '../data/phrases-kart.js';

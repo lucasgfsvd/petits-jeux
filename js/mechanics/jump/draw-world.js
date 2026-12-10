@@ -1,67 +1,24 @@
-// Draws the scenery: sky, two parallax layers, ground, platforms, springs,
-// surprise boxes and the balloon arch at the end. Plain shapes, few calls:
-// runs every frame on an iPad mini. view = { W, H, T, cam } (cam in tiles).
+// Draws the scenery: the backdrop (draw-sky.js), ground with its little
+// decorations (draw-deco.js), platforms, springs, surprise boxes and the
+// balloon arch at the end. Plain shapes, few calls: runs every frame on an
+// iPad mini. view = { W, H, T, cam } (cam in tiles).
+import { drawSky } from './draw-sky.js';
+import { drawDeco } from './draw-deco.js';
+
 const sx = (v, x) => (x - v.cam) * v.T;
 const sy = (v, y) => v.H - y * v.T;
-let skyCache = null;
 
 export function drawWorld(g, v, L, t) {
   const th = L.theme;
-  if (!skyCache || skyCache.H !== v.H || skyCache.th !== th) {
-    const gr = g.createLinearGradient(0, 0, 0, v.H);
-    gr.addColorStop(0, th.sky[0]);
-    gr.addColorStop(1, th.sky[1]);
-    skyCache = { H: v.H, th, gr };
-  }
-  g.fillStyle = skyCache.gr;
-  g.fillRect(0, 0, v.W, v.H);
-  if (th.dark) night(g, v, L, t);
-  else { g.fillStyle = '#fffbe0'; g.beginPath(); g.arc(v.W * 0.82, v.H * 0.14, v.T * 0.8, 0, 7); g.fill(); }
-  layer(g, v, th, 0.2, th.far, 0.42, 7);
-  layer(g, v, th, 0.5, th.near, 0.3, 4.5);
-  ground(g, v, L);
+  drawSky(g, v, L, t);
+  ground(g, v, L, t);
   for (const p of L.plats) plat(g, v, p, th);
   for (const s of L.springs) spring(g, v, s);
   for (const b of L.blocks) box(g, v, b, t);
   arch(g, v, L, t);
 }
 
-function night(g, v, L, t) {
-  g.fillStyle = '#fff8d6';
-  for (const s of L.twinkles) {
-    const a = 0.5 + 0.5 * Math.sin(t * 2 + s.x * 40);
-    g.globalAlpha = a;
-    g.fillRect(((s.x * v.W * 1.5 - v.cam * v.T * 0.05) % v.W + v.W) % v.W, s.y * v.H, s.r, s.r);
-  }
-  g.globalAlpha = 1;
-  g.beginPath(); g.arc(v.W * 0.8, v.H * 0.15, v.T * 0.9, 0, 7); g.fill();
-  g.fillStyle = th2(L); g.beginPath(); g.arc(v.W * 0.8 + v.T * 0.4, v.H * 0.15 - v.T * 0.2, v.T * 0.8, 0, 7); g.fill();
-}
-const th2 = (L) => L.theme.sky[0];
-
-// Rolling hills (or sea, or castle towers at night) that slide slower than the ground.
-function layer(g, v, th, speed, color, height, every) {
-  const T = v.T;
-  const off = v.cam * speed;
-  g.fillStyle = color;
-  if (th.id === 'beach' && speed < 0.3) { g.fillRect(0, v.H * 0.55, v.W, v.H); return; }
-  g.beginPath();
-  const first = Math.floor(off / every) - 1;
-  for (let i = first; i < first + v.W / (every * T) + 3; i++) {
-    const x = (i * every - off) * T;
-    const hh = v.H * height * (0.75 + 0.25 * Math.sin(i * 1.7));
-    if (th.id === 'night' && speed < 0.3) {
-      g.rect(x, v.H - hh, T * 1.6, hh);
-      g.rect(x + T * 1.8, v.H - hh * 0.7, T * 2.6, hh);
-      g.moveTo(x - T * 0.2, v.H - hh); g.lineTo(x + T * 0.8, v.H - hh - T * 1.2); g.lineTo(x + T * 1.8, v.H - hh);
-    } else if (th.id === 'snow' && speed < 0.3) {
-      g.moveTo(x - every * T * 0.6, v.H); g.lineTo(x, v.H - hh * 1.2); g.lineTo(x + every * T * 0.6, v.H);
-    } else g.ellipse(x, v.H, every * T * 0.75, hh, 0, Math.PI, 0);
-  }
-  g.fill();
-}
-
-function ground(g, v, L) {
+function ground(g, v, L, t) {
   const T = v.T;
   const x0 = Math.max(0, Math.floor(v.cam));
   const x1 = Math.min(L.ground.length - 1, Math.ceil(v.cam + v.W / T));
@@ -78,29 +35,7 @@ function ground(g, v, L) {
     }
     i = j;
   }
-  for (let k = x0; k <= x1; k++) if (L.ground[k] && (k * 7919) % 5 === 1) deco(g, v, L.theme.deco, k + 0.5, L.ground[k]);
-}
-
-function deco(g, v, kind, x, y) {
-  const X = sx(v, x);
-  const Y = sy(v, y);
-  const T = v.T;
-  if (kind === 'flower') {
-    g.fillStyle = '#2e7d32'; g.fillRect(X - 2, Y - T * 0.45, 4, T * 0.45);
-    g.fillStyle = '#ff80ab'; g.beginPath(); g.arc(X, Y - T * 0.5, T * 0.16, 0, 7); g.fill();
-    g.fillStyle = '#ffeb3b'; g.beginPath(); g.arc(X, Y - T * 0.5, T * 0.07, 0, 7); g.fill();
-  } else if (kind === 'shell') {
-    g.fillStyle = '#ffab91'; g.beginPath(); g.arc(X, Y - 2, T * 0.18, Math.PI, 0); g.fill();
-  } else if (kind === 'pine' || kind === 'tree') {
-    g.fillStyle = '#795548'; g.fillRect(X - T * 0.08, Y - T * 0.5, T * 0.16, T * 0.5);
-    g.fillStyle = kind === 'pine' ? '#2e7d5b' : '#66bb6a';
-    g.beginPath();
-    if (kind === 'pine') { g.moveTo(X - T * 0.45, Y - T * 0.4); g.lineTo(X, Y - T * 1.5); g.lineTo(X + T * 0.45, Y - T * 0.4); } else g.arc(X, Y - T * 0.9, T * 0.5, 0, 7);
-    g.fill();
-  } else if (kind === 'lantern') {
-    g.fillStyle = '#3e2f4f'; g.fillRect(X - 2, Y - T * 1.1, 4, T * 1.1);
-    g.fillStyle = '#ffe082'; g.beginPath(); g.arc(X, Y - T * 1.15, T * 0.17, 0, 7); g.fill();
-  }
+  for (let k = x0; k <= x1; k++) if (L.ground[k] && (k * 7919) % 5 === 1) drawDeco(g, L.theme.deco, sx(v, k + 0.5), sy(v, L.ground[k]), T, t);
 }
 
 function plat(g, v, p, th) {
