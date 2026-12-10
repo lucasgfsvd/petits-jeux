@@ -10,7 +10,7 @@ const BY_KIND = {
   animals: ['fishing', 'dino', 'pet', 'feed', 'playground', 'sounds'],
   puzzle: ['memory', 'maze', 'puzzle', 'shadow', 'missing', 'pattern', 'odd', 'same', 'order', 'inorder', 'nextitem', 'hide', 'trays'],
   music: ['dance', 'ballet', 'piano', 'drums', 'song', 'simon'],
-  vehicles: ['kart', 'cars', 'rocket', 'train'],
+  vehicles: ['kart', 'cars', 'rocket', 'train', 'flytrip'],
   make: ['studio', 'kitchen', 'dressup', 'blocks', 'paint', 'colorin', 'chores', 'trace'],
   story: ['stories', 'story'],
 };

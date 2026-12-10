@@ -93,4 +93,6 @@ export const bigGames = [
   // Build a tower up to the star; lead an animal through a maze
   G('blocks', '🧱', 'Les cubes', 'つみき', 'blocks', { goal: [5, 5, 6, 6, 7, 7] }),
   G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'big' }),
+  // My trip by plane: fly to a place on the map, a stamp in the passport
+  G('flytrip', '🧳', 'Mon voyage en avion', 'ひこうき の たび', 'flytrip', { big: true }),
 ];
