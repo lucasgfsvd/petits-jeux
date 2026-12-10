@@ -15,7 +15,15 @@ function osc(freq, { at = 0, dur = 0.3, type = 'square', vol = 0.12, to = null }
   g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
   g.gain.setValueAtTime(vol, t + dur - 0.05);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(soundOut());
+  let src = o;
+  if (type === 'square' || type === 'sawtooth') {
+    // buzzy waves keep their horn character but lose the fizz above it
+    const f = ac.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = Math.min(5000, Math.max(1200, freq * 4));
+    src = o.connect(f);
+  }
+  src.connect(g).connect(soundOut());
   o.start(t);
   o.stop(t + dur + 0.02);
 }
