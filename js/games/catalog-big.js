@@ -87,4 +87,7 @@ export const bigGames = [
   // Repeat after me: a little tune, or colours on a light-up dance mat
   G('simon-music', '🎼', 'Répète la musique', 'おと の まね', 'simon', { mode: 'music', pads: [4, 5, 6, 6, 6, 6], len: [3, 4, 5, 5, 6, 6] }),
   G('simon-floor', '🕺', 'Le tapis de danse', 'ダンス マット', 'simon', { mode: 'floor', pads: [4, 6, 8, 8, 8, 8], len: [3, 4, 5, 6, 6, 7] }),
+  // A pet to look after (feed, wash, bed) and a train set (lay the track, the train runs)
+  G('pet', '🐶', 'Mon animal', 'ペット', 'pet', { big: true }),
+  G('train', '🚂', 'Le train', 'きしゃ', 'train', { big: true }),
 ];

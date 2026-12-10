@@ -76,4 +76,7 @@ export const smallGames = [
   // Repeat after me: a little tune, or colours on a light-up dance mat
   G('simon-music', '🎼', 'Répète la musique', 'おと の まね', 'simon', { mode: 'music', pads: [3, 4, 4, 4, 4, 4], len: [2, 2, 3, 3, 4, 4] }),
   G('simon-floor', '🕺', 'Le tapis de danse', 'ダンス マット', 'simon', { mode: 'floor', pads: [4, 4, 4, 4, 4, 4], len: [2, 3, 3, 4, 4, 5] }),
+  // A pet to look after (feed, wash, bed) and a train set (lay the track, the train runs)
+  G('pet', '🐶', 'Mon animal', 'ペット', 'pet', { big: false }),
+  G('train', '🚂', 'Le train', 'きしゃ', 'train', { big: false }),
 ];
