@@ -1,6 +1,6 @@
 // Smoke test: opens every game in both worlds and both languages, taps around,
 // and fails on any page error. Run: node tests/smoke.mjs [gameIdFilter]
-// Needs a local server: python3 -m http.server 8765 (from the repo root).
+// Needs a local server: node scripts/serve.mjs (port 8765, the repo root).
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 

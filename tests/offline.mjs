@@ -11,7 +11,13 @@ const b = await chromium.launch({ executablePath: exe });
 const ctx = await b.newContext({ viewport: { width: 1133, height: 744 }, hasTouch: true });
 const p = await ctx.newPage();
 await p.goto(process.env.BASE || 'http://127.0.0.1:8765/');
-await p.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready, null, { timeout: 30000 });
+// the service worker installs all-or-nothing; a dropped fetch means a retry on the next load, as on a real iPad
+for (let tries = 1; ; tries++) {
+  const ok = await p.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready, null, { timeout: 30000 }).catch(() => null);
+  if (ok) break;
+  if (tries === 3) { console.log('the service worker never installed'); process.exit(1); }
+  await p.reload();
+}
 // wait until the whole precache list is in the cache (sw.js installs it)
 const cached = () => Promise.race([new Promise((r) => setTimeout(() => r(false), 5000)), p.evaluate(async () => {
   const want = (await (await fetch('precache.js')).text()).match(/"[^"]+"/g)?.length || 0;

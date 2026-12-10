@@ -20,13 +20,13 @@ updated = 2026-12-10
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
-  "docs/plans/play-first.md is fully built (phases 0-6). Now the real test: ten minutes with one child, parent silent, on the iPad; then hold 🐥/🦁 for 2 s and fix the games left within 30 s first",
+  "New games 2026-12-10 to try with the children: the floor is lava, hot and cold, my plane trip (passport stamps), Europe/US geography (big world); watch which ones they come back to",
+  "docs/plans/play-first.md is fully built. The real test now: ten minutes with one child, parent silent, on the iPad; then hold 🐥/🦁 for 2 s and fix the games left within 30 s first",
   "Listen on the real iPad: background music loudness (0.4, ducked to 30 % under the voice), the softer effects, the six celebrations — all measured, never heard; adjust js/data/music-loops.js / js/core/sfx.js",
-  "The play test covers only the start of the new stories (it opens the shelf); add a light walker that opens each story and turns its pages",
-  "Still under 88 px (5-year-old world only): the month grids of b-calendar and b-mycalendar (64 px tall cells); decide whether to drop a week row or accept them",
   "Watch frame rate on the real iPad mini: kart (8 tracks), jump (10 worlds), night car town, the fireworks and fox-dance celebrations",
-  "Have a native speaker skim the Japanese: the new stories, pet/train/blocks/maze, car town missions, kitchen reactions, album, trip and fox lines",
-  "Open the app once on wifi so the iPad downloads the update, then an airplane-mode test: every game in both worlds and both languages",
+  "Have a native speaker skim the Japanese (scripts/check-phrases.mjs only catches missing texts and the particle は): the new stories, pet/train/blocks/maze, car town missions, kitchen reactions, album, trip and fox lines",
+  "Six-week months in b-calendar / b-mycalendar still give 70-75 px day cells (others 85-107 px): drop a week row (show 5, scroll the 6th) or accept",
+  "Open the app once on wifi so the iPad downloads the update; tests/offline.mjs proves every game draws offline in Chromium, confirm once in airplane mode on the iPad itself",
 ]
 
 # Optional: what is actually in the way (max 5). A blocker is something outside
