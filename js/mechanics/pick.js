@@ -7,6 +7,7 @@ import { choose } from '../core/choices.js';
 import { visual } from '../core/render.js';
 import { word } from '../core/i18n.js';
 import { phrase } from '../data/phrases.js';
+import { backdrop } from './backdrop/backdrop.js';
 
 export async function round(ctx) {
   const o = ctx.opts;
@@ -17,6 +18,7 @@ export async function round(ctx) {
   const spoken = (it) => (o.say ? o.say(it) : word(it));
   const kind = o.caption && (o.kind || 'emoji') === 'emoji' ? 'emoji-label' : (o.kind || 'emoji');
 
+  backdrop(ctx); // only games listed in backdrop.js (the seasons)
   ctx.ask(() => phrase(o.prompt || 'whereIs', spoken(target)), { picture: () => visual(target, o.kind || 'emoji') });
   await choose(ctx, {
     items,

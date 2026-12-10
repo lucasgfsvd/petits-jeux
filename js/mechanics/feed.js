@@ -7,6 +7,7 @@ import { word } from '../core/i18n.js';
 import { phrase } from '../data/phrases.js';
 import { sfx } from '../core/sfx.js';
 import { useStyle } from '../core/style.js';
+import { backdrop } from './backdrop/backdrop.js';
 
 useStyle('feed', `
 .fd-animal { width: clamp(200px, 40vmin, 320px); aspect-ratio: 1; border-radius: 50%; background: #fff;
@@ -31,6 +32,7 @@ export async function round(ctx) {
 
   const mouth = speakable(h('div', { class: 'fd-animal' }, h('span', { class: 'fd-e' }, animal.e)), () => phrase('hungry', word(food)));
   const cards = items.map((f) => speakable(h('div', { class: 'fd-food' }, f.e), word(f)));
+  backdrop(ctx, 'paddock');
   ctx.stage.append(mouth, h('div', { class: 'fd-foods' }, ...cards));
   ctx.hintTarget = cards[items.indexOf(food)];
   ctx.ask(() => phrase('hungry', word(food)), { picture: food.e });
