@@ -25,6 +25,10 @@ useStyle('home-cards', `
 @keyframes pv-spin { to { rotate: 360deg; } }
 @keyframes pv-sway { 0%, 100% { rotate: -8deg; } 50% { rotate: 8deg; } }
 @keyframes pv-up { 0%, 100% { translate: 0 8%; } 50% { translate: 0 -12%; } }
+.tile.next-up { box-shadow: 0 0 0 6px #ffb300, var(--shadow); }
+.tile.folder.next-up { box-shadow: 0 0 0 6px #ffb300, 6px 6px 0 #ffcc80, 12px 12px 0 #ffe0b2; }
+.tile.next-up .ticon { animation: next-up 1.1s ease-in-out infinite !important; }
+@keyframes next-up { 0%, 100% { translate: 0 0; scale: 1; } 30% { translate: 0 -18%; scale: 1.06 .96; } 55% { translate: 0 0; scale: 1.08 .9; } 70% { scale: .97 1.04; } }
 @media (prefers-reduced-motion: reduce) { .tile .ticon { animation: none !important; } }
 `);
 
@@ -34,16 +38,16 @@ const PREVIEW = {
   fishing: 'bob', football: 'spin', basketball: 'hop', rocket: 'up', dino: 'sway', dance: 'sway', memory: 'bob', money: 'bob',
 };
 
-/** A game card (opens on click, so scrolling a row never opens one). */
-export function gameCard(g, onOpen) {
+/** A game card (opens on click, so scrolling a row never opens one); next: the trip suggests it (it bounces). */
+export function gameCard(g, onOpen, next = false) {
   const n = starsOf(g.id);
   const pv = PREVIEW[g.id.slice(2)];
-  return h('button', { class: `tile${pv ? ` pv-${pv}` : ''}`, 'data-id': g.id, onclick: onOpen },
+  return h('button', { class: `tile${pv ? ` pv-${pv}` : ''}${next ? ' next-up' : ''}`, 'data-id': g.id, onclick: onOpen },
     h('span', { class: 'ticon' }, g.icon),
     h('span', { class: 'tname' }, tr(g.name)),
     n ? h('span', { class: 'tstars' }, `⭐${n > 1 ? n : ''}`) : null);
 }
 
-/** A folder card (a stack): onOpen shows its games. */
-export const folderCard = (entry, onOpen) => h('button', { class: 'tile folder', 'data-folder': entry.id, onclick: onOpen },
+/** A folder card (a stack): onOpen shows its games; next: it holds the game the trip suggests. */
+export const folderCard = (entry, onOpen, next = false) => h('button', { class: `tile folder${next ? ' next-up' : ''}`, 'data-folder': entry.id, onclick: onOpen },
   h('span', { class: 'ticon' }, entry.icon), h('span', { class: 'tname' }, tr(entry.name)));

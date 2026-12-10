@@ -35,16 +35,17 @@ function recentOf(world, prefix) {
 
 /**
  * world: 'small'|'big'; games: that world's catalog; folder: open folder id or null;
- * tap(fn): wraps a handler (sound + audio unlock); go: { game(g), folder(id|null) }.
+ * tap(fn): wraps a handler (sound + audio unlock); go: { game(g), folder(id|null) };
+ * next: the id of the game the trip suggests (its card, or its folder's, bounces).
  */
-export function homeContent({ world, games, folder, tap, go }) {
+export function homeContent({ world, games, folder, tap, go, next }) {
   const prefix = world === 'big' ? 'b-' : 's-';
   const byId = new Map(games.map((g) => [g.id, g]));
   const game = (id) => byId.get(prefix + id);
-  const card = (g) => gameCard(g, tap(() => go.game(g)));
+  const card = (g) => gameCard(g, tap(() => go.game(g)), g.id === next);
 
   const entryCard = (entry) => {
-    if (entry.folder) return folderCard(entry, tap(() => { speak(tr(entry.name)); go.folder(entry.id); }));
+    if (entry.folder) return folderCard(entry, tap(() => { speak(tr(entry.name)); go.folder(entry.id); }), entry.games.some((id) => prefix + id === next));
     const g = game(entry);
     return g ? card(g) : null;
   };
@@ -62,8 +63,19 @@ export function homeContent({ world, games, folder, tap, go }) {
     h('div', { class: `tiles row ${world}`, 'data-shelf': s.id }, ...cards),
   ] : []);
   const recent = recentOf(world, prefix).map((id) => byId.get(id)).filter(Boolean).map(card);
-  return h('div', { class: 'shelves' }, ...row(CONTINUE, recent),
+  const shelves = h('div', { class: 'shelves' }, ...row(CONTINUE, recent),
     ...SHELVES.flatMap((s) => row(s, (LAYOUT[world][s.id] || []).map(entryCard).filter(Boolean))));
+  requestAnimationFrame(() => showCard(shelves.querySelector('.tiles.row > .next-up')));
+  return shelves;
+}
+
+/** Scroll a card's row sideways (only) so the card is in view. */
+function showCard(tile) {
+  const row = tile?.parentElement;
+  if (!row) return;
+  const t = tile.getBoundingClientRect();
+  const r = row.getBoundingClientRect();
+  if (t.right > r.right || t.left < r.left) row.scrollLeft += t.left - r.left - 16;
 }
 
 /** Every game id reachable from a world's home, the members of its bags included (for tests). */

@@ -1,0 +1,21 @@
+// The kinds of games, for the trip: the next stop always shows a game of
+// another kind than the last ones played to a star (trip/next.js). A game's
+// kind comes from its mechanic name; defined once, here.
+
+/** In the order the trip turns through them. */
+export const KINDS = ['sport', 'animals', 'puzzle', 'music', 'vehicles', 'make', 'learn', 'story'];
+
+const BY_KIND = {
+  sport: ['jump', 'football', 'basketball', 'pop'],
+  animals: ['fishing', 'dino', 'pet', 'feed', 'playground', 'sounds'],
+  puzzle: ['memory', 'maze', 'puzzle', 'shadow', 'missing', 'pattern', 'odd', 'same', 'order', 'inorder', 'nextitem', 'hide', 'trays'],
+  music: ['dance', 'ballet', 'piano', 'drums', 'song', 'simon'],
+  vehicles: ['kart', 'cars', 'rocket', 'train'],
+  make: ['studio', 'kitchen', 'dressup', 'blocks', 'paint', 'colorin', 'chores', 'trace'],
+  story: ['stories', 'story'],
+};
+
+const KIND_OF = new Map(Object.entries(BY_KIND).flatMap(([kind, mechs]) => mechs.map((m) => [m, kind])));
+
+/** The kind of a mechanic, one of KINDS: every other one (quizzes, bags, clocks, the shop…) is 'learn'. */
+export const kindOf = (mech) => KIND_OF.get(mech) || 'learn';

@@ -1,7 +1,8 @@
 // The showing hand: a big finger that performs a gesture on screen, so a child
-// who missed (or cannot hear) the voice sees what to do. Drawn above
-// everything, it never blocks a touch, and it goes away the moment the child
-// touches the screen.
+// who missed (or cannot hear) the voice sees what to do. It is the fox's paw
+// (the fox guides the app, fox/home-fox.js): an orange pointing hand with the
+// fox's face riding at its wrist. Drawn above everything, it never blocks a
+// touch, and it goes away the moment the child touches the screen.
 //
 //   showHand({ move: 'tap', from })              tap an element or point
 //   showHand({ move: 'drag', from, to })         carry from → to
@@ -11,10 +12,13 @@
 // (read again on every repeat, so the hand follows things that move).
 import { h } from './ui.js';
 import { useStyle } from './style.js';
+import { pawArt } from '../fox/art.js';
 
 useStyle('guide', `
 .guide-hand { position: fixed; left: 0; top: 0; z-index: 9000; pointer-events: none; font-size: 84px; line-height: 1;
   filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); will-change: transform; }
+.guide-hand .paw { display: block; overflow: visible; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+.guide-hand .paw-fox { position: absolute; left: 62px; top: 70px; font-size: 38px; }
 .guide-ghost { z-index: 8998 !important; pointer-events: none !important; filter: drop-shadow(0 10px 8px rgba(0,0,0,.3)); }
 .guide-ring { position: fixed; z-index: 8999; pointer-events: none; width: 90px; height: 90px; margin: -45px 0 0 -45px;
   border-radius: 50%; border: 8px solid #ffd54f; box-shadow: 0 0 18px #ffd54f; }
@@ -34,8 +38,8 @@ function at(x) {
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 }
 
-// The emoji's fingertip is at about (30 %, 8 %) of its box.
-const TIP = { x: 26, y: 6 };
+// The paw's fingertip is at about (31, 5) px in its box (fox/art.js).
+const TIP = { x: 31, y: 6 };
 const tf = (p, s = 1) => `translate(${p.x - TIP.x}px, ${p.y - TIP.y}px) scale(${s})`;
 
 function ring(p) {
@@ -113,7 +117,7 @@ function frames(m) {
 /** Show the move (repeated a few times); returns stop(). Any touch stops it. */
 export function showHand(move, { repeats = REPEATS } = {}) {
   stopHand();
-  const hand = h('div', { class: 'guide-hand', 'aria-hidden': 'true' }, '👆');
+  const hand = h('div', { class: 'guide-hand', 'aria-hidden': 'true' }, h('div', { html: pawArt() }).firstChild, h('span', { class: 'paw-fox' }, '🦊'));
   let alive = true;
   let anim = null;
   let ghost = null;

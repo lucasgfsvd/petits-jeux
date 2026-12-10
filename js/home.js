@@ -11,6 +11,8 @@ import { homeContent } from './home-grid.js';
 import { albumButton } from './album/button.js';
 import { renderAlbum } from './album/view.js';
 import { tripStrip } from './trip/strip.js';
+import { nextGame } from './trip/next.js';
+import { homeFox } from './fox/home-fox.js';
 
 let folder = null; // the folder open on the home screen (kept while a game plays)
 
@@ -47,8 +49,10 @@ export function renderHome(root, openGame) {
       onpointerdown: tap(() => { set('world', key); folder = null; renderHome(root, openGame); }),
     }, h('span', { class: 'wicon' }, w.icon), h('span', { class: 'wage' }, w.age))));
 
+  const next = nextGame(world, WORLDS[world].games); // what the trip suggests: its card bounces
   const grid = homeContent({
     world,
+    next: next?.id,
     games: WORLDS[world].games,
     folder,
     tap,
@@ -60,5 +64,5 @@ export function renderHome(root, openGame) {
 
   root.replaceChildren(h('div', { class: 'home' },
     h('header', { class: 'top' }, worldBar, albumButton(() => renderAlbum(root, () => renderHome(root, openGame))), langBar),
-    tripStrip({ world, games: WORLDS[world].games, go: (g) => openGame(g) }), grid));
+    h('div', { class: 'trip-row' }, homeFox(tap), tripStrip({ next, tap, go: (g) => openGame(g) })), grid));
 }

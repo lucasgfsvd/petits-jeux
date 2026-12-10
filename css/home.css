@@ -13,6 +13,9 @@
   margin-bottom: 12px;
 }
 
+/* the fox (js/fox/home-fox.js) next to the trip (js/trip/strip.js) */
+.trip-row { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; flex: none; }
+
 .worlds, .langs { display: flex; gap: 10px; }
 
 .world, .lang {
