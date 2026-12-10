@@ -1,4 +1,7 @@
-// Offline test: load once online, cut the network, reload, open games from both worlds.
+// Offline (airplane mode) test: load once online, let the service worker
+// cache everything, cut the network, reload, and open every game of both worlds:
+// each must draw its first round. Exit 1 when one does not.
+// Run: node tests/offline.mjs   (needs python3 -m http.server 8765, or BASE)
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 const require = createRequire(import.meta.url);
@@ -9,10 +12,18 @@ const ctx = await b.newContext({ viewport: { width: 1133, height: 744 }, hasTouc
 const p = await ctx.newPage();
 await p.goto(process.env.BASE || 'http://127.0.0.1:8765/');
 await p.evaluate(() => navigator.serviceWorker.ready);
-await p.waitForTimeout(1500);
+// wait until the whole precache list is in the cache (sw.js installs it)
+const cached = () => p.evaluate(async () => {
+  const want = (await (await fetch('precache.js')).text()).match(/"[^"]+"/g)?.length || 0;
+  let have = 0;
+  for (const k of await caches.keys()) have += (await (await caches.open(k)).keys()).length;
+  return want > 0 && have >= want;
+});
+for (let i = 0; i < 120 && !(await cached()); i++) await p.waitForTimeout(500);
 await ctx.setOffline(true);
 await p.reload();
 let ok = 0;
+const empty = [];
 for (const w of ['small', 'big']) {
   await p.evaluate((ww) => localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: 'ja', world: ww, stars: {} })), w);
   await p.reload();
@@ -20,11 +31,12 @@ for (const w of ['small', 'big']) {
   for (const id of ids) {
     await p.evaluate((x) => window.__pj.open(x), id);
     await p.waitForSelector('.game .stage', { timeout: 3000 });
-    await p.waitForTimeout(300);
-    if (await p.$('.stage > *')) ok++; else console.log('empty stage offline:', id);
+    if (await p.waitForFunction(() => document.querySelector('.stage')?.children.length, null, { timeout: 3000 }).catch(() => null)) ok++;
+    else { empty.push(id); console.log('empty stage offline:', id); }
     await p.click('.bar .hbtn');
     await p.waitForSelector('.shelves');
   }
 }
-console.log(`offline: ${ok} games drew their first round`);
+console.log(`offline: ${ok} games drew their first round, ${empty.length} did not`);
 await b.close();
+process.exit(empty.length || !ok ? 1 : 0);
