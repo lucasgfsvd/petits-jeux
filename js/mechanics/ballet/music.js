@@ -1,50 +1,10 @@
 // A tiny synthesised step sequencer (WebAudio): a looping melody, bass,
-// chords and drums, no audio files. Used by the ballet and the dress-up stage.
+// chords and drums, no audio files. Used by the ballet, the dance and the
+// dress-up stage; the background music (core/music.js) is held silent meanwhile.
 // startMusic(ctx, song) → stop(). It also stops by itself when the game exits.
 import { audioContext, soundOut } from '../../core/sfx.js';
-
-const freq = (m) => 440 * 2 ** ((m - 69) / 12);
-
-function voice(ac, out, m, t, dur, type, vol) {
-  const o = ac.createOscillator();
-  const g = ac.createGain();
-  o.type = type;
-  o.frequency.setValueAtTime(freq(m), t);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(out);
-  o.start(t);
-  o.stop(t + dur + 0.05);
-}
-
-function noiseHit(ac, out, t, dur, vol, hp) {
-  const buf = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  const src = ac.createBufferSource();
-  src.buffer = buf;
-  const f = ac.createBiquadFilter();
-  f.type = 'highpass';
-  f.frequency.value = hp;
-  const g = ac.createGain();
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  src.connect(f).connect(g).connect(out);
-  src.start(t);
-}
-
-function kick(ac, out, t) {
-  const o = ac.createOscillator();
-  const g = ac.createGain();
-  o.frequency.setValueAtTime(150, t);
-  o.frequency.exponentialRampToValueAtTime(45, t + 0.15);
-  g.gain.setValueAtTime(0.5, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-  o.connect(g).connect(out);
-  o.start(t);
-  o.stop(t + 0.25);
-}
+import { voice, noiseHit, kick } from '../../core/music-synth.js';
+import { holdMusic } from '../../core/music.js';
 
 /**
  * song: { bpm, stepsPerBeat, lead: [midi|null…], bass: [midi|null…],
@@ -62,6 +22,7 @@ export function startMusic(ctx, song) {
   let step = 0;
   let next = ac.currentTime + 0.1;
   let stopped = false;
+  const release = holdMusic(); // the background music stays silent meanwhile (core/music.js)
 
   const at = (arr, i) => (arr && arr.length ? arr[i % arr.length] : null);
   const hit = (pattern, i) => !!pattern && pattern[i % pattern.length] === 'x';
@@ -86,7 +47,7 @@ export function startMusic(ctx, song) {
   }
 
   const timer = setInterval(() => {
-    if (stopped || !ctx.alive) { clearInterval(timer); out.disconnect(); return; }
+    if (stopped || !ctx.alive) { clearInterval(timer); out.disconnect(); release(); return; }
     schedule();
   }, 60);
   schedule();
@@ -94,6 +55,7 @@ export function startMusic(ctx, song) {
   return () => {
     stopped = true;
     clearInterval(timer);
+    release();
     out.gain.setTargetAtTime(0.0001, ac.currentTime, 0.05);
     setTimeout(() => out.disconnect(), 300);
   };

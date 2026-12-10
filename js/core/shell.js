@@ -8,6 +8,7 @@ import { starWon } from './reward.js';
 import { tr } from './i18n.js';
 import { sayTextOf } from './spoken.js';
 import { stopAllSound } from './sfx.js';
+import { playMusic } from './music.js';
 import { logOpen, logRound, logClose } from './playlog.js';
 import { makeCoach } from './coach.js';
 import { makeBubble } from './bubble.js';
@@ -26,6 +27,7 @@ export async function openGame(game, root, onExit, start = {}) {
   const ctx = makeContext(game, stage);
   ctx.start = start;
   logOpen(game.id);
+  playMusic(game); // quiet background loop (core/music.js); closing the game cuts it
   const coach = makeCoach(ctx, { world: game.id.startsWith('b-') ? 'big' : 'small' });
   const bubble = makeBubble(() => ctx.repeat());
   ctx.onAsk = (picture) => bubble.show(picture);

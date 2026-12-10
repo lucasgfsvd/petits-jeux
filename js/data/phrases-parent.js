@@ -8,6 +8,7 @@ const P = {
   empty: { fr: 'Rien n’a encore été joué.', ja: 'まだ なにも あそんで いません。' },
   cols: { fr: ['jeu', 'temps', 'ouvert', 'manches', 'vite quitté'], ja: ['ゲーム', 'じかん', 'ひらいた', 'クリア', 'すぐ やめた'] },
   voice: { fr: 'Voix', ja: 'こえ' },
+  music: { fr: 'Musique', ja: 'おんがく' },
   on: { fr: 'oui', ja: 'オン' },
   off: { fr: 'non', ja: 'オフ' },
   clear: { fr: 'Effacer le journal', ja: 'きろく を けす' },

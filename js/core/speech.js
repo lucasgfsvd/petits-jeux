@@ -29,13 +29,17 @@ let said = 0;
 /** How many sentences were asked for so far (core/touch-feedback.js). */
 export const speechCount = () => said;
 
+let talking = 0;
+/** Is a sentence being said now? (core/music.js gets quieter under the voice) */
+export const isTalking = () => talking > 0;
+
 let token = 0;
 let closed = 0; // bumped only when a game is closed (stopSpeech)
 
 /** Speak text in the current language; resolves when done (or on a timeout). */
 export function speak(text, { rate } = {}) {
   if (text) said += 1;
-  return new Promise((resolve) => {
+  const done = new Promise((resolve) => {
     if (!text || voiceOff()) { setTimeout(resolve, text ? 600 : 0); return; }
     const my = ++token;
     synth.cancel();
@@ -59,6 +63,8 @@ export function speak(text, { rate } = {}) {
     // A tiny delay after cancel() avoids iOS dropping the new utterance.
     setTimeout(() => { if (my === token) synth.speak(u); }, 40);
   });
+  if (text && !voiceOff()) { talking += 1; done.then(() => { talking -= 1; }); }
+  return done;
 }
 
 export function stopSpeech() {

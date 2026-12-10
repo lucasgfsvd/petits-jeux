@@ -57,7 +57,8 @@ export async function newPage(browser, lang, world, { keep = false, seed = {} } 
     try { if (k && localStorage.getItem('petits-jeux-v1')) return; } catch { return; }
     // wayStart: games with several ways to play start on a different one per language/world (core/modes.js)
     const wayStart = l === 'ja' ? (w === 'big' ? 2 : 1) : 0;
-    try { localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {}, wayStart, ...sd })); } catch { /* ignore */ }
+    // music: false — the background loop (core/music.js) would count as a reaction to every touch
+    try { localStorage.setItem('petits-jeux-v1', JSON.stringify({ lang: l, world: w, stars: {}, wayStart, music: false, ...sd })); } catch { /* ignore */ }
   }, [lang, world, keep, seed]);
   // Files come straight from the repo: python's http.server resets connections
   // when several pages load their ~100 modules at once. Set SERVE=http to use BASE.

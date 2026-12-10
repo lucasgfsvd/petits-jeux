@@ -3,7 +3,7 @@
 // gentle attacks, small pitch glides (building blocks in core/synth.js).
 import { voice, bell, noiseSweep } from './synth.js';
 
-export { audioContext, soundCount, soundOut, stopAllSound, unlockAudio } from './audio-bus.js';
+export { audioContext, soundBus, soundCount, soundOut, stopAllSound, unlockAudio } from './audio-bus.js';
 
 /** A small wooden mallet: the note, with a faint octave that fades first. */
 function mallet(freq, { at = 0, dur = 0.3, vol = 0.12 } = {}) {
