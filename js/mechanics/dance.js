@@ -32,12 +32,6 @@ export async function round(ctx) {
   const world = ctx.game.id.startsWith('b-') ? 'big' : 'small';
   // no menu: the next dancer at once (🎭 changes it)
   ctx.dancer ??= nextOf(ctx, dancers, 'dancer');
-  if (!ctx.music) {
-    const song = SONGS[Math.floor(Math.random() * SONGS.length)];
-    ctx.music = { stop: startMusic(ctx, song), start: performance.now(), beatMs: stepSeconds(song) * 2000 };
-    ctx.ask(() => dancePhrase(world === 'big' ? 'letsDanceBig' : 'letsDance'), { picture: '💃' });
-    await sleep(world === 'big' ? 4200 : 3000);
-  }
 
   const stage = makeStage();
   const half = () => stage.el.getBoundingClientRect().width / 2;
@@ -134,6 +128,14 @@ export async function round(ctx) {
   stage.el.append(change);
   ctx.stage.replaceChildren(stage.el, bar.el);
   build(ctx.dancer);
+  // the music starts with the dancer already on stage (never an empty screen)
+  if (!ctx.music) {
+    const song = SONGS[Math.floor(Math.random() * SONGS.length)];
+    ctx.music = { stop: startMusic(ctx, song), start: performance.now(), beatMs: stepSeconds(song) * 2000 };
+    ctx.ask(() => dancePhrase(world === 'big' ? 'letsDanceBig' : 'letsDance'), { picture: '💃' });
+    await sleep(world === 'big' ? 4200 : 3000);
+    if (!ctx.alive) return;
+  }
 
   for (let i = 0; i < PER_ROUND && ctx.alive; i++) {
     // window.__pjDanceQueue (tests only) fixes the order of the directions.
