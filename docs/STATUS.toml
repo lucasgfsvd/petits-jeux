@@ -20,11 +20,11 @@ updated = 2026-12-11
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
-  "Try « Les mots magiques » (Stories row, both worlds) with each child: does the 3-year-old tap « Merci ! » unprompted, does the 5-year-old pick the ✨ bubble over the 😠 one by the second star; tune the silly faces they laugh at",
+  "Try the 2026-12-11 games with each child: Les recettes (🍳 Cuisiner folder: which steps do they enjoy, which do they get stuck on?), Les mots magiques (Stories row: does the 3-year-old tap « Merci ! », does the 5-year-old pick ✨ over 😠?), Super Araignée (first on Play: tap or drag to catch, does the 5-year-old follow the named-thief / hat rounds?)",
   "New games 2026-12-10 to try with the children: the floor is lava, hot and cold, my plane trip (passport stamps), Europe/US geography (big world); watch which ones they come back to",
   "docs/plans/play-first.md is fully built. The real test now: ten minutes with one child, parent silent, on the iPad; then hold 🐥/🦁 for 2 s and fix the games left within 30 s first",
   "Listen on the real iPad: background music loudness (0.4, ducked to 30 % under the voice), the softer effects, the six celebrations — all measured, never heard; adjust js/data/music-loops.js / js/core/sfx.js",
-  "Watch frame rate on the real iPad mini: kart (8 tracks), jump (10 worlds), night car town, the fireworks and fox-dance celebrations",
+  "Watch frame rate on the real iPad mini: kart (8 tracks), jump (10 worlds), night car town, Super Araignée (a frame loop moving up to 6 things), the fireworks and fox-dance celebrations",
   "Have a native speaker skim the Japanese (scripts/check-phrases.mjs only catches missing texts and the particle は): the new stories, pet/train/blocks/maze, car town missions, kitchen reactions, album, trip and fox lines",
   "Six-week months in b-calendar / b-mycalendar still give 70-75 px day cells (others 85-107 px): drop a week row (show 5, scroll the 6th) or accept",
   "Open the app once on wifi so the iPad downloads the update; tests/offline.mjs proves every game draws offline in Chromium, confirm once in airplane mode on the iPad itself",
