@@ -32,7 +32,7 @@ export const LAYOUT = {
       F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['basketball', 'dance', 'memory', 'train', 'maze', 'rocket', 'simon-floor',
         'simon-music', 'chores', 'farm', 'zoo', 'xylophone', 'drums', 'sounds', 'stars', 'feed', 'puzzle', 'myclock', 'days-song'])],
     stories: ['stories'],
-    create: ['studio', 'kitchen', 'dressup', 'blocks'],
+    create: ['studio', F('cooking', '🍳', 'Cuisiner', 'りょうり', ['recipes', 'kitchen']), 'dressup', 'blocks'],
     learn: ['find', 'bag-numbers', 'bag-think', 'bag-time'],
   },
   big: {
@@ -41,7 +41,7 @@ export const LAYOUT = {
         'simon-music', 'chores', 'balloon-numbers', 'balloon-letters', 'farm', 'zoo', 'puzzle', 'drums', 'color-in', 'shadows',
         'missing', 'myclock', 'mycalendar', 'days-song', 'months-song'])],
     stories: ['stories'],
-    create: ['studio', 'kitchen', 'blocks'],
+    create: ['studio', F('cooking', '🍳', 'Cuisiner', 'りょうり', ['recipes', 'kitchen']), 'blocks'],
     learn: ['geo', 'find', 'bag-numbers', 'bag-letters', 'bag-time'],
   },
 };

@@ -11,7 +11,7 @@ const BY_KIND = {
   puzzle: ['memory', 'maze', 'puzzle', 'shadow', 'missing', 'pattern', 'odd', 'same', 'order', 'inorder', 'nextitem', 'hide', 'trays', 'hotcold'],
   music: ['dance', 'ballet', 'piano', 'drums', 'song', 'simon'],
   vehicles: ['kart', 'cars', 'rocket', 'train', 'flytrip'],
-  make: ['studio', 'kitchen', 'dressup', 'blocks', 'paint', 'colorin', 'chores', 'trace'],
+  make: ['studio', 'kitchen', 'recipe', 'dressup', 'blocks', 'paint', 'colorin', 'chores', 'trace'],
   story: ['stories', 'story'],
   learn: ['geo'],
 };
