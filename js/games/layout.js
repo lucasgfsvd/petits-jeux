@@ -28,19 +28,19 @@ const F = (id, icon, fr, ja, games) => ({ folder: true, id, icon, name: { fr, ja
 
 export const LAYOUT = {
   small: {
-    play: ['jump', 'cars', 'fishing', 'dino', 'balloons', 'lava', 'hotcold', 'flytrip', 'kart', 'football', 'pet',
-      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['basketball', 'dance', 'memory', 'train', 'maze', 'rocket', 'simon-floor',
+    play: ['jump', 'cars', 'fishing', 'dino', 'balloons', 'lava', 'hotcold', 'flytrip', 'kart', 'pet',
+      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['football', 'basketball', 'dance', 'memory', 'train', 'maze', 'rocket', 'simon-floor',
         'simon-music', 'chores', 'farm', 'zoo', 'xylophone', 'drums', 'sounds', 'stars', 'feed', 'puzzle', 'myclock', 'days-song'])],
-    stories: ['stories'],
+    stories: ['stories', 'askplease'],
     create: ['studio', F('cooking', '🍳', 'Cuisiner', 'りょうり', ['recipes', 'kitchen']), 'dressup', 'blocks'],
     learn: ['find', 'bag-numbers', 'bag-think', 'bag-time'],
   },
   big: {
-    play: ['kart', 'football', 'basketball', 'rocket', 'money', 'lava', 'hotcold', 'flytrip', 'jump', 'cars', 'train',
-      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['dance', 'fishing', 'dino', 'dressup', 'pet', 'maze', 'memory', 'simon-floor',
+    play: ['kart', 'football', 'basketball', 'rocket', 'money', 'lava', 'hotcold', 'flytrip', 'jump', 'train',
+      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['cars', 'dance', 'fishing', 'dino', 'dressup', 'pet', 'maze', 'memory', 'simon-floor',
         'simon-music', 'chores', 'balloon-numbers', 'balloon-letters', 'farm', 'zoo', 'puzzle', 'drums', 'color-in', 'shadows',
         'missing', 'myclock', 'mycalendar', 'days-song', 'months-song'])],
-    stories: ['stories'],
+    stories: ['stories', 'askplease'],
     create: ['studio', F('cooking', '🍳', 'Cuisiner', 'りょうり', ['recipes', 'kitchen']), 'blocks'],
     learn: ['geo', 'find', 'bag-numbers', 'bag-letters', 'bag-time'],
   },

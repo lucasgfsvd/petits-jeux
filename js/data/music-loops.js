@@ -15,7 +15,7 @@ const KINDS = {
   // sports, races and the fox
   bouncy: ['football', 'basketball', 'jump', 'rocket', 'lava'],
   // making things and looking after: studio, painting, kitchen, dressing up, the pet
-  gentle: ['studio', 'paint', 'colorin', 'kitchen', 'recipe', 'dressup', 'pet', 'chores'],
+  gentle: ['studio', 'paint', 'colorin', 'kitchen', 'recipe', 'dressup', 'pet', 'chores', 'askplease'],
   // toys to play with
   playful: ['cars', 'playground', 'train', 'pop', 'blocks', 'dino', 'fishing', 'hotcold', 'flytrip'],
   // music games and the kart engine: no background music at all

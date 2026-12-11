@@ -12,7 +12,7 @@ const BY_KIND = {
   music: ['dance', 'ballet', 'piano', 'drums', 'song', 'simon'],
   vehicles: ['kart', 'cars', 'rocket', 'train', 'flytrip'],
   make: ['studio', 'kitchen', 'recipe', 'dressup', 'blocks', 'paint', 'colorin', 'chores', 'trace'],
-  story: ['stories', 'story'],
+  story: ['stories', 'story', 'askplease'],
   learn: ['geo'],
 };
 

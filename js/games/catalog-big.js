@@ -68,6 +68,7 @@ export const bigGames = [
   G('kitchen', '🍳', 'La cuisine', 'おりょうり', 'kitchen', { orders: true }),
   G('recipes', '🧑‍🍳', 'Les recettes', 'レシピ', 'recipe', { big: true }),
   G('chores', '🏠', 'La maison', 'おてつだい', 'chores', { big: true }),
+  G('askplease', '🙏', 'Les mots magiques', 'おねがい できるかな', 'askplease', { big: true }),
   G('dressup', '👗', 'Habillage', 'きせかえ', 'dressup', {}, { toy: true }),
   G('ballet', '🩰', 'Ballet', 'バレエ', 'ballet', { ring: true }),
   G('fishing', '🎣', 'La pêche', 'さかなつり', 'fishing', { mode: 'order' }),

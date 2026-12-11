@@ -59,6 +59,7 @@ export const smallGames = [
   G('kitchen', '🍳', 'La cuisine', 'おりょうり', 'kitchen', { orders: false }),
   G('recipes', '🧑‍🍳', 'Les recettes', 'レシピ', 'recipe', { big: false }),
   G('chores', '🏠', 'La maison', 'おてつだい', 'chores', { big: false }),
+  G('askplease', '🙏', 'Les mots magiques', 'おねがい できるかな', 'askplease', { big: false }),
   G('dressup', '👗', 'Habillage', 'きせかえ', 'dressup', {}, { toy: true }),
   G('ballet', '🩰', 'Ballet', 'バレエ', 'ballet', { ring: false }),
   G('fishing', '🎣', 'La pêche', 'さかなつり', 'fishing', { mode: 'free', goal: [3, 4, 5, 5, 6, 6] }),
