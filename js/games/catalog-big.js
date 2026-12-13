@@ -15,7 +15,7 @@ const sayLetter = (it) => phrase('letter', it.ch);
 
 export const bigGames = [
   G('stories', '📚', 'Histoires', 'おはなし', 'stories', { world: 'big' }, { toy: true }),
-  // The Learn row: one find-it tour and surprise bags (js/mechanics/bag.js).
+  // The bags: one find-it tour and surprise mixes (js/mechanics/bag.js), each leading its topic row.
   G('find', '🔍', 'Cherche et trouve', 'さがして みよう', 'bag', { tour: true, mix: ['wild', 'house', 'jobs', 'flags', 'colors',
     'shapes', 'odd'] }),
   G('bag-numbers', '🔢', 'Les nombres', 'かず', 'bag', { mix: ['count', 'plus', 'minus', 'bigger', 'order', 'numbers-20', 'pattern',

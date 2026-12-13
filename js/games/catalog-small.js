@@ -12,7 +12,7 @@ const EASY = [2, 3, 3];
 
 export const smallGames = [
   G('stories', '📚', 'Histoires', 'おはなし', 'stories', { world: 'small' }, { toy: true }),
-  // The Learn row: one find-it tour (a new scene each round) and surprise
+  // The bags: one find-it tour (a new scene each round) and surprise
   // bags of quizzes on one topic (js/mechanics/bag.js). Their members stay
   // games of their own (play-tested one by one).
   G('find', '🔍', 'Cherche et trouve', 'さがして みよう', 'bag', { tour: true, mix: ['animals', 'fruits', 'vehicles', 'food', 'clothes',
