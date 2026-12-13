@@ -15,13 +15,13 @@ purpose = "Offline iPad web app (PWA) with about 65 French/Japanese learning and
 stage = "active"
 
 # The date this file was last made true (YYYY-MM-DD).
-updated = 2026-12-11
+updated = 2026-12-13
 
 # The real next moves, most important first (max 8). Concrete enough to start
 # from cold: "wire the CSV exporter to the new schema", not "improve exports".
 next_actions = [
+  "Try the 2026-12-13 games: Les trampolines (2nd on Play: does the 3-year-old get tap-a-trampoline-to-jump, does the 5-year-old take the numbered stars in order?) and Mon corps (first on Learn: touch the named part / build the body; is the big world's vocabulary — elbows, chin, navel, toes — too much?)",
   "Try the 2026-12-11 games with each child: Les recettes (🍳 Cuisiner folder: which steps do they enjoy, which do they get stuck on?), Les mots magiques (Stories row: does the 3-year-old tap « Merci ! », does the 5-year-old pick ✨ over 😠?), Super Araignée (first on Play: tap or drag to catch, does the 5-year-old follow the named-thief / hat rounds?)",
-  "New games 2026-12-10 to try with the children: the floor is lava, hot and cold, my plane trip (passport stamps), Europe/US geography (big world); watch which ones they come back to",
   "docs/plans/play-first.md is fully built. The real test now: ten minutes with one child, parent silent, on the iPad; then hold 🐥/🦁 for 2 s and fix the games left within 30 s first",
   "Listen on the real iPad: background music loudness (0.4, ducked to 30 % under the voice), the softer effects, the six celebrations — all measured, never heard; adjust js/data/music-loops.js / js/core/sfx.js",
   "Watch frame rate on the real iPad mini: kart (8 tracks), jump (10 worlds), night car town, Super Araignée (a frame loop moving up to 6 things), the fireworks and fox-dance celebrations",

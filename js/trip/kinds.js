@@ -6,14 +6,14 @@
 export const KINDS = ['sport', 'animals', 'puzzle', 'music', 'vehicles', 'make', 'learn', 'story'];
 
 const BY_KIND = {
-  sport: ['jump', 'football', 'basketball', 'pop', 'lava', 'spiderhero'],
+  sport: ['jump', 'football', 'basketball', 'pop', 'lava', 'spiderhero', 'trampoline'],
   animals: ['fishing', 'dino', 'pet', 'feed', 'playground', 'sounds'],
   puzzle: ['memory', 'maze', 'puzzle', 'shadow', 'missing', 'pattern', 'odd', 'same', 'order', 'inorder', 'nextitem', 'hide', 'trays', 'hotcold'],
   music: ['dance', 'ballet', 'piano', 'drums', 'song', 'simon'],
   vehicles: ['kart', 'cars', 'rocket', 'train', 'flytrip'],
   make: ['studio', 'kitchen', 'recipe', 'dressup', 'blocks', 'paint', 'colorin', 'chores', 'trace'],
   story: ['stories', 'story', 'askplease'],
-  learn: ['geo'],
+  learn: ['geo', 'bodyparts'],
 };
 
 const KIND_OF = new Map(Object.entries(BY_KIND).flatMap(([kind, mechs]) => mechs.map((m) => [m, kind])));

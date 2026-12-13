@@ -96,6 +96,8 @@ export const bigGames = [
   G('blocks', '🧱', 'Les cubes', 'つみき', 'blocks', { goal: [5, 5, 6, 6, 7, 7] }),
   G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'big' }),
   G('lava', '🌋', 'Le sol est de la lave', 'ゆか が マグマ', 'lava', { big: true, hops: [2, 3, 3, 4, 4, 5], sink: [6, 5.5, 5, 4.5, 4, 3.5], drift: [0, 0, 1, 1, 1, 2] }),
+  G('trampoline', '🤸', 'Les trampolines', 'トランポリン', 'trampoline', { numbered: true, swayFrom: 2, tramps: [4, 5, 5, 6, 6, 6], stars: [3, 4, 5, 5, 6, 6] }),
+  G('mybody', '🧍', 'Mon corps', 'からだ', 'bodyparts', { big: true, n: [4, 5, 6, 6, 7, 8] }),
   G('spiderhero', '🕷️', 'Super Araignée', 'スパイダー ヒーロー', 'spiderhero', { big: true, n: [4, 5, 5, 5, 5, 5], speed: [4.5, 5, 6, 7, 8, 9], reach: [14, 14, 13, 13, 12, 12], hatsFrom: 2 }),
   G('hotcold', '🌡️', 'Chaud ou froid', 'あつい？ つめたい？', 'hotcold', { world: 'big', places: [5, 6, 6, 7, 8, 8], decoys: [1, 1, 2, 2, 2, 2], scenes: [2, 3, 3, 3, 3, 3] }),
   // My trip by plane: fly to a place on the map, a stamp in the passport

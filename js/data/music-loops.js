@@ -11,9 +11,9 @@ const KINDS = {
   calm: ['seek', 'bag', 'basket', 'trays', 'arith', 'pick', 'inorder', 'nextitem', 'whenday', 'seasonsort',
     'yearwheel', 'calendar', 'mycalendar', 'clock', 'myclock', 'week', 'money', 'missing', 'pattern', 'order',
     'sort', 'shadow', 'hide', 'memory', 'odd', 'same', 'compare', 'read', 'firstsound', 'trace', 'maze',
-    'puzzle', 'stars', 'stories', 'sounds', 'feed', 'bigsmall', 'count', 'geo'],
+    'puzzle', 'stars', 'stories', 'sounds', 'feed', 'bigsmall', 'count', 'geo', 'bodyparts'],
   // sports, races and the fox
-  bouncy: ['football', 'basketball', 'jump', 'rocket', 'lava', 'spiderhero'],
+  bouncy: ['football', 'basketball', 'jump', 'rocket', 'lava', 'spiderhero', 'trampoline'],
   // making things and looking after: studio, painting, kitchen, dressing up, the pet
   gentle: ['studio', 'paint', 'colorin', 'kitchen', 'recipe', 'dressup', 'pet', 'chores', 'askplease'],
   // toys to play with

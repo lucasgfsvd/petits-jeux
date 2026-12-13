@@ -85,6 +85,8 @@ export const smallGames = [
   G('blocks', '🧱', 'Les cubes', 'つみき', 'blocks', { goal: [3, 3, 4, 4, 5, 5] }),
   G('maze', '🐭', 'Le labyrinthe', 'めいろ', 'maze', { world: 'small' }),
   G('lava', '🌋', 'Le sol est de la lave', 'ゆか が マグマ', 'lava', { big: false, n: [1, 1, 2, 2, 2, 3] }),
+  G('trampoline', '🤸', 'Les trampolines', 'トランポリン', 'trampoline', { tramps: [3, 3, 4, 4, 5, 5], stars: [2, 3, 3, 4, 4, 5] }),
+  G('mybody', '🧍', 'Mon corps', 'からだ', 'bodyparts', { n: [3, 4, 4, 5, 5, 6] }),
   G('spiderhero', '🕷️', 'Super Araignée', 'スパイダー ヒーロー', 'spiderhero', { big: false, n: [3, 3, 3, 3, 4, 4], speed: [3, 3, 3.5, 3.5, 4, 4], reach: [17] }),
   G('hotcold', '🌡️', 'Chaud ou froid', 'あつい？ つめたい？', 'hotcold', { world: 'small', places: [3, 3, 4, 4, 4, 4], decoys: [0], scenes: [1, 2, 3, 3, 3, 3] }),
   // My trip by plane: fly to a place on the map, a stamp in the passport
