@@ -51,9 +51,10 @@ for (const langCode of ['fr', 'ja']) {
     }, [langCode, world]);
     await page.reload();
     const ids = await page.evaluate((w) => window.__pj.ids(w), world);
-    // the home keeps its card budget (js/games/layout.js CARD_BUDGET), Continue row included
-    const cards = await page.$$eval('.shelves .tiles.row > .tile', (els) => els.length);
-    if (cards > 24) errors.push(`${world} home shows ${cards} cards (budget 24)`);
+    // every game of the layout has its own card on the home (no folders)
+    const cards = await page.$$eval('.shelves .tiles.row:not([data-shelf="continue"]) > .tile', (els) => els.length);
+    const listed = await page.evaluate(async (w) => Object.values((await import('./js/games/layout.js')).LAYOUT[w]).flat().length, world);
+    if (cards !== listed) errors.push(`${world} home shows ${cards} cards for ${listed} games`);
     // and fewer than a quarter of them are "listen, pick the right one" quizzes
     const quiz = await page.evaluate(async (w) => {
       const { QUIZ_MECHS } = await import('./js/games/layout.js');

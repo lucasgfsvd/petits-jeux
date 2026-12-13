@@ -1,16 +1,21 @@
-// How each world's home screen is arranged: rows of picture cards (Play,
-// Stories, Create, Learn — after the Continue row of the last games played,
-// home-grid.js), each world leading with its own favourites; the simpler toys
-// sit in the 🎲 folder at the end of Play; Learn is the find-it tour and three
-// surprise bags (catalog entries with mech 'bag', js/mechanics/bag.js). At most
-// CARD_BUDGET cards per world. On the rows: game ids (from catalog-small.js /
-// catalog-big.js, without the s-/b- prefix) or FOLDERS that open a second
-// grid. A game not listed here (nor in a bag listed here) is not shown. A new game = a catalog entry + its id on a shelf below.
+// How each world's home screen is arranged: rows of picture cards (after the
+// Continue row of the last games played, home-grid.js), one row per kind —
+// Play, Animals, Music, Stories, Create, Think, Learn — each world leading
+// with its own favourites. EVERY game has its own card (no folders): the
+// children must see what there is. Learn holds the find-it tour and the
+// surprise bags (catalog entries with mech 'bag', js/mechanics/bag.js), whose
+// member quizzes have no card of their own. On the rows: game ids from
+// catalog-small.js / catalog-big.js, without the s-/b- prefix. A game not
+// listed here (nor in a bag listed here) is not shown. A new game = a catalog
+// entry + its id on a row below. A world may leave a row out.
 
 export const SHELVES = [
   { id: 'play', icon: '🎮', name: { fr: 'Jouer', ja: 'あそぼう' } },
+  { id: 'animals', icon: '🐾', name: { fr: 'Les animaux', ja: 'どうぶつ' } },
+  { id: 'music', icon: '🎵', name: { fr: 'Musique', ja: 'おんがく' } },
   { id: 'stories', icon: '📚', name: { fr: 'Histoires', ja: 'おはなし' } },
   { id: 'create', icon: '🎨', name: { fr: 'Créer', ja: 'つくろう' } },
+  { id: 'think', icon: '🧩', name: { fr: 'Réfléchir', ja: 'かんがえよう' } },
   { id: 'learn', icon: '🧠', name: { fr: 'Apprendre', ja: 'まなぼう' } },
 ];
 
@@ -21,27 +26,23 @@ export const CONTINUE = { id: 'continue', icon: '⏯️', name: { fr: 'On contin
 export const QUIZ_MECHS = new Set(['bag', 'geo', 'seek', 'pick', 'arith', 'firstsound', 'read', 'pattern', 'missing', 'whenday', 'week',
   'nextitem', 'inorder', 'calendar', 'clock', 'trays', 'order', 'basket', 'bigsmall', 'compare', 'same', 'odd', 'count']);
 
-/** At most this many cards on a world's home (the Continue row included). */
-export const CARD_BUDGET = 24;
-
-const F = (id, icon, fr, ja, games) => ({ folder: true, id, icon, name: { fr, ja }, games });
-
 export const LAYOUT = {
   small: {
-    play: ['spiderhero', 'trampoline', 'jump', 'cars', 'fishing', 'dino', 'lava', 'flytrip', 'kart',
-      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['balloons', 'hotcold', 'pet', 'football', 'basketball', 'dance', 'memory', 'train', 'maze', 'rocket', 'simon-floor',
-        'simon-music', 'chores', 'farm', 'zoo', 'xylophone', 'drums', 'sounds', 'stars', 'feed', 'puzzle', 'myclock', 'days-song'])],
+    play: ['spiderhero', 'trampoline', 'jump', 'kart', 'cars', 'lava', 'balloons', 'football', 'basketball', 'hotcold', 'rocket', 'train', 'flytrip'],
+    animals: ['fishing', 'dino', 'pet', 'farm', 'zoo', 'feed', 'sounds'],
+    music: ['dance', 'xylophone', 'drums', 'simon-music', 'simon-floor', 'days-song'],
     stories: ['stories', 'askplease'],
-    create: ['studio', F('cooking', '🍳', 'Cuisiner', 'りょうり', ['recipes', 'kitchen']), 'dressup', 'blocks'],
-    learn: ['mybody', 'find', 'bag-numbers', 'bag-think', 'bag-time'],
+    create: ['studio', 'recipes', 'kitchen', 'dressup', 'blocks', 'chores'],
+    think: ['memory', 'puzzle', 'maze', 'stars'],
+    learn: ['mybody', 'find', 'bag-numbers', 'bag-think', 'bag-time', 'myclock'],
   },
   big: {
-    play: ['spiderhero', 'trampoline', 'kart', 'football', 'basketball', 'rocket', 'lava', 'flytrip', 'jump',
-      F('more', '🎲', 'Encore des jeux', 'もっと あそぼう', ['money', 'hotcold', 'train', 'cars', 'dance', 'fishing', 'dino', 'dressup', 'pet', 'maze', 'memory', 'simon-floor',
-        'simon-music', 'chores', 'balloon-numbers', 'balloon-letters', 'farm', 'zoo', 'puzzle', 'drums', 'color-in', 'shadows',
-        'missing', 'myclock', 'mycalendar', 'days-song', 'months-song'])],
+    play: ['spiderhero', 'trampoline', 'kart', 'jump', 'football', 'basketball', 'lava', 'hotcold', 'rocket', 'train', 'cars', 'flytrip'],
+    animals: ['fishing', 'dino', 'pet', 'farm', 'zoo'],
+    music: ['dance', 'drums', 'simon-music', 'simon-floor', 'days-song', 'months-song'],
     stories: ['stories', 'askplease'],
-    create: ['studio', F('cooking', '🍳', 'Cuisiner', 'りょうり', ['recipes', 'kitchen']), 'blocks'],
-    learn: ['mybody', 'geo', 'find', 'bag-numbers', 'bag-letters', 'bag-time'],
+    create: ['studio', 'recipes', 'kitchen', 'dressup', 'blocks', 'color-in', 'chores'],
+    think: ['memory', 'puzzle', 'maze', 'shadows', 'missing', 'balloon-numbers', 'balloon-letters'],
+    learn: ['mybody', 'geo', 'find', 'bag-numbers', 'bag-letters', 'bag-time', 'money', 'myclock', 'mycalendar'],
   },
 };

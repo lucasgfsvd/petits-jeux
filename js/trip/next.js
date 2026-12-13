@@ -1,5 +1,5 @@
 // What to play now: the game the trip's next stop shows. A game of that
-// world's home (a card, or in a folder) that gives stars (no toy), of another
+// world's home (its card) that gives stars (no toy), of another
 // kind than the last games that moved the plane; the kind and the game turn
 // with the stop, so it varies from one star to the next.
 import { LAYOUT } from '../games/layout.js';
@@ -10,7 +10,7 @@ import { tripState, nextStop } from './store.js';
 export function nextGame(world, games) {
   const prefix = world === 'big' ? 'b-' : 's-';
   const byId = new Map(games.map((g) => [g.id, g]));
-  const ids = Object.values(LAYOUT[world]).flat().flatMap((e) => (e.folder ? e.games : [e]));
+  const ids = Object.values(LAYOUT[world]).flat();
   const pool = ids.map((id) => byId.get(prefix + id)).filter((g) => g && !g.toy);
   if (!pool.length) return null;
   const { stop, kinds } = tripState();
